@@ -295,6 +295,11 @@ else
 
     @if (Publisher.AdminName is not null && Publisher.IsOwner)
     {
+        <section class="panel admin-section">
+            <h2>Statystyki odwiedzin</h2>
+            <VisitStatsPanel />
+        </section>
+
         <details class="panel admin-section admin-admins">
             <summary><h2>Administratorzy</h2></summary>
             <AdminsPanel />

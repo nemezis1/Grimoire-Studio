@@ -1,0 +1,175 @@
+@*
+    Visits of the site from Cloudflare Web Analytics, for the owners: totals, a bar a day and the most viewed pages
+    (roles and scripts by name).
+*@
+@inject RepositoryPublisher Publisher
+@inject GameDataClient Client
+
+<div class="field-row visit-stats__head">
+    <select class="filters__select" value="@_days" @onchange="e => ChangeDaysAsync(e.Value?.ToString())" aria-label="Okres">
+        @foreach (var (days, label) in Periods)
+        {
+            <option value="@days">@label</option>
+        }
+    </select>
+    <button class="button button--ghost" disabled="@_loading" @onclick="LoadAsync">@(_loading ? "Wczytywanie…" : "Odśwież")</button>
+</div>
+
+@if (_error is not null)
+{
+    <p class="notice notice--error">@_error</p>
+}
+else if (_stats is { } stats)
+{
+    <p class="visit-stats__total">
+        <strong>@stats.Total.Views</strong> wyświetleń · <strong>@stats.Total.Visits</strong> wizyt
+        <span class="muted small">(wizyta to wejście na stronę z zewnątrz, np. z linku lub wyszukiwarki)</span>
+    </p>
+
+    @if (stats.ByDay.Count > 0)
+    {
+        var max = Math.Max(1, stats.ByDay.Max(d => d.Views));
+        <ul class="visit-stats__days">
+            @foreach (var day in stats.ByDay)
+            {
+                <li title="@($"{day.Views} wyświetleń, {day.Visits} wizyt")">
+                    <span class="visit-stats__date">@day.Date.ToString("ddd d.MM")</span>
+                    <span class="visit-stats__bar" style="width: @(Math.Max(1, day.Views * 100 / max))%"></span>
+                    <span class="visit-stats__value">@day.Views</span>
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p class="muted">Brak odwiedzin w tym okresie.</p>
+    }
+
+    @if (stats.Pages.Count > 0)
+    {
+        <h3>Najczęściej oglądane strony</h3>
+        <table class="visit-stats__pages">
+            <thead><tr><th>Strona</th><th>Wyświetlenia</th></tr></thead>
+            <tbody>
+                @foreach (var visited in stats.Pages.Take(_shownPages))
+                {
+                    <tr>
+                        <td><a href="@visited.Path.TrimStart('/')">@PageName(visited.Path)</a> <span class="muted small">@visited.Path</span></td>
+                        <td>@visited.Views</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (_shownPages < stats.Pages.Count || stats.Pages.Count == _pageLimit)
+        {
+            <div class="field-row visit-stats__more">
+                <button class="button button--ghost" disabled="@_loading" @onclick="MorePagesAsync">@(_loading ? "Wczytywanie…" : "Więcej")</button>
+            </div>
+        }
+    }
+}
+else if (_loading)
+{
+    <p class="muted">Wczytywanie statystyk…</p>
+}
+
+@code {
+    private static readonly (int Days, string Label)[] Periods =
+    [
+        (1, "Ostatnia doba"),
+        (7, "Ostatnie 7 dni"),
+        (30, "Ostatnie 30 dni"),
+        (90, "Ostatnie 90 dni"),
+    ];
+
+    private static readonly Dictionary<string, string> Pages = new(StringComparer.OrdinalIgnoreCase)
+    {
+        [""] = "Strona główna",
+        ["roles"] = "Role",
+        ["scripts"] = "Skrypty",
+        ["jinxes"] = "Jinxy",
+        ["generator"] = "Generator tokenów",
+        ["teams"] = "Drużyny",
+        ["changes"] = "Moje zmiany",
+        ["info"] = "Informacje",
+        ["report"] = "Zgłoś błąd lub pomysł",
+        ["roles/new"] = "Nowa rola",
+        ["roles/propose"] = "Zgłoś nową rolę",
+        ["scripts/new"] = "Nowy skrypt",
+        ["admin"] = "Panel administratora",
+    };
+
+    private const int PagesStep = 10;
+
+    private int _days = 7;
+
+    /// <summary>Most viewed pages shown, and asked of the service (more than shown, so "Więcej" mostly needs no request).</summary>
+    private int _shownPages = PagesStep;
+    private int _pageLimit = 2 * PagesStep;
+    private VisitStats? _stats;
+    private GameData? _data;
+    private string? _error;
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _data = await Client.GetAsync();
+        await LoadAsync();
+    }
+
+    private async Task ChangeDaysAsync(string? value)
+    {
+        _days = int.TryParse(value, out var days) ? days : 7;
+        _shownPages = PagesStep;
+        _pageLimit = 2 * PagesStep;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _error = null;
+        try
+        {
+            _stats = await Publisher.GetVisitStatsAsync(_days, _pageLimit);
+        }
+        catch (PublishException ex)
+        {
+            _stats = null;
+            _error = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    /// <summary>Ten more of the most viewed pages; asks the service for more when the ones read run out.</summary>
+    private async Task MorePagesAsync()
+    {
+        _shownPages += PagesStep;
+        if (_stats is { } stats && _shownPages > stats.Pages.Count && stats.Pages.Count == _pageLimit)
+        {
+            _pageLimit = _shownPages + PagesStep;
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>A page by name: the app's pages, roles and scripts; other addresses as they are.</summary>
+    private string PageName(string path)
+    {
+        var trimmed = path.Trim('/');
+        if (Pages.TryGetValue(trimmed, out var name))
+        {
+            return name;
+        }
+
+        var parts = trimmed.Split('/');
+        return parts switch
+        {
+            ["roles", var id, ..] when _data?.FindRole(id) is { } role => parts.Length == 2 ? $"Rola: {role.NamePl}" : $"Rola: {role.NamePl} ({parts[2]})",
+            ["scripts", var id, ..] when _data?.FindScript(id) is { } script => parts.Length == 2 ? $"Skrypt: {script.Name}" : $"Skrypt: {script.Name} ({parts[2]})",
+            _ => path,
+        };
+    }
+}

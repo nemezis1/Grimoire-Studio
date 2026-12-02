@@ -165,6 +165,16 @@ async function route(request, env) {
         }
     }
 
+    if (request.method === 'GET' && pathname === `${API}stats`) {
+        const admin = await authenticate(request, env);
+        if (!admin.owner) {
+            throw new HttpError(403, 'Statystyki odwiedzin widzi tylko właściciel strony.');
+        }
+
+        const params = new URL(request.url).searchParams;
+        return json(await visitStats(params.get('days'), env, params.get('pages')));
+    }
+
     if (pathname === `${API}admins` || pathname.startsWith(`${API}admins/`)) {
         const owner = await authenticate(request, env);
         if (!owner.owner) {
@@ -805,6 +815,61 @@ export async function commitChanges(sha, env) {
         merged.set(key, { ...data, iconChanged: Boolean(known?.iconChanged || item.iconChanged) });
     }
     return { parent: parent ?? null, items: [...merged.values()] };
+}
+
+// --- Visit statistics (Cloudflare Web Analytics) ------------------------------------------------------------------
+
+const STATS_MAX_DAYS = 90;
+const STATS_TOP_PAGES = 20;
+const STATS_MAX_PAGES = 500;
+
+/**
+ * Page views and visits of the site from Cloudflare Web Analytics (its GraphQL API): totals, by day and the most
+ * viewed pages (`pages` of them, 20 by default, at most 500), for the last `days` days (1 to 90, 7 by default). Needs the account id, the site tag and an API token
+ * that may read the account's analytics.
+ */
+export async function visitStats(days, env, pages) {
+    if (!env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID || !env.WEB_ANALYTICS_SITE_TAG) {
+        throw new HttpError(503, 'Statystyki nie są skonfigurowane: brak CF_ANALYTICS_TOKEN, CF_ACCOUNT_ID lub WEB_ANALYTICS_SITE_TAG (zob. worker/README.md).');
+    }
+
+    const top = Math.min(Math.max(Number.parseInt(pages ?? `${STATS_TOP_PAGES}`, 10) || STATS_TOP_PAGES, 1), STATS_MAX_PAGES);
+    const span = Math.min(Math.max(Number.parseInt(days ?? '7', 10) || 7, 1), STATS_MAX_DAYS);
+    const end = new Date();
+    const start = new Date(end.getTime() - span * 24 * 60 * 60 * 1000);
+    const query = `query Stats($account: string!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
+  viewer { accounts(filter: { accountTag: $account }) {
+    total: rumPageloadEventsAdaptiveGroups(filter: $filter, limit: 1) { count sum { visits } }
+    days: rumPageloadEventsAdaptiveGroups(filter: $filter, limit: 100, orderBy: [date_ASC]) { count sum { visits } dimensions { date } }
+    pages: rumPageloadEventsAdaptiveGroups(filter: $filter, limit: ${top}, orderBy: [count_DESC]) { count sum { visits } dimensions { requestPath } }
+  } }
+}`;
+
+    const response = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            query,
+            variables: {
+                account: env.CF_ACCOUNT_ID,
+                filter: { siteTag: env.WEB_ANALYTICS_SITE_TAG, datetime_geq: start.toISOString(), datetime_lt: end.toISOString() },
+            },
+        }),
+    });
+    const reply = await response.json().catch(() => null);
+    const account = reply?.data?.viewer?.accounts?.[0];
+    if (!response.ok || reply?.errors?.length || !account) {
+        console.error('Web Analytics', response.status, JSON.stringify(reply?.errors ?? reply));
+        throw new HttpError(502, 'Cloudflare nie oddał statystyk (sprawdź token i identyfikatory w konfiguracji Workera).');
+    }
+
+    const row = group => ({ views: group.count ?? 0, visits: group.sum?.visits ?? 0 });
+    return {
+        days: span,
+        total: row(account.total?.[0] ?? {}),
+        byDay: (account.days ?? []).map(group => ({ date: group.dimensions?.date, ...row(group) })),
+        pages: (account.pages ?? []).map(group => ({ path: group.dimensions?.requestPath ?? '', ...row(group) })),
+    };
 }
 
 // --- Admin keys -------------------------------------------------------------------------------------------------

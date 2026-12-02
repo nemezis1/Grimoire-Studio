@@ -233,6 +233,14 @@ public sealed class RepositoryPublisher(IConfiguration configuration, LocalStore
         return await SendAsync<CommitChanges>(request);
     }
 
+    /// <summary>Visits of the site over the last days (owners only), with the <paramref name="pages"/> most viewed pages, from Cloudflare Web Analytics.</summary>
+    /// <exception cref="PublishException">Not an owner, statistics not set up, or Cloudflare refused.</exception>
+    public async Task<VisitStats> GetVisitStatsAsync(int days, int pages = 20)
+    {
+        using var request = Request(HttpMethod.Get, $"stats?days={days}&pages={pages}", RequireKey());
+        return await SendAsync<VisitStats>(request);
+    }
+
     private string RequireKey() => _key ?? throw new PublishException("Najpierw zaloguj się kluczem administratora.");
 
     /// <summary>Sends a bug report or an idea (anyone may); returns it as stored, with the id it is read back by.</summary>

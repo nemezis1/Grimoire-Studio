@@ -549,3 +549,43 @@ test('admins list, answer and remove reports; visitors cannot', async () => {
     assert.equal((await call('DELETE', `/api/reports/${sent.id}`)).status, 200);
     assert.equal((await call('GET', `/api/reports/${sent.id}`, { key: null })).status, 404);
 });
+
+test('visit stats are for the owner only and come from Web Analytics, by day and by page', async () => {
+    assert.equal((await call('GET', '/api/stats')).status, 503);
+
+    env.CF_ANALYTICS_TOKEN = 'analytics-token';
+    env.CF_ACCOUNT_ID = 'account';
+    env.WEB_ANALYTICS_SITE_TAG = 'site';
+    const github = globalThis.fetch;
+    let sent;
+    globalThis.fetch = async (url, init) => {
+        if (!String(url).startsWith('https://api.cloudflare.com/')) {
+            return github(url, init);
+        }
+        sent = { url, init, body: JSON.parse(init.body) };
+        return new Response(JSON.stringify({ data: { viewer: { accounts: [{
+            total: [{ count: 12, sum: { visits: 5 } }],
+            days: [{ count: 4, sum: { visits: 2 }, dimensions: { date: '2026-12-01' } }, { count: 8, sum: { visits: 3 }, dimensions: { date: '2026-12-02' } }],
+            pages: [{ count: 7, sum: { visits: 4 }, dimensions: { requestPath: '/roles' } }],
+        }] } } }));
+    };
+    try {
+        const stats = await (await call('GET', '/api/stats?days=30&pages=50')).json();
+
+        assert.equal(sent.init.headers.Authorization, 'Bearer analytics-token');
+        assert.equal(sent.body.variables.filter.siteTag, 'site');
+        assert.match(sent.body.query, /limit: 50, orderBy: \[count_DESC\]/);
+        assert.deepEqual(stats.total, { views: 12, visits: 5 });
+        assert.equal(stats.days, 30);
+        assert.deepEqual(stats.byDay.map(d => [d.date, d.views]), [['2026-12-01', 4], ['2026-12-02', 8]]);
+        assert.deepEqual(stats.pages, [{ path: '/roles', views: 7, visits: 4 }]);
+
+        const added = await (await call('POST', '/api/admins', { body: { name: 'Tomek' } })).json();
+        assert.equal((await call('GET', '/api/stats', { key: added.key })).status, 403);
+    } finally {
+        globalThis.fetch = github;
+        delete env.CF_ANALYTICS_TOKEN;
+        delete env.CF_ACCOUNT_ID;
+        delete env.WEB_ANALYTICS_SITE_TAG;
+    }
+});

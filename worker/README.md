@@ -73,6 +73,23 @@ Get-Content admins.json | npx wrangler secret put ADMIN_KEYS
 Administrator otwiera stronę z `?admin`, w panelu wpisuje klucz („Zapis do repozytorium”) i po zatwierdzeniu zmian
 klika „Wyślij do repozytorium”.
 
+## Statystyki odwiedzin
+
+Strona liczy odwiedziny przez **Cloudflare Web Analytics**: bez ciasteczek (nie trzeba banera zgody), także przejścia
+między stronami aplikacji. Właściciel widzi podsumowanie w panelu administratora (sekcja „Statystyki odwiedzin”):
+wyświetlenia i wizyty, wykres dni i najczęściej oglądane strony; pełne statystyki są w panelu Cloudflare.
+
+1. W Cloudflare: *Analytics & Logs → Web Analytics → Add a site*, nazwa `grimoire-studio.botc-wiki.workers.dev`,
+   sposób „JS snippet”. Z fragmentu kodu skopiuj `token` i wpisz go jako `WebAnalyticsToken` w
+   `Grimoire Studio/wwwroot/appsettings.json` (token jest jawny – i tak trafia do strony). Pusty – strona nic nie liczy;
+   lokalne uruchomienia (localhost) nie są liczone.
+2. Dla podglądu w panelu: w `wrangler.toml` w `[vars]` dopisz `CF_ACCOUNT_ID` (ID konta, *Workers & Pages* → prawa
+   kolumna) i `WEB_ANALYTICS_SITE_TAG` (*Web Analytics* → strona → *Manage site*: „Site tag”). Token API: *My Profile →
+   API Tokens → Create Token → Custom*, uprawnienie *Account → Account Analytics → Read*, potem:
+   ```bash
+   npx wrangler secret put CF_ANALYTICS_TOKEN
+   ```
+
 ## Testy
 
 ```bash

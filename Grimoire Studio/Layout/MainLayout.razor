@@ -1,6 +1,8 @@
 @inherits LayoutComponentBase
 @inject ChangeSets ChangeSets
 @inject NavigationManager Nav
+@inject IJSRuntime JS
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @implements IDisposable
 
 <header class="site-header">
@@ -118,6 +120,25 @@ else if (ChangeSets.EditingWiki)
 
         await ChangeSets.SetAdminAsync(true);
         Nav.NavigateTo(Nav.GetUriWithQueryParameter(ChangeSets.AdminParameter, (string?)null), replace: true);
+    }
+
+    /// <summary>Visit statistics (Cloudflare Web Analytics) when the site has a token for them; see wwwroot/js/analytics.js.</summary>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || Configuration["WebAnalyticsToken"] is not { Length: > 0 } token)
+        {
+            return;
+        }
+
+        try
+        {
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/analytics.js");
+            await module.InvokeVoidAsync("start", token);
+        }
+        catch (JSException)
+        {
+            // Blocked (e.g. by an ad blocker): the site works the same without the statistics.
+        }
     }
 
     public void Dispose()
