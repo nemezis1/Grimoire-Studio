@@ -75,20 +75,27 @@ klika „Wyślij do repozytorium”.
 
 ## Statystyki odwiedzin
 
-Strona liczy odwiedziny przez **Cloudflare Web Analytics**: bez ciasteczek (nie trzeba banera zgody), także przejścia
-między stronami aplikacji. Właściciel widzi podsumowanie w panelu administratora (sekcja „Statystyki odwiedzin”):
-wyświetlenia i wizyty, wykres dni i najczęściej oglądane strony; pełne statystyki są w panelu Cloudflare.
+Strona liczy odwiedziny sama: przy każdej zmianie strony aplikacja wysyła `POST /api/hit` ze ścieżką strony, a Worker
+zapisuje je w **Workers Analytics Engine** (zbiór `grimoire_visits`, binding `VISITS` w `wrangler.toml`; tworzy się sam
+przy pierwszym zapisie). Bez ciasteczek i bez danych odwiedzających (nie trzeba banera zgody); zapytania idą do
+własnej domeny, więc blokery reklam ich nie zatrzymują. Wizyta to pierwsza strona w danej karcie przeglądarki. Nie są
+liczone: lokalne uruchomienia (localhost), boty (po User-Agent) i wejścia w trybie administratora.
 
-1. W Cloudflare: *Analytics & Logs → Web Analytics → Add a site*, nazwa `grimoire-studio.botc-wiki.workers.dev`,
-   sposób „JS snippet”. Z fragmentu kodu skopiuj `token` i wpisz go jako `WebAnalyticsToken` w
-   `Grimoire Studio/wwwroot/appsettings.json` (token jest jawny – i tak trafia do strony). Pusty – strona nic nie liczy;
-   lokalne uruchomienia (localhost) nie są liczone.
-2. Dla podglądu w panelu: w `wrangler.toml` w `[vars]` dopisz `CF_ACCOUNT_ID` (ID konta, *Workers & Pages* → prawa
-   kolumna) i `WEB_ANALYTICS_SITE_TAG` (*Web Analytics* → strona → *Manage site*: „Site tag”). Token API: *My Profile →
-   API Tokens → Create Token → Custom*, uprawnienie *Account → Account Analytics → Read*, potem:
-   ```bash
-   npx wrangler secret put CF_ANALYTICS_TOKEN
-   ```
+Właściciel widzi podsumowanie w panelu administratora (sekcja „Statystyki odwiedzin”): wyświetlenia i wizyty, wykres
+dni i najczęściej oglądane strony. Worker czyta je przez SQL API Analytics Engine, co wymaga:
+
+- `CF_ACCOUNT_ID` w `[vars]` w `wrangler.toml` (ID konta Cloudflare),
+- sekretu `CF_ANALYTICS_TOKEN`: token API z uprawnieniem *Account → Account Analytics → Read* (*Manage Account → API
+  Tokens → Create Token → Start from scratch → Start with an Account policy*):
+  ```bash
+  npx wrangler secret put CF_ANALYTICS_TOKEN
+  ```
+
+Darmowy plan: 100 tys. zapisów i 10 tys. zapytań dziennie; dane są trzymane 3 miesiące.
+
+Dodatkowo, jeśli `WebAnalyticsToken` w `Grimoire Studio/wwwroot/appsettings.json` nie jest pusty, strona ładuje też
+**Cloudflare Web Analytics** (kraje, przeglądarki, szybkość ładowania – w panelu Cloudflare). Blokery reklam często go
+zatrzymują, dlatego panel administratora pokazuje własny licznik.
 
 ## Testy
 

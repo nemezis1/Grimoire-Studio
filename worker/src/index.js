@@ -165,6 +165,12 @@ async function route(request, env) {
         }
     }
 
+    // A page view from the app: open to everyone, stores only the page.
+    if (request.method === 'POST' && pathname === `${API}hit`) {
+        recordVisit(await readBody(request), request, env);
+        return new Response(null, { status: 204 });
+    }
+
     if (request.method === 'GET' && pathname === `${API}stats`) {
         const admin = await authenticate(request, env);
         if (!admin.owner) {
@@ -817,59 +823,94 @@ export async function commitChanges(sha, env) {
     return { parent: parent ?? null, items: [...merged.values()] };
 }
 
-// --- Visit statistics (Cloudflare Web Analytics) ------------------------------------------------------------------
+// --- Visit statistics (own counter in Workers Analytics Engine) ------------------------------------------------------
 
 const STATS_MAX_DAYS = 90;
 const STATS_TOP_PAGES = 20;
 const STATS_MAX_PAGES = 500;
+const STATS_TIMEZONE = 'Europe/Warsaw';
+
+/** Name of the Analytics Engine dataset of the VISITS binding (wrangler.toml); queries read it by this name. */
+export const VISITS_DATASET = 'grimoire_visits';
+
+const MAX_VISIT_PATH = 200;
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|curl|wget|python|scrapy|httpclient|monitor/i;
 
 /**
- * Page views and visits of the site from Cloudflare Web Analytics (its GraphQL API): totals, by day and the most
- * viewed pages (`pages` of them, 20 by default, at most 500), for the last `days` days (1 to 90, 7 by default). Needs the account id, the site tag and an API token
- * that may read the account's analytics.
+ * One page view of the site, sent by the app on every page change: {path, visit} where visit marks the first page of
+ * a visit (the first one in that browser tab). Stored without anything about the visitor; bots are left out. Writes
+ * nothing when the Worker has no VISITS binding (e.g. tests, local runs).
+ */
+export function recordVisit(body, request, env) {
+    const path = typeof body?.path === 'string' ? body.path.split(/[?#]/)[0].trim() : '';
+    if (!path.startsWith('/') || path.length > MAX_VISIT_PATH) {
+        throw new HttpError(400, 'Nieprawidłowa ścieżka strony.');
+    }
+
+    if (!env.VISITS || BOT.test(request.headers.get('User-Agent') ?? '')) {
+        return;
+    }
+
+    env.VISITS.writeDataPoint({
+        blobs: [path.toLowerCase()],
+        doubles: [1, body.visit === true ? 1 : 0],
+        indexes: ['site'],
+    });
+}
+
+/**
+ * Page views and visits of the site from the own counter (Workers Analytics Engine, its SQL API): totals, by day
+ * (Polish time) and the most viewed pages (`pages` of them, 20 by default, at most 500), for the last `days` days
+ * (1 to 90, 7 by default). Needs the account id and an API token that may read the account's analytics.
  */
 export async function visitStats(days, env, pages) {
-    if (!env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID || !env.WEB_ANALYTICS_SITE_TAG) {
-        throw new HttpError(503, 'Statystyki nie są skonfigurowane: brak CF_ANALYTICS_TOKEN, CF_ACCOUNT_ID lub WEB_ANALYTICS_SITE_TAG (zob. worker/README.md).');
+    if (!env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID) {
+        throw new HttpError(503, 'Statystyki nie są skonfigurowane: brak CF_ANALYTICS_TOKEN lub CF_ACCOUNT_ID (zob. worker/README.md).');
     }
 
     const top = Math.min(Math.max(Number.parseInt(pages ?? `${STATS_TOP_PAGES}`, 10) || STATS_TOP_PAGES, 1), STATS_MAX_PAGES);
     const span = Math.min(Math.max(Number.parseInt(days ?? '7', 10) || 7, 1), STATS_MAX_DAYS);
-    const end = new Date();
-    const start = new Date(end.getTime() - span * 24 * 60 * 60 * 1000);
-    const query = `query Stats($account: string!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
-  viewer { accounts(filter: { accountTag: $account }) {
-    total: rumPageloadEventsAdaptiveGroups(filter: $filter, limit: 1) { count sum { visits } }
-    days: rumPageloadEventsAdaptiveGroups(filter: $filter, limit: 100, orderBy: [date_ASC]) { count sum { visits } dimensions { date } }
-    pages: rumPageloadEventsAdaptiveGroups(filter: $filter, limit: ${top}, orderBy: [count_DESC]) { count sum { visits } dimensions { requestPath } }
-  } }
-}`;
+    const where = `WHERE timestamp > NOW() - INTERVAL '${span}' DAY`;
+    // Sampling: each stored row may stand for several (_sample_interval).
+    const counts = 'SUM(_sample_interval) AS views, SUM(_sample_interval * double2) AS visits';
+    const [total, byDay, byPage] = await Promise.all([
+        sql(`SELECT ${counts} FROM ${VISITS_DATASET} ${where}`, env),
+        sql(`SELECT formatDateTime(timestamp, '%Y-%m-%d', '${STATS_TIMEZONE}') AS day, ${counts} FROM ${VISITS_DATASET} ${where} GROUP BY day ORDER BY day ASC`, env),
+        sql(`SELECT blob1 AS path, ${counts} FROM ${VISITS_DATASET} ${where} GROUP BY path ORDER BY views DESC LIMIT ${top}`, env),
+    ]);
 
-    const response = await fetch('https://api.cloudflare.com/client/v4/graphql', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            query,
-            variables: {
-                account: env.CF_ACCOUNT_ID,
-                filter: { siteTag: env.WEB_ANALYTICS_SITE_TAG, datetime_geq: start.toISOString(), datetime_lt: end.toISOString() },
-            },
-        }),
-    });
-    const reply = await response.json().catch(() => null);
-    const account = reply?.data?.viewer?.accounts?.[0];
-    if (!response.ok || reply?.errors?.length || !account) {
-        console.error('Web Analytics', response.status, JSON.stringify(reply?.errors ?? reply));
-        throw new HttpError(502, 'Cloudflare nie oddał statystyk (sprawdź token i identyfikatory w konfiguracji Workera).');
-    }
-
-    const row = group => ({ views: group.count ?? 0, visits: group.sum?.visits ?? 0 });
+    const row = r => ({ views: Math.round(Number(r?.views ?? 0)), visits: Math.round(Number(r?.visits ?? 0)) });
     return {
         days: span,
-        total: row(account.total?.[0] ?? {}),
-        byDay: (account.days ?? []).map(group => ({ date: group.dimensions?.date, ...row(group) })),
-        pages: (account.pages ?? []).map(group => ({ path: group.dimensions?.requestPath ?? '', ...row(group) })),
+        total: row(total[0]),
+        byDay: byDay.map(r => ({ date: r.day, ...row(r) })),
+        pages: byPage.map(r => ({ path: r.path ?? '', ...row(r) })),
     };
+}
+
+/** Rows of one query to the Analytics Engine SQL API. */
+async function sql(query, env) {
+    const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}` },
+        body: `${query} FORMAT JSON`,
+    });
+    const text = await response.text();
+    if (!response.ok) {
+        // A dataset nobody wrote to yet does not exist: no visits so far.
+        if (/unknown table|does not exist|not found/i.test(text) && text.includes(VISITS_DATASET)) {
+            return [];
+        }
+
+        console.error('Analytics Engine', response.status, text.slice(0, 500));
+        throw new HttpError(502, 'Cloudflare nie oddał statystyk (sprawdź token i identyfikator konta w konfiguracji Workera).');
+    }
+
+    try {
+        return JSON.parse(text).data ?? [];
+    } catch {
+        throw new HttpError(502, 'Cloudflare oddał statystyki w nieznanej postaci.');
+    }
 }
 
 // --- Admin keys -------------------------------------------------------------------------------------------------

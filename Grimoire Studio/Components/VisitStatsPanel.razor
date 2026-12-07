@@ -1,5 +1,5 @@
 @*
-    Visits of the site from Cloudflare Web Analytics, for the owners: totals, a bar a day and the most viewed pages
+    Visits of the site from its own counter (Workers Analytics Engine), for the owners: totals, a bar a day and the most viewed pages
     (roles and scripts by name).
 *@
 @inject RepositoryPublisher Publisher
@@ -23,7 +23,7 @@ else if (_stats is { } stats)
 {
     <p class="visit-stats__total">
         <strong>@stats.Total.Views</strong> wyświetleń · <strong>@stats.Total.Visits</strong> wizyt
-        <span class="muted small">(wizyta to wejście na stronę z zewnątrz, np. z linku lub wyszukiwarki)</span>
+        <span class="muted small">(wizyta to wejście na stronę w nowej karcie przeglądarki; wejścia w trybie administratora się nie liczą)</span>
     </p>
 
     @if (stats.ByDay.Count > 0)

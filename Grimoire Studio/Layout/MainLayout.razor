@@ -104,6 +104,7 @@ else if (ChangeSets.EditingWiki)
         {
             _menuOpen = false;
             await EnterAdminFromAddressAsync();
+            await CountPageAsync();
             StateHasChanged();
         });
 
@@ -122,22 +123,56 @@ else if (ChangeSets.EditingWiki)
         Nav.NavigateTo(Nav.GetUriWithQueryParameter(ChangeSets.AdminParameter, (string?)null), replace: true);
     }
 
-    /// <summary>Visit statistics (Cloudflare Web Analytics) when the site has a token for them; see wwwroot/js/analytics.js.</summary>
+    /// <summary>Visit statistics (wwwroot/js/analytics.js); null until the first render, or when the module did not load.</summary>
+    private IJSObjectReference? _analytics;
+
+    /// <summary>The page last counted: a change of only the query (the role list's filters) is not a new page view.</summary>
+    private string? _countedPath;
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender || Configuration["WebAnalyticsToken"] is not { Length: > 0 } token)
+        if (!firstRender)
         {
             return;
         }
 
         try
         {
-            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/analytics.js");
-            await module.InvokeVoidAsync("start", token);
+            _analytics = await JS.InvokeAsync<IJSObjectReference>("import", "./js/analytics.js");
+            if (Configuration["WebAnalyticsToken"] is { Length: > 0 } token)
+            {
+                await _analytics.InvokeVoidAsync("start", token);
+            }
         }
         catch (JSException)
         {
-            // Blocked (e.g. by an ad blocker): the site works the same without the statistics.
+            // Not loaded: the site works the same without the statistics.
+            return;
+        }
+
+        await CountPageAsync();
+    }
+
+    /// <summary>
+    /// Counts a view of the page shown, once per page (not for changes of the query alone), and not while the admin mode
+    /// is on, so the admins' own work does not count.
+    /// </summary>
+    private async Task CountPageAsync()
+    {
+        var path = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+        if (_analytics is null || path == _countedPath || ChangeSets.IsAdmin)
+        {
+            return;
+        }
+
+        _countedPath = path;
+        try
+        {
+            await _analytics.InvokeVoidAsync("hit", path);
+        }
+        catch (JSException)
+        {
+            // A lost page view: nothing to do.
         }
     }
 

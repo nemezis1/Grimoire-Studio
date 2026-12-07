@@ -550,34 +550,60 @@ test('admins list, answer and remove reports; visitors cannot', async () => {
     assert.equal((await call('GET', `/api/reports/${sent.id}`, { key: null })).status, 404);
 });
 
-test('visit stats are for the owner only and come from Web Analytics, by day and by page', async () => {
+test('a page view is stored with its page only; bots and bad paths are not', async () => {
+    const points = [];
+    env.VISITS = { writeDataPoint: point => points.push(point) };
+    try {
+        assert.equal((await call('POST', '/api/hit', { body: { path: '/Roles/Imp?x=1', visit: true } })).status, 204);
+        assert.equal((await call('POST', '/api/hit', { key: null, body: { path: '/scripts' } })).status, 204);
+        assert.equal((await call('POST', '/api/hit', { body: { path: 'https://elsewhere.example' } })).status, 400);
+
+        assert.deepEqual(points, [
+            { blobs: ['/roles/imp'], doubles: [1, 1], indexes: ['site'] },
+            { blobs: ['/scripts'], doubles: [1, 0], indexes: ['site'] },
+        ]);
+
+        const bot = await worker.fetch(new Request('https://worker.example/api/hit', {
+            method: 'POST',
+            headers: { 'User-Agent': 'Googlebot/2.1', Origin: SITE },
+            body: JSON.stringify({ path: '/' }),
+        }), env);
+        assert.equal(bot.status, 204);
+        assert.equal(points.length, 2);
+    } finally {
+        delete env.VISITS;
+    }
+});
+
+test('visit stats are for the owner only and come from the own counter, by day and by page', async () => {
     assert.equal((await call('GET', '/api/stats')).status, 503);
 
     env.CF_ANALYTICS_TOKEN = 'analytics-token';
     env.CF_ACCOUNT_ID = 'account';
-    env.WEB_ANALYTICS_SITE_TAG = 'site';
     const github = globalThis.fetch;
-    let sent;
+    const queries = [];
     globalThis.fetch = async (url, init) => {
         if (!String(url).startsWith('https://api.cloudflare.com/')) {
             return github(url, init);
         }
-        sent = { url, init, body: JSON.parse(init.body) };
-        return new Response(JSON.stringify({ data: { viewer: { accounts: [{
-            total: [{ count: 12, sum: { visits: 5 } }],
-            days: [{ count: 4, sum: { visits: 2 }, dimensions: { date: '2026-12-01' } }, { count: 8, sum: { visits: 3 }, dimensions: { date: '2026-12-02' } }],
-            pages: [{ count: 7, sum: { visits: 4 }, dimensions: { requestPath: '/roles' } }],
-        }] } } }));
+        queries.push({ url: String(url), auth: init.headers.Authorization, sql: init.body });
+        const data = init.body.includes('GROUP BY day')
+            ? [{ day: '2026-12-06', views: '4', visits: 2 }, { day: '2026-12-07', views: 8, visits: 3 }]
+            : init.body.includes('GROUP BY path')
+                ? [{ path: '/roles', views: 7, visits: 4 }]
+                : [{ views: '12', visits: '5' }];
+        return new Response(JSON.stringify({ meta: [], data, rows: data.length }));
     };
     try {
         const stats = await (await call('GET', '/api/stats?days=30&pages=50')).json();
 
-        assert.equal(sent.init.headers.Authorization, 'Bearer analytics-token');
-        assert.equal(sent.body.variables.filter.siteTag, 'site');
-        assert.match(sent.body.query, /limit: 50, orderBy: \[count_DESC\]/);
+        assert.equal(queries.length, 3);
+        assert.ok(queries.every(q => q.url === 'https://api.cloudflare.com/client/v4/accounts/account/analytics_engine/sql' && q.auth === 'Bearer analytics-token'));
+        assert.ok(queries.every(q => q.sql.includes("INTERVAL '30' DAY") && q.sql.includes('FROM grimoire_visits')));
+        assert.match(queries.find(q => q.sql.includes('GROUP BY path')).sql, /LIMIT 50 FORMAT JSON$/);
         assert.deepEqual(stats.total, { views: 12, visits: 5 });
         assert.equal(stats.days, 30);
-        assert.deepEqual(stats.byDay.map(d => [d.date, d.views]), [['2026-12-01', 4], ['2026-12-02', 8]]);
+        assert.deepEqual(stats.byDay, [{ date: '2026-12-06', views: 4, visits: 2 }, { date: '2026-12-07', views: 8, visits: 3 }]);
         assert.deepEqual(stats.pages, [{ path: '/roles', views: 7, visits: 4 }]);
 
         const added = await (await call('POST', '/api/admins', { body: { name: 'Tomek' } })).json();
@@ -586,6 +612,5 @@ test('visit stats are for the owner only and come from Web Analytics, by day and
         globalThis.fetch = github;
         delete env.CF_ANALYTICS_TOKEN;
         delete env.CF_ACCOUNT_ID;
-        delete env.WEB_ANALYTICS_SITE_TAG;
     }
 });

@@ -17,17 +17,22 @@ run_worker_first = ["/api/*"]
 binding = "ADMINS"
 id = "9972abd1faeb495da3764af05fff4353"
 
+# Page views counted by the site itself (POST /api/hit), read back for the owners' statistics. Created on the
+# first write; the name is also VISITS_DATASET in src/index.js.
+[[analytics_engine_datasets]]
+binding = "VISITS"
+dataset = "grimoire_visits"
+
 [vars]
 REPOSITORY = "nemezis1/Grimoire-Studio"
 BRANCH = "main"
 COMMIT_EMAIL = "grzegorz1992@o2.pl"
 ALLOWED_ORIGINS = "http://localhost:5126"
-# Visit statistics for the owners (Cloudflare Web Analytics); the API token is the CF_ANALYTICS_TOKEN secret.
+# Visit statistics for the owners (the VISITS dataset above); the API token is the CF_ANALYTICS_TOKEN secret.
 CF_ACCOUNT_ID = "286cfb14f827151fcc3a62ac78d48ee7"
-WEB_ANALYTICS_SITE_TAG = "5f153b9259b54a83a21246d4a950e20a"
 
 # Secrets, set with `npx wrangler secret put <NAME>` (never in this file):
 #   GITHUB_TOKEN  fine-grained token: repository nemezis1/Grimoire-Studio, Contents read & write
 #   ADMIN_KEYS    JSON {"<admin name>": "<sha-256 hex>"}; add-admin.mjs prints an entry
 #   CF_ANALYTICS_TOKEN  Cloudflare API token with Account Analytics: Read, for the owners' visit statistics
-# Visit statistics also need CF_ACCOUNT_ID and WEB_ANALYTICS_SITE_TAG in [vars] above.
+# Visit statistics also need CF_ACCOUNT_ID in [vars] above.
