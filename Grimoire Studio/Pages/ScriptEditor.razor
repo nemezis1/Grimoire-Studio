@@ -336,7 +336,7 @@ else
     private void Generate()
     {
         var chosen = _selected.Select(_data!.FindRole).OfType<Role>().ToList();
-        var added = ScriptGenerator.Fill(_data, chosen, Matching(), _wanted, Random.Shared);
+        var added = ScriptGenerator.Fill(_data!, chosen, Matching(), _wanted, Random.Shared);
         foreach (var role in added)
         {
             _selected.Add(role.Id);

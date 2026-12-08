@@ -24,7 +24,7 @@
     Serve the repository data folder (JSON + icons) as wwwroot/data. Static web assets ignore linked files,
     so the folder is copied before build; wwwroot/data is git-ignored and must not be edited by hand.
   -->
-  <Target Name="CopyRepositoryData" BeforeTargets="BeforeBuild" DependsOnTargets="WriteDataVersion">
+  <Target Name="CopyRepositoryData" BeforeTargets="BeforeBuild" DependsOnTargets="WriteDataVersion;WriteIconManifest">
     <Copy SourceFiles="@(RepositoryData)"
           DestinationFiles="@(RepositoryData->'wwwroot\data\%(RecursiveDir)%(Filename)%(Extension)')"
           SkipUnchangedFiles="true" />
@@ -42,6 +42,32 @@
     <MakeDir Directories="wwwroot\data" />
     <WriteLinesToFile File="wwwroot\data\version.txt"
                       Lines="$([System.DateTime]::UtcNow.ToString(&quot;yyyy-MM-ddTHH:mm:ssZ&quot;))"
+                      Overwrite="true" />
+  </Target>
+
+  <!--
+    Icon manifest (wwwroot/data/icons.json): a SHA-256 (lowercase hex) of every role icon and script picture, by file name, so apps
+    that keep their own copy of the data (Blood) download only the icons that are new or changed:
+    {"icons": {"chef": "<sha-256 hex>", ...}, "editions": {"tb": "...", ...}}
+  -->
+  <Target Name="WriteIconManifest" Inputs="@(RepositoryData);$(MSBuildProjectFullPath)" Outputs="wwwroot\data\icons.json">
+    <ItemGroup>
+      <RoleIcon Include="..\data\icons\*.png" />
+      <EditionIcon Include="..\data\editions\*.png" />
+    </ItemGroup>
+    <GetFileHash Files="@(RoleIcon)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Items" ItemName="RoleIconHash" />
+    </GetFileHash>
+    <GetFileHash Files="@(EditionIcon)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Items" ItemName="EditionIconHash" />
+    </GetFileHash>
+    <PropertyGroup>
+      <RoleIconEntries>@(RoleIconHash->'    &quot;%(Filename)&quot;: &quot;%(FileHash)&quot;', ',%0A')</RoleIconEntries>
+      <EditionIconEntries>@(EditionIconHash->'    &quot;%(Filename)&quot;: &quot;%(FileHash)&quot;', ',%0A')</EditionIconEntries>
+    </PropertyGroup>
+    <MakeDir Directories="wwwroot\data" />
+    <WriteLinesToFile File="wwwroot\data\icons.json"
+                      Lines="{;  &quot;icons&quot;: {;$(RoleIconEntries.ToLowerInvariant());  },;  &quot;editions&quot;: {;$(EditionIconEntries.ToLowerInvariant());  };}"
                       Overwrite="true" />
   </Target>
 

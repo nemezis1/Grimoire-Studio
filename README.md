@@ -35,6 +35,18 @@ Id roli to małe litery i cyfry (`scarletwoman`, `pithag`). Każda zmiana danych
 dotnet test GrimoireStudio.Data.Tests
 ```
 
+## Dane dla innych aplikacji
+
+Strona udostępnia dane publicznie, bez klucza, pod `/data/` – np. dla aplikacji Blood, która trzyma ich kopię u siebie:
+
+- `roles.json`, `fabled.json`, `scripts.json`, `hatred.json`, `teams.json` – jak w folderze `data/`,
+- `icons/{id}.png` i `editions/{nazwa}.png` – ikony ról i obrazki skryptów,
+- `version.txt` – wersja danych (skrót commita); zmienia się przy każdym wdrożeniu, więc wystarczy ją porównać, żeby
+  wiedzieć, czy pobrać dane od nowa,
+- `icons.json` – SHA-256 (hex, małe litery) każdej ikony i obrazka skryptu, według nazwy pliku:
+  `{"icons": {"chef": "…"}, "editions": {"tb": "…"}}`; pobiera się tylko ikony nowe albo o innym skrócie. Plik
+  powstaje przy budowie strony (nie ma go w `data/`).
+
 ## Uruchomienie
 
 ```bash
