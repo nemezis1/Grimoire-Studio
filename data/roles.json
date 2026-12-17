@@ -1728,7 +1728,7 @@
     "remindersPl": [],
     "setup": false,
     "abilityEn": "Each night, you learn which alignment the Storyteller believes is winning: good, evil, or neither.",
-    "abilityPl": "Każdej nocy dowiadujesz się, która strona zdaniem Mistrza Gry obecnie wygrywa: dobro, zło czy żadna."
+    "abilityPl": "Każdej nocy dowiadujesz się od Mistrza Gry, która z drużyn według niego wygrywa: dobra, zła czy żadna."
   },
   {
     "id": "preacher",
