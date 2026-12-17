@@ -1842,7 +1842,7 @@
     "remindersPl": [ "?", "?", "?" ],
     "setup": false,
     "abilityEn": "You do not know what your ability is. Each day, privately guess what it is: you learn how accurate you are.",
-    "abilityPl": "Nie wiesz, jaka jest twoja zdolność. Każdego dnia spróbuj ją zgadnąć na osobności: Storyteller powie ci, jak blisko prawdy jesteś."
+    "abilityPl": "Nie wiesz, jaka jest twoja zdolność. Codziennie prywatnie możesz zgadnąć, jaka jest twoja zdolność; Dowiadujesz się, jak blisko jesteś poprawnej odpowiedzi."
   },
   {
     "id": "nightwatchman",
