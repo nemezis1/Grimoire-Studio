@@ -2145,10 +2145,10 @@
     "otherNightReminderEn": "If selected by the Huntsman, wake the Damsel, show 'You are' card and a not-in-play Townsfolk token.",
     "otherNightReminderPl": "Jeśli wybrana przez Myśliwego, obudź Panienkę i pokaż jej nową postać Mieszkańca.",
     "remindersEn": [ "Guess used" ],
-    "remindersPl": [ "Zgadywanie użyte" ],
+    "remindersPl": [ "Sługus zgadywał" ],
     "setup": false,
     "abilityEn": "All Minions know a Damsel is in play. If a Minion publicly guesses you (once), your team loses.",
-    "abilityPl": "Wszystkie Sługusy wiedzą, że Panienka jest w grze. Jeśli Sługus publicznie zgadnie, że jesteś Panienką (raz), twoja drużyna przegrywa."
+    "abilityPl": "Wszystkie Sługusy wiedzą, że Panienka jest w grze. Jeśli Sługus publicznie zgadnie, że jesteś Panienką, twoja drużyna przegrywa (Sługusy mogą zagadywać raz)."
   },
   {
     "id": "golem",
@@ -2164,7 +2164,7 @@
     "otherNightReminderEn": "",
     "otherNightReminderPl": "",
     "remindersEn": [ "Can not nominate" ],
-    "remindersPl": [ "Nie może nominować" ],
+    "remindersPl": [ "NIE może nominować" ],
     "setup": false,
     "abilityEn": "You may only nominate once per game. When you do, if the nominee is not the Demon, they die.",
     "abilityPl": "Możesz nominować tylko raz na grę. Jeśli nominowany gracz nie jest Demonem, ginie."
@@ -2186,7 +2186,7 @@
     "remindersPl": [],
     "setup": false,
     "abilityEn": "If you were the player most responsible for your team losing, you change alignment & win, even if dead.",
-    "abilityPl": "Jeśli byłeś graczem najbardziej odpowiedzialnym za przegraną swojej drużyny, zmieniasz przynależność i wygrywasz, nawet jeśli jesteś martwy."
+    "abilityPl": "Jeśli byłeś graczem najbardziej odpowiedzialnym za przegraną swojej drużyny, zmieniasz drużynę i wygrywasz, nawet jeśli jesteś martwy."
   },
   {
     "id": "widow",
