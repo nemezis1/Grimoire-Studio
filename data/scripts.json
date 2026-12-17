@@ -48,6 +48,12 @@
       "name": "Esencja Chaosu",
       "roles": [ "chef", "investigator", "washerwoman", "librarian", "empath", "fortuneteller", "undertaker", "monk", "slayer", "soldier", "ravenkeeper", "virgin", "mayor", "zealot", "saint", "recluse", "drunk", "poisoner", "spy", "scarletwoman", "baron", "imp", "legion" ],
       "customIcon": "custom"
+    },
+    {
+      "id": "lamentdusz",
+      "name": "Lament Dusz",
+      "roles": [ "amnesiac", "exorcist", "general", "gambler", "cannibal", "innkeeper", "towncrier", "minstrel", "slayer", "fisherman", "villageidiot", "nightwatchman", "soldier", "golem", "damsel", "drunk", "politician", "scarletwoman", "godfather", "summoner", "assassin", "yaggababble", "ojo", "po", "pukka" ],
+      "customIcon": "custom"
     }
   ]
 }
