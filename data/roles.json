@@ -944,12 +944,12 @@
     "firstNightReminderPl": "Pukka wskazuje gracza. Ten gracz zostaje otruty.",
     "otherNight": 260,
     "otherNightReminderEn": "The Pukka points to a player. That player is poisoned. The previously poisoned player dies.",
-    "otherNightReminderPl": "Pukka wskazuje gracza. Ten gracz zostaje otruty. Gracz otruty poprzedniej nocy ginie.",
-    "remindersEn": [ "Poisoned", "Poisoned", "Dead" ],
-    "remindersPl": [ "Otruty", "Otruty", "Martwy" ],
+    "otherNightReminderPl": "Pukka wskazuje gracza. Ten gracz zostaje otruty. Gracz otruty poprzednio ginie.",
+    "remindersEn": [ "Poisoned", "Dead" ],
+    "remindersPl": [ "Otruty", "Śmierć" ],
     "setup": false,
     "abilityEn": "Each night, choose a player: they are poisoned. The previously poisoned player dies then becomes healthy.",
-    "abilityPl": "Każdej nocy wybierz gracza: ten gracz jest zatruty. Gracz zatruty poprzedniej nocy ginie następnie staję się zdrowy."
+    "abilityPl": "Każdej nocy wybierz gracza: ten gracz jest zatruty. Poprzednio zatruty gracz ginie, a następnie staje się zdrowy."
   },
   {
     "id": "shabaloth",
