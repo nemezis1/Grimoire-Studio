@@ -593,7 +593,7 @@
   {
     "id": "innkeeper",
     "nameEn": "Innkeeper",
-    "namePl": "Oberżysta",
+    "namePl": "Karczmarz",
     "edition": "bmr",
     "isOfficial": true,
     "team": "townsfolk",
@@ -604,10 +604,10 @@
     "otherNightReminderEn": "The previously protected and drunk players lose those markers. The Innkeeper points to two players. Those players are protected. One is drunk.",
     "otherNightReminderPl": "Gracze wcześniej chronieni i pijani tracą te statusy. Oberżysta wskazuje dwóch graczy. Ci gracze są chronieni. Jeden z nich staje się pijany.",
     "remindersEn": [ "Safe", "Safe", "Drunk" ],
-    "remindersPl": [ "Bezpieczny", "Bezpieczny", "Pijany" ],
+    "remindersPl": [ "Chroniony", "Chroniony", "Pijany" ],
     "setup": false,
     "abilityEn": "Each night*, choose 2 players: they can't die tonight, but 1 is drunk until dusk.",
-    "abilityPl": "Każdej nocy* wybierz 2 graczy, nie mogą umrzeć tej nocy ale jeden z nich jest pijany do zmierzchu."
+    "abilityPl": "Każdej nocy* wybierz 2 graczy. Tej nocy nie mogą umrzeć, ale jeden z nich jest pijany od zmierzchu."
   },
   {
     "id": "gambler",
@@ -1896,10 +1896,10 @@
     "otherNightReminderEn": "",
     "otherNightReminderPl": "",
     "remindersEn": [ "No ability" ],
-    "remindersPl": [ "Brak zdolności" ],
+    "remindersPl": [ "Użyta" ],
     "setup": false,
     "abilityEn": "Once per game, during the day, visit the Storyteller for some advice to help you win.",
-    "abilityPl": "Raz na grę, w ciągu dnia, poproś Storytellera o radę, która pomoże twojej drużynie wygrać."
+    "abilityPl": "Raz w trakcie gry za dnia odwiedź Mistrza Gry, aby dostać poradę, która pomoże ci wygrać."
   },
   {
     "id": "huntsman",
