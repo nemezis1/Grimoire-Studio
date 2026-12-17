@@ -379,7 +379,7 @@
     "remindersPl": [ "Demon" ],
     "setup": false,
     "abilityEn": "If there are 5 or more players alive & the Demon dies, you become the Demon. (Travellers don’t count)",
-    "abilityPl": "Jeśli Demon zginie gdy w grze  jest 5 lub więcej żyjących graczy (Wędrowcy się nie liczą) stajesz się Demonem."
+    "abilityPl": "Jeśli Demon zginie, gdy w grze \u00A0jest 5 lub więcej żyjących graczy (Wędrowcy się nie liczą) stajesz się Demonem."
   },
   {
     "id": "baron",
@@ -851,10 +851,10 @@
     "otherNightReminderEn": "If an Outsider died today: The Godfather points to a player. That player dies.",
     "otherNightReminderPl": "Jeśli dzisiaj zginął Przybysz: Ojciec Chrzestny wskazuje gracza. Ten gracz ginie.",
     "remindersEn": [ "Died today", "Dead" ],
-    "remindersPl": [ "Zginął dzisiaj", "Martwy" ],
+    "remindersPl": [ "Umarł za dnia", "Śmierć" ],
     "setup": true,
     "abilityEn": "You start knowing which Outsiders are in play. If 1 died today, choose a player tonight: they die. [−1 or +1 Outsider]",
-    "abilityPl": "Zaczynasz wiedząc jacy Przybysze są w grze. Jeśli któryś z Przybyszy zginie w ciągu dnia, w nocy wybierasz  gracza – ten gracz ginie. [-1 lub +1 Przybysz]"
+    "abilityPl": "Zaczynasz wiedząc, jacy Przybysze są w grze. Jeśli któryś z Przybyszy zginie w ciągu dnia, w nocy wybierasz \u00A0gracza – ten gracz ginie. [-1 lub +1 Przybysz]"
   },
   {
     "id": "devilsadvocate",
