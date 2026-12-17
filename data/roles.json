@@ -2482,21 +2482,21 @@
   {
     "id": "villageidiot",
     "nameEn": "Village Idiot",
-    "namePl": "Wioskowy głupek",
+    "namePl": "Wioskowy Głupek",
     "edition": "",
     "isOfficial": true,
     "team": "townsfolk",
     "firstNight": 440,
     "firstNightReminderEn": "",
-    "firstNightReminderPl": "Każdej nocy wybieraj gracza: dowiadujesz się w jakiej jest drużynie.",
+    "firstNightReminderPl": "Gracz powinien wybrać jednego gracza. W zależności od drużyny wskazanej osoby pokaż kciuk w górę (dobry), kciuk w dół (zły).",
     "otherNight": 610,
     "otherNightReminderEn": "",
-    "otherNightReminderPl": "Każdej nocy wybieraj gracza: dowiadujesz się w jakiej jest drużynie.",
+    "otherNightReminderPl": "Gracz powinien wybrać jednego gracza. W zależności od drużyny wskazanej osoby pokaż kciuk w górę (dobry), kciuk w dół (zły).",
     "remindersEn": [ "Drunk" ],
     "remindersPl": [ "Pijany" ],
     "setup": true,
     "abilityEn": "Each night, choose a player: you learn their alignment. [+0 to +2 Village Idiots. 1 of the extras is drunk]",
-    "abilityPl": "Każdej nocy wybieraj gracza: dowiadujesz się w jakiej jest drużynie. [+0 do +2 Wioskowych głupków. Jeden zdodatkowych jest pijany]."
+    "abilityPl": "Każdej nocy wybierz gracza: dowiadujesz się w jakiej jest drużynie. [+0 do +2 Wioskowych Głupków. Jeden z dodatkowych jest pijany]."
   },
   {
     "id": "alsaahir",
