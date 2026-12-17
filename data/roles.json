@@ -702,7 +702,7 @@
     "remindersPl": [ "Wszyscy pijani" ],
     "setup": false,
     "abilityEn": "When a Minion dies by execution, all other players (except Travellers) are drunk until dusk tomorrow.",
-    "abilityPl": "Gdy Sługus umrze po przez egzekucję, pozostali gracze (oprócz Wędrowców) są pijani aż do zmierzchu następnego dnia."
+    "abilityPl": "Gdy Sługus umrze poprzez egzekucję, pozostali gracze (oprócz Wędrowców) są pijani aż do zmierzchu następnego dnia."
   },
   {
     "id": "tealady",
