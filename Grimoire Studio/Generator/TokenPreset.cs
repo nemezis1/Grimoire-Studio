@@ -15,6 +15,8 @@ public sealed record TokenPreset
     public double TextVertical { get; init; }
     public string TextColor { get; init; } = "#000000";
 
+    /// <summary>Player tokens without the ability text.</summary>
+    public bool HideDescription { get; init; }
     public string DescriptionFont { get; init; } = TokenFonts.DefaultDescription;
     public int DescriptionFontSize { get; init; } = 25;
     public double DescriptionVertical { get; init; }
@@ -50,6 +52,7 @@ public sealed record TokenPreset
         LetterSpacing = s.LetterSpacing,
         TextVertical = s.TextVertical,
         TextColor = s.TextColor,
+        HideDescription = s.HideDescription,
         DescriptionFont = s.DescriptionFont,
         DescriptionFontSize = s.DescriptionFontSize,
         DescriptionVertical = s.DescriptionVertical,
@@ -76,6 +79,7 @@ public sealed record TokenPreset
         s.LetterSpacing = LetterSpacing;
         s.TextVertical = TextVertical;
         s.TextColor = TextColor;
+        s.HideDescription = HideDescription;
         s.DescriptionFont = DescriptionFont;
         s.DescriptionFontSize = DescriptionFontSize;
         s.DescriptionVertical = DescriptionVertical;

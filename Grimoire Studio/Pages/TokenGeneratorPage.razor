@@ -180,6 +180,10 @@
         {
             <section class="panel">
                 <h2>Opis</h2>
+                <label class="field field--inline">
+                    <input type="checkbox" @bind="_settings.HideDescription" />
+                    <span>Ukryj opis</span>
+                </label>
                 <label class="field">
                     <span>Tekst</span>
                     <textarea rows="3" @bind="_settings.Description" @bind:event="oninput"></textarea>

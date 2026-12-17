@@ -25,6 +25,10 @@ public sealed class TokenSettings
     public string TextColor { get; set; } = "#000000";
 
     public string Description { get; set; } = string.Empty;
+
+    /// <summary>Leaves the ability text off player tokens; <see cref="Description"/> is kept for turning it back on.</summary>
+    public bool HideDescription { get; set; }
+
     public string DescriptionFont { get; set; } = TokenFonts.DefaultDescription;
     public int DescriptionFontSize { get; set; } = 25;
 

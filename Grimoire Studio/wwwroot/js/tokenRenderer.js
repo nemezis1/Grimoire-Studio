@@ -284,7 +284,8 @@ function layoutPlayer(ctx, s, assets, r, k) {
     const topLeafBottom = Math.max(0, ...centreLeaves.map(slice => slice.bottom));
     const descTop = Math.max(r - inner + 4 * k, topLeafBottom + margin) + s.descriptionVertical * r;
     let lines = [];
-    if (s.description?.trim()) {
+    // Hidden description: the picture then takes its space as with an empty one.
+    if (!s.hideDescription && s.description?.trim()) {
         ctx.font = fontCss('normal', descSize, s.descriptionFont);
         // In the upper half the top of a line is its narrowest point.
         lines = wrap(ctx, s.description, i => Math.max(descSize * 4, halfWidthAt(descTop + i * lineHeight) * 1.84));
