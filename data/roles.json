@@ -1853,15 +1853,15 @@
     "team": "townsfolk",
     "firstNight": 470,
     "firstNightReminderEn": "The Nightwatchman may point to a player. Wake that player, show the 'This character selected you' card and the Nightwatchman token, then point to the Nightwatchman player.",
-    "firstNightReminderPl": "Stróż Nocny może wskazać gracza. Obudź go i pokaż mu, kto jest Stróżem.",
+    "firstNightReminderPl": "Stróż Nocny może wskazać gracza (po wyborze uśpij go z powrotem). Obudź wskazanego gracza i pokaż mu, kto jest Stróżem.",
     "otherNight": 650,
     "otherNightReminderEn": "The Nightwatchman may point to a player. Wake that player, show the 'This character selected you' card and the Nightwatchman token, then point to the Nightwatchman player.",
-    "otherNightReminderPl": "Stróż Nocny może wskazać gracza. Obudź go i pokaż mu, kto jest Stróżem.",
+    "otherNightReminderPl": "Stróż Nocny może wskazać gracza (po wyborze uśpij go z powrotem). Obudź wskazanego gracza i pokaż mu, kto jest Stróżem.",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Brak zdolności" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose a player: they learn who you are.",
-    "abilityPl": "Raz na grę, w nocy, wybierz gracza: dowiaduje się on, kim jesteś."
+    "abilityPl": "Raz w trakcie gry, w nocy, wybierz gracza: dowiaduje się on, kim jesteś."
   },
   {
     "id": "engineer",
