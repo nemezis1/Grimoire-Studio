@@ -889,10 +889,10 @@
     "otherNightReminderEn": "If the Assassin has not yet used their ability: The Assassin either shows the 'no' head signal, or points to a player. That player dies.",
     "otherNightReminderPl": "Jeśli Zabójca nie użył jeszcze zdolności: Może wskazać gracza. Ten gracz ginie.",
     "remindersEn": [ "Dead", "No ability" ],
-    "remindersPl": [ "Martwy", "Brak zdolności" ],
+    "remindersPl": [ "Śmierć", "Użyta" ],
     "setup": false,
     "abilityEn": "Once per game, at night*, choose a player: they die, even if for some reason they could not.",
-    "abilityPl": "Raz podczas gry w nocy* wybierz gracza. Tan gracz ginie nawet jeśli są powody dla których nie mógł by być zabity."
+    "abilityPl": "Raz podczas gry w nocy* wybierz gracza. Ten gracz ginie, nawet jeśli są powody, dla których nie mógłby być zabity."
   },
   {
     "id": "mastermind",
