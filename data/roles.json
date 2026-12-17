@@ -2876,7 +2876,7 @@
     "remindersPl": [ "Noc 1", "Noc 2", "Noc 3" ],
     "setup": true,
     "abilityEn": "You get 3 bluffs. On the 3rd night, choose a player: they become an evil Demon of your choice. [No Demon]",
-    "abilityPl": "Dostajesz 3 blefy. Trzeciej nocy wybierz gracza: staje się złym Demonem, którego wybierzesz. [Brak Demona]"
+    "abilityPl": "Rozpoczynasz grę z 3 blefami. Trzeciej nocy wybierz gracza: staje się złym Demonem, którego wybierzesz. [Brak Demona]"
   },
   {
     "id": "vizier",
