@@ -2947,12 +2947,12 @@
     "firstNightReminderPl": "",
     "otherNight": 321,
     "otherNightReminderEn": "The Ojo chooses a character.",
-    "otherNightReminderPl": "Ojo wybiera postać.",
+    "otherNightReminderPl": "Ojo wybiera postać. Ta postać ginie, jeśli jest w grze; gdy jej nie ma, Ty wybierasz kto umrze.",
     "remindersEn": [ "Dead" ],
-    "remindersPl": [ "Martwy" ],
+    "remindersPl": [ "Śmierć" ],
     "setup": false,
     "abilityEn": "Each night*, choose a character: they die. If they are not in play, the Storyteller chooses who dies.",
-    "abilityPl": "Każdej nocy* wybierz postać: ginie. Jeśli nie ma jej w grze, Narrator wybiera, kto ginie."
+    "abilityPl": "Każdej nocy* wybierz postać: ta postać ginie. Jeśli nie ma jej w grze, Mistrz Gry wybiera, kto umrze."
   },
   {
     "id": "kazali",
