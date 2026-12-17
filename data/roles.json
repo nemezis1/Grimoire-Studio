@@ -2046,14 +2046,14 @@
     "firstNight": 0,
     "firstNightReminderEn": "",
     "firstNightReminderPl": "",
-    "otherNight": 0,
+    "otherNight": 19,
     "otherNightReminderEn": "",
-    "otherNightReminderPl": "",
+    "otherNightReminderPl": "Sprawdź, czy Kanibal ma zdolność i obudź go wtedy, kiedy budziłaby się postać, której zdolność posiada.",
     "remindersEn": [ "Poisoned", "Died today" ],
-    "remindersPl": [ "Otruty", "Zginął dzisiaj" ],
+    "remindersPl": [ "Otruty", "Ma tę zdolność" ],
     "setup": false,
     "abilityEn": "You have the ability of the recently killed executee. If they are evil, you are poisoned until a good player dies by execution.",
-    "abilityPl": "Przejmujesz zdolność ostatnio straconego gracza. Jeśli był on zły, jesteś otruty, dopóki dobry gracz nie zginie w egzekucji."
+    "abilityPl": "Masz zdolność ostatniej osoby poddanej egzekucji. Jeśli byli źli jesteś zatruty, dopóki dobry gracz nie zostanie zabity przez egzekucję."
   },
   {
     "id": "snitch",
