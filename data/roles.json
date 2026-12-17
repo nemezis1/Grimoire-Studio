@@ -284,7 +284,7 @@
     "remindersGlobalPl": [ "Pijak" ],
     "setup": true,
     "abilityEn": "You do not know you are the Drunk. You think you are a Townsfolk character, but you are not.",
-    "abilityPl": "Nie wiesz że jesteś pijakiem. Myślisz że jesteś Mieszkańcem ale tak naprawdę nim nie jesteś."
+    "abilityPl": "Nie wiesz, że jesteś pijakiem. Myślisz, że jesteś Mieszkańcem, ale tak naprawdę nim nie jesteś."
   },
   {
     "id": "recluse",
