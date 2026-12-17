@@ -984,10 +984,10 @@
     "otherNightReminderEn": "If the Po chose no-one the previous night: The Po points to three players. Otherwise: The Po either shows the 'no' head signal , or points to a player. Chosen players die",
     "otherNightReminderPl": "Jeśli Po nikogo nie wybrał ostatniej nocy: Wskazuje trzech graczy. W przeciwnym razie: Może wskazać jednego gracza. Wybrani gracze giną.",
     "remindersEn": [ "Dead", "Dead", "Dead", "3 Attacks" ],
-    "remindersPl": [ "Martwy", "Martwy", "Martwy", "3 ataki" ],
+    "remindersPl": [ "Śmierć 1", "Śmierć 2", "Śmierć 3", "Atak x3" ],
     "setup": false,
     "abilityEn": "Each night*, you may choose a player: they die. If your last choice was no-one, choose 3 players tonight.",
-    "abilityPl": "Każdej nocy* możesz wybrać gracza: on ginie. Jeśli ostatnim razem nie wybrałeś nikogo, tej nocy wybierasz 3 graczy."
+    "abilityPl": "Każdej nocy* możesz wybrać gracza: ten gracz ginie. Jeśli ostatnim razem nie wybrałeś nikogo, tej nocy wybierasz 3 graczy."
   },
   {
     "id": "apprentice",
