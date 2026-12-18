@@ -53,6 +53,11 @@
       "id": "lamentdusz",
       "name": "Lament Dusz",
       "roles": [ "amnesiac", "exorcist", "general", "gambler", "cannibal", "innkeeper", "towncrier", "minstrel", "slayer", "fisherman", "villageidiot", "nightwatchman", "soldier", "golem", "damsel", "drunk", "politician", "scarletwoman", "godfather", "summoner", "assassin", "yaggababble", "ojo", "po", "pukka" ]
+    },
+    {
+      "id": "przekretywykretyikretacze",
+      "name": "Przekręty, wykręty i krętacze",
+      "roles": [ "chef", "washerwoman", "grandmother", "librarian", "sailor", "balloonist", "chambermaid", "flowergirl", "innkeeper", "slayer", "juggler", "amnesiac", "poppygrower", "goon", "tinker", "sweetheart", "moonchild", "godfather", "witch", "pithag", "marionette", "pukka", "nodashii", "vigormortis", "lleech" ]
     }
   ]
 }
