@@ -1,26 +1,26 @@
 @using Grimoire_Studio.Generator
 
-<select value="@Value" @onchange="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)" style="font-family: '@Value'">
+<select value="@Value" @onchange="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)" style="font-family: @(Value.Length > 0 ? $"'{Value}'" : PlainFont)">
     @if (EmptyLabel is not null)
     {
-        <option value="">@EmptyLabel</option>
+        <option value="" style="font-family: @PlainFont">@EmptyLabel</option>
     }
     @if (Custom.Count > 0)
     {
-        <optgroup label="Własne">
+        <optgroup label="Własne" style="font-family: @PlainFont">
             @foreach (var font in Custom)
             {
                 <option value="@font" style="font-family: '@font'">@font</option>
             }
         </optgroup>
     }
-    <optgroup label="Dołączone">
+    <optgroup label="Dołączone" style="font-family: @PlainFont">
         @foreach (var font in TokenFonts.Bundled)
         {
             <option value="@font" style="font-family: '@font'">@font</option>
         }
     </optgroup>
-    <optgroup label="Systemowe">
+    <optgroup label="Systemowe" style="font-family: @PlainFont">
         @foreach (var font in TokenFonts.Common)
         {
             <option value="@font" style="font-family: '@font'">@font</option>
@@ -29,6 +29,12 @@
 </select>
 
 @code {
+    /// <summary>
+    /// Font of the parts that are not a font sample (group labels, the empty option). Without it they take the
+    /// selected font from the select, e.g. a script font.
+    /// </summary>
+    private const string PlainFont = "system-ui, sans-serif";
+
     [Parameter]
     public string Value { get; set; } = string.Empty;
 
