@@ -8,6 +8,15 @@ public sealed class ScriptPrintOptions
     /// <summary>Bundled calligraphic font of the page titles (wwwroot/Fonts/GreatVibes.ttf).</summary>
     public const string TitleFont = "Great Vibes";
 
+    /// <summary>Font of the page titles (script name).</summary>
+    public string TitleFontFamily { get; set; } = TitleFont;
+
+    /// <summary>Font of everything else on the pages; empty is the system font.</summary>
+    public string TextFontFamily { get; set; } = string.Empty;
+
+    /// <summary>The chosen fonts, to load before measuring and printing.</summary>
+    public string[] Fonts() => new[] { TitleFontFamily, TextFontFamily }.Where(f => f.Length > 0).Distinct().ToArray();
+
     /// <summary>1 or 2 columns of roles on the character sheet.</summary>
     public int Columns { get; set; } = 2;
 

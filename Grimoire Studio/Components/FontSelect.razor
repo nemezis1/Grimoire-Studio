@@ -1,6 +1,10 @@
 @using Grimoire_Studio.Generator
 
 <select value="@Value" @onchange="e => ValueChanged.InvokeAsync(e.Value?.ToString() ?? string.Empty)" style="font-family: '@Value'">
+    @if (EmptyLabel is not null)
+    {
+        <option value="">@EmptyLabel</option>
+    }
     @if (Custom.Count > 0)
     {
         <optgroup label="Własne">
@@ -34,4 +38,8 @@
     /// <summary>Fonts added in this browser (see TokenRenderer.LoadCustomFontsAsync).</summary>
     [Parameter]
     public IReadOnlyList<string> Custom { get; set; } = [];
+
+    /// <summary>Label of an extra first option with an empty value (e.g. the system font); none when null.</summary>
+    [Parameter]
+    public string? EmptyLabel { get; set; }
 }
