@@ -200,6 +200,7 @@ public partial class TokenGeneratorPage
         _confirmDeletePreset = false;
         var preset = _presets.FirstOrDefault(p => p.Name == _selectedPreset);
         preset?.ApplyTo(_settings);
+        UseForBulk(preset);
 
         // A preset with borders by team brings its rows; one without keeps the token's own border.
         _teamBordersOn = preset?.TeamBorders is not null;
@@ -215,7 +216,7 @@ public partial class TokenGeneratorPage
         ApplyTeamBorderRow();
     }
 
-    /// <summary>Restores the default look; text, description, pictures and leaf markers stay.</summary>
+    /// <summary>Restores the default look, background included; text, description, the picture and leaf markers stay.</summary>
     private void ResetStyle()
     {
         var type = _settings.TokenType;
@@ -265,6 +266,28 @@ public partial class TokenGeneratorPage
             : "Przeglądarka nie pozwoliła zapisać presetu (tryb prywatny lub brak miejsca).";
         _selectedPreset = name;
         _presetName = string.Empty;
+        UseForBulk(preset);
+    }
+
+    /// <summary>
+    /// "Cały skrypt" follows the preset chosen or saved above, for its token type: otherwise it silently keeps the
+    /// default look (and background) while the preview shows the preset.
+    /// </summary>
+    private void UseForBulk(TokenPreset? preset)
+    {
+        if (preset is null)
+        {
+            return;
+        }
+
+        if (preset.TokenType == TokenSettings.ReminderType)
+        {
+            _bulkReminderPreset = preset.Name;
+        }
+        else
+        {
+            _bulkPlayerPreset = preset.Name;
+        }
     }
 
     /// <summary>The first click on "Usuń" (preset) and on "Wyczyść arkusz" asks to confirm.</summary>
@@ -375,7 +398,10 @@ public partial class TokenGeneratorPage
         return tokens;
     }
 
-    /// <summary>Empty token with the look of a saved preset, or the default look when none is chosen.</summary>
+    /// <summary>
+    /// Empty token with the look of a saved preset, or the default look when none is chosen; with no preset the
+    /// backgrounds picked in the editor for each type still apply.
+    /// </summary>
     private TokenSettings Styled(string presetName, string tokenType)
     {
         var settings = new TokenSettings();
@@ -383,9 +409,14 @@ public partial class TokenGeneratorPage
         {
             preset.ApplyTo(settings);
         }
-        else if (tokenType == TokenSettings.ReminderType)
+        else
         {
-            settings.TextVertical = TokenSettings.ReminderTextVertical;
+            settings.PlayerBackgroundUrl = _settings.PlayerBackgroundUrl;
+            settings.ReminderBackgroundUrl = _settings.ReminderBackgroundUrl;
+            if (tokenType == TokenSettings.ReminderType)
+            {
+                settings.TextVertical = TokenSettings.ReminderTextVertical;
+            }
         }
 
         settings.TokenType = tokenType;

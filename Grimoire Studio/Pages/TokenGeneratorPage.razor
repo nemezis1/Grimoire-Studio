@@ -14,7 +14,7 @@
     <div class="generator__controls">
         <section class="panel">
             <h2>Preset</h2>
-            <p class="muted small">Zapisuje wygląd tokena (czcionki, rozmiary, kolory, położenie, rozmiar wydruku) w tej przeglądarce. Treść i obrazki nie są zapisywane.</p>
+            <p class="muted small">Zapisuje wygląd tokena (czcionki, rozmiary, kolory, położenie, tło, rozmiar wydruku) w tej przeglądarce. Treść i obrazek nie są zapisywane.</p>
             @* Each control on its own line with its buttons under it, the same way for both. *@
             <div class="preset-block">
                 <label class="field">
@@ -99,7 +99,7 @@
             var bulk = BulkTokens();
             <section class="panel">
                 <h2>Cały skrypt</h2>
-                <p class="muted small">Dodaje do arkusza tokeny wszystkich postaci ze skryptu i ich przypominajki, każde w wybranym presecie.</p>
+                <p class="muted small">Dodaje do arkusza tokeny wszystkich postaci ze skryptu i ich przypominajki, każde w wybranym presecie. Bez presetu dostają tła wybrane w sekcji „Obrazek i tło” dla postaci i przypominajek.</p>
                 <label class="field">
                     <span>Skrypt</span>
                     <select @bind="_bulkScript">

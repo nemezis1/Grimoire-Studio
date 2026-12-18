@@ -1,8 +1,10 @@
+using System.Text.Json.Serialization;
+
 namespace Grimoire_Studio.Generator;
 
 /// <summary>
-/// Saved look of a token (fonts, sizes, colours, positions, print size). Content — text, description, pictures and
-/// leaf markers — is not part of a preset, so one preset can be applied to every role.
+/// Saved look of a token (fonts, sizes, colours, positions, background, print size). Content — text, description,
+/// the picture and leaf markers — is not part of a preset, so one preset can be applied to every role.
 /// </summary>
 public sealed record TokenPreset
 {
@@ -29,6 +31,34 @@ public sealed record TokenPreset
     public string? BorderColor2 { get; init; }
     public int BorderThickness { get; init; } = 20;
     public double LeafScale { get; init; } = 1.0;
+
+    /// <summary>Custom background of player tokens (data URL); null keeps the default art. Part of the look, unlike the picture.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PlayerBackgroundUrl { get; init; }
+
+    /// <summary>Custom background of reminder tokens (data URL); null keeps the default art.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ReminderBackgroundUrl { get; init; }
+
+    /// <summary>Presets saved with a single background: it belongs to the preset's type, which is written before it.</summary>
+    [JsonInclude]
+    [JsonPropertyName("backgroundUrl")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    private string? LegacyBackgroundUrl
+    {
+        get => null;
+        init
+        {
+            if (TokenType == TokenSettings.ReminderType)
+            {
+                ReminderBackgroundUrl ??= value;
+            }
+            else
+            {
+                PlayerBackgroundUrl ??= value;
+            }
+        }
+    }
 
     public double PlayerSizeCm { get; init; } = TokenSettings.DefaultPlayerSizeCm;
     public double ReminderSizeCm { get; init; } = TokenSettings.DefaultReminderSizeCm;
@@ -63,6 +93,8 @@ public sealed record TokenPreset
         BorderColor2 = s.BorderColor2,
         BorderThickness = s.BorderThickness,
         LeafScale = s.LeafScale,
+        PlayerBackgroundUrl = s.PlayerBackgroundUrl,
+        ReminderBackgroundUrl = s.ReminderBackgroundUrl,
         PlayerSizeCm = s.PlayerSizeCm,
         ReminderSizeCm = s.ReminderSizeCm,
         Dpi = s.Dpi,
@@ -90,6 +122,8 @@ public sealed record TokenPreset
         s.BorderColor2 = BorderColor2;
         s.BorderThickness = BorderThickness;
         s.LeafScale = LeafScale;
+        s.PlayerBackgroundUrl = PlayerBackgroundUrl;
+        s.ReminderBackgroundUrl = ReminderBackgroundUrl;
         s.PlayerSizeCm = PlayerSizeCm;
         s.ReminderSizeCm = ReminderSizeCm;
         s.Dpi = Dpi;

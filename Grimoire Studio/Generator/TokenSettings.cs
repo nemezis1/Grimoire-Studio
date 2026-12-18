@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using GrimoireStudio.Data;
 
 namespace Grimoire_Studio.Generator;
@@ -43,8 +44,42 @@ public sealed class TokenSettings
     public double ImageVertical { get; set; }
     public double ImageHorizontal { get; set; }
 
-    /// <summary>Custom background (data URL); empty means the default art for <see cref="TokenType"/>.</summary>
-    public string? BackgroundUrl { get; set; }
+    /// <summary>Custom background of player tokens (data URL); null means the default art.</summary>
+    public string? PlayerBackgroundUrl { get; set; }
+
+    /// <summary>Custom background of reminder tokens (data URL); null means the default art.</summary>
+    public string? ReminderBackgroundUrl { get; set; }
+
+    /// <summary>Custom background of the current <see cref="TokenType"/>; switching type shows that type's own.</summary>
+    [JsonIgnore]
+    public string? BackgroundUrl
+    {
+        get => IsPlayer ? PlayerBackgroundUrl : ReminderBackgroundUrl;
+        set
+        {
+            if (IsPlayer)
+            {
+                PlayerBackgroundUrl = value;
+            }
+            else
+            {
+                ReminderBackgroundUrl = value;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Sheets saved before the split had one "backgroundUrl"; it belongs to the saved token's type, which is written
+    /// before it.
+    /// </summary>
+    [JsonInclude]
+    [JsonPropertyName("backgroundUrl")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    private string? LegacyBackgroundUrl
+    {
+        get => null;
+        set => BackgroundUrl ??= value;
+    }
 
     public string EffectiveBackgroundUrl => BackgroundUrl
         ?? (TokenType == PlayerType ? "Assets/token.png" : "Assets/reminder.png");
