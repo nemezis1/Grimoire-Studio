@@ -52,8 +52,7 @@
     {
       "id": "lamentdusz",
       "name": "Lament Dusz",
-      "roles": [ "amnesiac", "exorcist", "general", "gambler", "cannibal", "innkeeper", "towncrier", "minstrel", "slayer", "fisherman", "villageidiot", "nightwatchman", "soldier", "golem", "damsel", "drunk", "politician", "scarletwoman", "godfather", "summoner", "assassin", "yaggababble", "ojo", "po", "pukka" ],
-      "customIcon": "custom"
+      "roles": [ "amnesiac", "exorcist", "general", "gambler", "cannibal", "innkeeper", "towncrier", "minstrel", "slayer", "fisherman", "villageidiot", "nightwatchman", "soldier", "golem", "damsel", "drunk", "politician", "scarletwoman", "godfather", "summoner", "assassin", "yaggababble", "ojo", "po", "pukka" ]
     }
   ]
 }
