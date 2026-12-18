@@ -1668,10 +1668,10 @@
     "otherNightReminderEn": "",
     "otherNightReminderPl": "",
     "remindersEn": [ "Know", "Know", "Know" ],
-    "remindersPl": [ "Wie", "Wie", "Wie" ],
+    "remindersPl": [ "Wskazany", "Wskazany", "Wskazany" ],
     "setup": false,
     "abilityEn": "You start knowing 3 players, 1 and only 1 of which is evil.",
-    "abilityPl": "Zaczynasz grę, znając 3 graczy, z których jeden i tylko jeden jest zły."
+    "abilityPl": "Rozpoczynasz grę znając 3 gracz, z których 1 i tylko jeden jest zły."
   },
   {
     "id": "bountyhunter",
