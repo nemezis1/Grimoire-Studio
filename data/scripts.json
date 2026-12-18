@@ -44,7 +44,7 @@
     },
     {
       "id": "ech",
-      "name": "Esencja Chaosu",
+      "name": "Esencja Chaosu +",
       "roles": [ "chef", "investigator", "washerwoman", "librarian", "empath", "fortuneteller", "undertaker", "monk", "slayer", "soldier", "ravenkeeper", "virgin", "mayor", "zealot", "saint", "recluse", "drunk", "poisoner", "spy", "scarletwoman", "baron", "imp", "legion" ]
     },
     {
@@ -56,6 +56,12 @@
       "id": "przekretywykretyikretacze",
       "name": "Przekręty, wykręty i krętacze",
       "roles": [ "chef", "washerwoman", "grandmother", "librarian", "sailor", "balloonist", "chambermaid", "flowergirl", "innkeeper", "slayer", "juggler", "amnesiac", "poppygrower", "goon", "tinker", "sweetheart", "moonchild", "godfather", "witch", "pithag", "marionette", "pukka", "nodashii", "vigormortis", "lleech" ]
+    },
+    {
+      "id": "esencjachaosu",
+      "name": "Esencja Chaosu",
+      "roles": [ "chef", "investigator", "washerwoman", "librarian", "empath", "fortuneteller", "undertaker", "monk", "slayer", "soldier", "ravenkeeper", "virgin", "mayor", "saint", "recluse", "drunk", "butler", "poisoner", "spy", "scarletwoman", "baron", "imp" ],
+      "customIcon": "ech"
     }
   ]
 }
