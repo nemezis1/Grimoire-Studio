@@ -1,0 +1,89 @@
+@* Remembers a list page's filters (its query string) in this browser and offers to clear them all. *@
+@inject NavigationManager Nav
+@inject LocalStore Store
+@implements IDisposable
+
+@* Always there, so the row does not shift when the first filter is set; disabled while nothing is. *@
+<button class="button button--ghost filters__clear" title="Usuwa wyszukiwanie, filtry i sortowanie" disabled="@(!Active)" @onclick="Clear">Wyczyść wszystko</button>
+
+@code {
+    /// <summary>Name of the page's saved filters, e.g. "roles".</summary>
+    [Parameter, EditorRequired]
+    public string Key { get; set; } = string.Empty;
+
+    /// <summary>Parameters cleared with the others but not remembered: the search text belongs to one visit.</summary>
+    [Parameter]
+    public IReadOnlyCollection<string> NotSaved { get; set; } = ["q"];
+
+    private string _path = string.Empty;
+
+    private string StorageKey => $"grimoire-studio.filters.{Key}";
+
+    private bool Active => Parameters().Count > 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _path = Path(Nav.Uri);
+        Nav.LocationChanged += OnLocationChanged;
+
+        // A bare address brings back the last filters; a link with its own filters (e.g. from a script page) wins.
+        if (Parameters().Count == 0)
+        {
+            if (await Store.GetSettingAsync(StorageKey) is { Length: > 0 } saved)
+            {
+                Nav.NavigateTo($"{_path}?{saved}", replace: true);
+            }
+        }
+        else if (Parameters().Any(p => !NotSaved.Contains(p.Name)))
+        {
+            // A link with only a search (e.g. from the global search) keeps the remembered filters.
+            await SaveAsync();
+        }
+    }
+
+    private void Clear() => Nav.NavigateTo(_path, replace: true);
+
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        // Leaving the page also raises this, with the next page's address: that must not overwrite the filters.
+        if (Path(e.Location) != _path)
+        {
+            return;
+        }
+
+        try
+        {
+            await SaveAsync();
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (ObjectDisposedException)
+        {
+            // The page closed meanwhile; nothing left to draw.
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        var saved = string.Join('&', Parameters().Where(p => !NotSaved.Contains(p.Name)).Select(p => p.Text));
+        if (saved.Length > 0)
+        {
+            await Store.SetSettingAsync(StorageKey, saved);
+        }
+        else
+        {
+            await Store.RemoveSettingAsync(StorageKey);
+        }
+    }
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+
+    /// <summary>The query parameters with a value, as name and raw "name=value" text.</summary>
+    private List<(string Name, string Text)> Parameters() =>
+        new Uri(Nav.Uri).Query.TrimStart('?')
+            .Split('&', StringSplitOptions.RemoveEmptyEntries)
+            .Select(p => (Name: Uri.UnescapeDataString(p.Split('=')[0]), Text: p))
+            .Where(p => p.Text.Contains('=') && p.Text[(p.Text.IndexOf('=') + 1)..].Length > 0)
+            .ToList();
+
+    private string Path(string uri) => Nav.ToBaseRelativePath(uri).Split('?', '#')[0];
+}

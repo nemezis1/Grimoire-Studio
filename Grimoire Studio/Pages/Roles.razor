@@ -58,6 +58,7 @@
             <button class="button button--ghost filters__toggle" aria-expanded="@_filtersOpen" @onclick="() => _filtersOpen = !_filtersOpen">
                 Filtry@((scripts.Count > 0 ? 1 : 0) + (Sort is null ? 0 : 1) + (teams.Count > 0 ? 1 : 0) + (string.IsNullOrEmpty(Show) ? 0 : 1) + (string.IsNullOrEmpty(Origin) ? 0 : 1) is var active and > 0 ? $" ({active})" : null)
             </button>
+            <FilterMemory Key="roles" />
 
             <div class="filters__more @(_filtersOpen ? "filters__more--open" : null)">
             <ScriptFilter Scripts="data.Scripts.Scripts" Ticked="scriptIds" Toggled="id => Toggle(ScriptName, Script, id)"
