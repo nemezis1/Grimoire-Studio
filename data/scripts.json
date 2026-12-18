@@ -28,8 +28,7 @@
     {
       "id": "pz",
       "name": "Pełnia Zła",
-      "roles": [ "grandmother", "sailor", "chambermaid", "innkeeper", "gambler", "exorcist", "gossip", "courtier", "professor", "fool", "pacifist", "tealady", "minstrel", "goon", "tinker", "moonchild", "lunatic", "godfather", "devilsadvocate", "assassin", "mastermind", "pukka", "po", "zombuul" ],
-      "customIcon": "custom"
+      "roles": [ "grandmother", "sailor", "chambermaid", "innkeeper", "gambler", "exorcist", "gossip", "courtier", "professor", "fool", "pacifist", "tealady", "minstrel", "goon", "tinker", "moonchild", "lunatic", "godfather", "devilsadvocate", "assassin", "mastermind", "pukka", "po", "zombuul" ]
     },
     {
       "id": "sf",
