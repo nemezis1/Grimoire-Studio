@@ -39,8 +39,7 @@
     {
       "id": "nz",
       "name": "Nieoczekiwana Groza",
-      "roles": [ "chef", "noble", "bountyhunter", "highpriestess", "villageidiot", "snakecharmer", "dreamer", "seamstress", "alsaahir", "philosopher", "huntsman", "farmer", "ravenkeeper", "poppygrower", "lunatic", "klutz", "damsel", "snitch", "mezepheles", "poisoner", "fearmonger", "goblin", "pukka", "nodashii", "imp" ],
-      "customIcon": "custom"
+      "roles": [ "chef", "noble", "bountyhunter", "highpriestess", "villageidiot", "snakecharmer", "dreamer", "seamstress", "alsaahir", "philosopher", "huntsman", "farmer", "ravenkeeper", "poppygrower", "lunatic", "klutz", "damsel", "snitch", "mezepheles", "poisoner", "fearmonger", "goblin", "pukka", "nodashii", "imp" ]
     },
     {
       "id": "ech",
