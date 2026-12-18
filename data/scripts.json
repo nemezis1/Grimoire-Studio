@@ -34,8 +34,7 @@
     {
       "id": "sf",
       "name": "Sekty i Fiołki",
-      "roles": [ "clockmaker", "dreamer", "snakecharmer", "mathematician", "flowergirl", "towncrier", "oracle", "savant", "juggler", "artist", "seamstress", "philosopher", "sage", "sweetheart", "mutant", "klutz", "barber", "witch", "cerenovus", "pithag", "eviltwin", "nodashii", "vortox", "vigormortis", "fanggu" ],
-      "customIcon": "custom"
+      "roles": [ "clockmaker", "dreamer", "snakecharmer", "mathematician", "flowergirl", "towncrier", "oracle", "savant", "juggler", "artist", "seamstress", "philosopher", "sage", "sweetheart", "mutant", "klutz", "barber", "witch", "cerenovus", "pithag", "eviltwin", "nodashii", "vortox", "vigormortis", "fanggu" ]
     },
     {
       "id": "nz",
