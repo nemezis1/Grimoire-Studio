@@ -45,8 +45,7 @@
     {
       "id": "ech",
       "name": "Esencja Chaosu",
-      "roles": [ "chef", "investigator", "washerwoman", "librarian", "empath", "fortuneteller", "undertaker", "monk", "slayer", "soldier", "ravenkeeper", "virgin", "mayor", "zealot", "saint", "recluse", "drunk", "poisoner", "spy", "scarletwoman", "baron", "imp", "legion" ],
-      "customIcon": "custom"
+      "roles": [ "chef", "investigator", "washerwoman", "librarian", "empath", "fortuneteller", "undertaker", "monk", "slayer", "soldier", "ravenkeeper", "virgin", "mayor", "zealot", "saint", "recluse", "drunk", "poisoner", "spy", "scarletwoman", "baron", "imp", "legion" ]
     },
     {
       "id": "lamentdusz",
