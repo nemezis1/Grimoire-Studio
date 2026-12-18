@@ -14,6 +14,19 @@ public sealed class ScriptPrintOptions
     /// <summary>Font of everything else on the pages; empty is the system font.</summary>
     public string TextFontFamily { get; set; } = string.Empty;
 
+    /// <summary>Default colour of the titles and of the text: near black.</summary>
+    public const string DefaultColor = "#111111";
+
+    /// <summary>Colour of the page titles, as #rrggbb.</summary>
+    public string TitleColor { get; set; } = DefaultColor;
+
+    /// <summary>Colour of the text that is not in a team colour (headings, descriptions, notes), as #rrggbb.</summary>
+    public string TextColor { get; set; } = DefaultColor;
+
+    /// <summary>A #rrggbb colour as it is, anything else as the default, so a stored value never reaches the CSS.</summary>
+    public static string SafeColor(string? color) =>
+        color is { Length: 7 } && color[0] == '#' && color.Skip(1).All(char.IsAsciiHexDigit) ? color.ToLowerInvariant() : DefaultColor;
+
     /// <summary>The chosen fonts, to load before measuring and printing.</summary>
     public string[] Fonts() => new[] { TitleFontFamily, TextFontFamily }.Where(f => f.Length > 0).Distinct().ToArray();
 
@@ -61,6 +74,18 @@ public sealed class ScriptPrintOptions
 
     /// <summary>Other nights printed upside down, so both halves read correctly from opposite sides of a table.</summary>
     public bool FlipOtherNights { get; set; }
+
+    /// <summary>A <see cref="PrintDecor.Papers"/> id: white, a bundled texture or the uploaded picture.</summary>
+    public string Paper { get; set; } = PrintDecor.WhitePaper;
+
+    /// <summary>How strongly the paper shows (0 is white, 1 the texture as it is), so text stays readable.</summary>
+    public double PaperStrength { get; set; } = 1.0;
+
+    /// <summary>A <see cref="PrintDecor.Frames"/> id.</summary>
+    public string Frame { get; set; } = PrintDecor.NoFrame;
+
+    /// <summary>A <see cref="PrintDecor.FrameColors"/> colour.</summary>
+    public string FrameColor { get; set; } = PrintDecor.FrameColors[0].Id;
 
     /// <summary>Size of the pages on screen only; printing is always 1:1.</summary>
     public double PreviewZoom { get; set; } = 0.9;

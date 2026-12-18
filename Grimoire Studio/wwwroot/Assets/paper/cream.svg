@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1188" viewBox="0 0 840 1188" preserveAspectRatio="none">
+<defs><filter id="fine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.2 0.35 0 0 0 -0.12"/></filter>
+<radialGradient id="edge" cx="50%" cy="50%" r="75%"><stop offset="70%" stop-color="#c9a970" stop-opacity="0"/><stop offset="100%" stop-color="#c9a970" stop-opacity="0.18"/></radialGradient></defs>
+<rect width="840" height="1188" fill="#fbf4e2"/>
+<rect width="840" height="1188" filter="url(#fine)"/>
+<rect width="840" height="1188" fill="url(#edge)"/>
+</svg>

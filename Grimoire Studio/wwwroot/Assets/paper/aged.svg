@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1188" viewBox="0 0 840 1188" preserveAspectRatio="none">
+<defs><filter id="cloud" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.004" numOctaves="5" seed="23" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.45 0 0 0 0 0.28 0 0 0 0 0.1 1.3 0 0 0 -0.45"/></filter>
+<filter id="spots" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="41" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.4 0 0 0 0 0.25 0 0 0 0 0.08 1.6 0 0 0 -1.05"/></filter>
+<filter id="fine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0 0.08 0.55 0 0 0 -0.18"/></filter>
+<radialGradient id="edge" cx="50%" cy="50%" r="70%"><stop offset="50%" stop-color="#7a4a1e" stop-opacity="0"/><stop offset="100%" stop-color="#7a4a1e" stop-opacity="0.55"/></radialGradient></defs>
+<rect width="840" height="1188" fill="#ead2a2"/>
+<rect width="840" height="1188" filter="url(#cloud)"/>
+<rect width="840" height="1188" filter="url(#spots)"/>
+<rect width="840" height="1188" filter="url(#fine)"/>
+<rect width="840" height="1188" fill="url(#edge)"/>
+</svg>

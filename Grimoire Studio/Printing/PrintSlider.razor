@@ -8,7 +8,7 @@
         <input type="range" min="@Invariant(Min)" max="@Invariant(Max)" step="@Invariant(Step)" value="@Invariant(Value)"
                aria-label="@Label" @oninput="OnInput" />
         <button type="button" class="print-slider__step" aria-label="Więcej" disabled="@(Value >= Max)" @onclick="() => SetAsync(Value + Step)">+</button>
-        <span class="print-slider__value">@Value.ToString("0%", CultureInfo.CurrentCulture)</span>
+        <span class="print-slider__value">@Value.ToString(Format, CultureInfo.CurrentCulture)</span>
     </div>
 </div>
 
@@ -30,6 +30,10 @@
 
     [Parameter]
     public EventCallback<double> ValueChanged { get; set; }
+
+    /// <summary>.NET format of the shown value: a percentage unless told otherwise (e.g. "0' mm'").</summary>
+    [Parameter]
+    public string Format { get; set; } = "0%";
 
     private static string Invariant(double value) => value.ToString(CultureInfo.InvariantCulture);
 

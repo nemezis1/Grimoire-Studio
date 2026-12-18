@@ -1,7 +1,36 @@
 @using Grimoire_Studio.Components
 
-@* One A4 page of the script printout: header, content shrunk to fit if needed, and the site logo at the bottom. *@
-<section class="print-page">
+@*
+    One A4 page of the script printout: header, content shrunk to fit if needed, and the site logo at the bottom.
+    Paper, frame and stickers are pictures laid over the whole page (not CSS backgrounds), so they print even when the
+    browser leaves out background graphics.
+*@
+<section class="print-page @(Framed ? "print-page--framed" : null)">
+    @if (Decor.PaperUrl is { } paper)
+    {
+        <img class="print-page__paper" src="@paper" alt="" style="opacity: @Css(Math.Clamp(Decor.PaperStrength, 0, 1))" />
+    }
+    @if (Framed)
+    {
+        <div class="print-frame print-frame--@Decor.Frame" style="color: @PrintDecor.FrameColor(Decor.FrameColor)">
+            @if (Decor.Frame == "corners")
+            {
+                @foreach (var corner in new[] { "tl", "tr", "bl", "br" })
+                {
+                    <svg class="print-frame__corner print-frame__corner--@corner" viewBox="0 0 60 60" aria-hidden="true">
+                        <path d="M3 57 V14 Q3 3 14 3 H57" fill="none" stroke="currentColor" stroke-width="1.6" />
+                        <path d="M9 57 V18 Q9 9 18 9 H57" fill="none" stroke="currentColor" stroke-width="0.6" />
+                        <path d="M15 30 Q15 15 30 15 Q22 22 15 30 Z" fill="currentColor" />
+                        <circle cx="21" cy="21" r="1.8" fill="currentColor" />
+                    </svg>
+                }
+            }
+        </div>
+    }
+    @foreach (var (sticker, url) in Decor.Stickers.Where(s => !s.Sticker.AboveText))
+    {
+        <img class="print-sticker" src="@url" alt="" style="@PrintDecor.StickerStyle(sticker)" />
+    }
     <header class="print-page__header">
         <img class="print-page__icon" src="@GameDataClient.EditionIconUrl(Script)" alt="" />
         <h1 class="print-page__title">@Title</h1>
@@ -16,6 +45,10 @@
         <div class="print-page__bottom">@Bottom</div>
     }
     <footer class="print-page__footer"><span class="logo"><span class="logo__main">Grimoire</span><span class="logo__studio">Studio</span></span></footer>
+    @foreach (var (sticker, url) in Decor.Stickers.Where(s => s.Sticker.AboveText))
+    {
+        <img class="print-sticker print-sticker--above" src="@url" alt="" style="@PrintDecor.StickerStyle(sticker)" />
+    }
 </section>
 
 @code {
@@ -35,4 +68,12 @@
     /// <summary>Pinned to the bottom of the page, outside the content that is shrunk to fit.</summary>
     [Parameter]
     public RenderFragment? Bottom { get; set; }
+
+    /// <summary>Paper, frame and the stickers of this page.</summary>
+    [Parameter]
+    public PrintPageDecor Decor { get; set; } = PrintPageDecor.None;
+
+    private bool Framed => PrintDecor.IsFrame(Decor.Frame);
+
+    private static string Css(double value) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 }

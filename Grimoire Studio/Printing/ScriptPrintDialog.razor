@@ -4,12 +4,13 @@
 @implements IAsyncDisposable
 @inject IJSRuntime Js
 @inject Grimoire_Studio.Generator.TokenRenderer Fonts
+@inject ChangeSets Changes
 
 @*
     Print preview of a script: settings on the left, A4 pages on the right. The pages are printed as they are shown
     (wwwroot/css/app.css, "Script print dialog"); content that does not fit is shrunk to its page.
 *@
-<div class="print-dialog" role="dialog" aria-modal="true" aria-label="Wydruk skryptu" tabindex="-1" @ref="_dialog" @onkeydown="OnKeyDownAsync">
+<div class="print-dialog" role="dialog" aria-modal="true" aria-label="Wydruk skryptu" tabindex="-1" @ref="_dialog">
     @* Title and buttons stay in place; only the options between them scroll. *@
     <aside class="print-dialog__settings">
         <h2>Wydruk skryptu</h2>
@@ -43,8 +44,9 @@
             </div>
         </section>
 
-        <section class="panel">
-            <h3>Czcionki</h3>
+        @* Folded sections start closed; the browser keeps them open or closed while the dialog is shown. *@
+        <details class="panel print-dialog__fold">
+            <summary><h3>Czcionki</h3></summary>
             <label class="field">
                 <span>Tytuł</span>
                 <FontSelect Value="@_options.TitleFontFamily" ValueChanged="v => Update(o => o.TitleFontFamily = v.Length > 0 ? v : ScriptPrintOptions.TitleFont)" Custom="_customFonts" />
@@ -53,8 +55,160 @@
                 <span>Napisy</span>
                 <FontSelect Value="@_options.TextFontFamily" ValueChanged="v => Update(o => o.TextFontFamily = v)" Custom="_customFonts" EmptyLabel="Systemowa (domyślna)" />
             </label>
+            <div class="print-colors">
+                <label>
+                    <input type="color" value="@ScriptPrintOptions.SafeColor(_options.TitleColor)" @onchange="e => Update(o => o.TitleColor = ScriptPrintOptions.SafeColor(e.Value?.ToString()))" />
+                    Kolor tytułu
+                </label>
+                <label>
+                    <input type="color" value="@ScriptPrintOptions.SafeColor(_options.TextColor)" @onchange="e => Update(o => o.TextColor = ScriptPrintOptions.SafeColor(e.Value?.ToString()))" />
+                    Kolor napisów
+                </label>
+                @if (_options.TitleColor != ScriptPrintOptions.DefaultColor || _options.TextColor != ScriptPrintOptions.DefaultColor)
+                {
+                    <button class="button button--ghost print-dialog__small-button" @onclick="() => Update(o => { o.TitleColor = ScriptPrintOptions.DefaultColor; o.TextColor = ScriptPrintOptions.DefaultColor; })">Czarne</button>
+                }
+            </div>
+            <p class="muted small">Nazwy ról w kolorach drużyn zostają w swoich kolorach.</p>
             <p class="muted small">Własne czcionki dodasz w generatorze tokenów; działają tylko w tej przeglądarce.</p>
-        </section>
+        </details>
+
+        <details class="panel print-dialog__fold">
+            <summary><h3>Papier</h3></summary>
+            <label class="field">
+                <span>Tło strony</span>
+                <select value="@_options.Paper" @onchange="e => Update(o => o.Paper = e.Value?.ToString() ?? PrintDecor.WhitePaper)">
+                    @foreach (var paper in PrintDecor.Papers)
+                    {
+                        <option value="@paper.Id">@paper.Label</option>
+                    }
+                </select>
+            </label>
+            @if (_options.Paper == PrintDecor.CustomPaper)
+            {
+                <label class="field">
+                    <span>@(_background is null ? "Wgraj obraz tła" : "Zmień obraz tła")</span>
+                    <InputFile accept="image/png,image/jpeg,image/webp" OnChange="UploadBackgroundAsync" />
+                </label>
+                @if (_background is not null)
+                {
+                    <button class="button button--ghost print-dialog__small-button" @onclick="RemoveBackgroundAsync">Usuń własne tło</button>
+                }
+            }
+            @if (_options.Paper != PrintDecor.WhitePaper)
+            {
+                <PrintSlider Label="Intensywność tła" Min="0.1" Max="1" Step="0.05" Value="_options.PaperStrength" ValueChanged="v => Update(o => o.PaperStrength = v)" />
+            }
+            <p class="muted small">Tło wypełnia całą kartkę; drukarka może nie zadrukować kilku milimetrów przy krawędziach.</p>
+        </details>
+
+        <details class="panel print-dialog__fold">
+            <summary><h3>Ramka</h3></summary>
+            <label class="field">
+                <span>Wzór</span>
+                <select value="@_options.Frame" @onchange="e => Update(o => o.Frame = e.Value?.ToString() ?? PrintDecor.NoFrame)">
+                    @foreach (var frame in PrintDecor.Frames)
+                    {
+                        <option value="@frame.Id">@frame.Label</option>
+                    }
+                </select>
+            </label>
+            @if (PrintDecor.IsFrame(_options.Frame))
+            {
+                <label class="field">
+                    <span>Kolor</span>
+                    <select value="@PrintDecor.FrameColor(_options.FrameColor)" @onchange="e => Update(o => o.FrameColor = PrintDecor.FrameColor(e.Value?.ToString() ?? string.Empty))">
+                        @foreach (var color in PrintDecor.FrameColors)
+                        {
+                            <option value="@color.Id">@color.Label</option>
+                        }
+                    </select>
+                </label>
+            }
+        </details>
+
+        <details class="panel print-dialog__fold">
+            <summary><h3>Naklejki</h3></summary>
+            @if (_stickers.Count == 0)
+            {
+                <p class="muted small">Na tym skrypcie nie ma naklejek. Dodaj ikonę roli albo własny obrazek.</p>
+            }
+            @foreach (var sticker in _stickers)
+            {
+                <details class="print-sticker-edit" open="@(sticker.Id == _openSticker)">
+                    <summary>
+                        @if (StickerUrl(sticker) is { } url)
+                        {
+                            <img class="print-sticker-edit__thumb" src="@url" alt="" />
+                        }
+                        @StickerName(sticker)
+                    </summary>
+                    <label class="field">
+                        <span>Strona</span>
+                        <select value="@sticker.Page" @onchange="e => UpdateSticker(sticker, s => s.Page = e.Value?.ToString() ?? PrintPageKind.All)">
+                            @foreach (var choice in PrintDecor.StickerPages)
+                            {
+                                <option value="@choice.Id">@choice.Label</option>
+                            }
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Miejsce</span>
+                        <select value="@sticker.Anchor" @onchange="e => UpdateSticker(sticker, s => s.Anchor = e.Value?.ToString() ?? PrintDecor.Anchors[0].Id)">
+                            @foreach (var anchor in PrintDecor.Anchors)
+                            {
+                                <option value="@anchor.Id">@anchor.Label</option>
+                            }
+                        </select>
+                    </label>
+                    <PrintSlider Label="Szerokość" Min="5" Max="150" Step="1" Format="0' mm'" Value="sticker.Size" ValueChanged="v => UpdateSticker(sticker, s => s.Size = v)" />
+                    <PrintSlider Label="Przesunięcie w prawo" Min="-100" Max="100" Step="1" Format="0' mm'" Value="sticker.OffsetX" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetX = v)" />
+                    <PrintSlider Label="Przesunięcie w dół" Min="-140" Max="140" Step="1" Format="0' mm'" Value="sticker.OffsetY" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetY = v)" />
+                    <PrintSlider Label="Obrót" Min="-180" Max="180" Step="5" Format="0'°'" Value="sticker.Rotation" ValueChanged="v => UpdateSticker(sticker, s => s.Rotation = v)" />
+                    <PrintSlider Label="Krycie" Min="0.1" Max="1" Step="0.05" Value="sticker.Opacity" ValueChanged="v => UpdateSticker(sticker, s => s.Opacity = v)" />
+                    <div class="checks checks--column">
+                        <label><input type="checkbox" checked="@sticker.AboveText" @onchange="e => UpdateSticker(sticker, s => s.AboveText = e.Value is true)" /> Nad tekstem</label>
+                    </div>
+                    <button class="button button--ghost print-dialog__small-button" @onclick="() => RemoveStickerAsync(sticker)">Usuń naklejkę</button>
+                </details>
+            }
+
+            <label class="field">
+                <span>Ikona roli</span>
+                <span class="field-row">
+                    <select @bind="_newRoleId">
+                        @foreach (var role in Data.RolesOf(Script))
+                        {
+                            <option value="@role.Id">@role.NamePl</option>
+                        }
+                    </select>
+                    <button class="button button--ghost print-dialog__small-button" disabled="@(_stickers.Count >= PrintDecor.MaxStickers)" @onclick="AddRoleStickerAsync">Dodaj</button>
+                </span>
+            </label>
+            <label class="field">
+                <span>Własny obrazek (najlepiej PNG z przezroczystym tłem)</span>
+                <InputFile accept="image/png,image/jpeg,image/webp" OnChange="UploadStickerAsync" />
+            </label>
+            @if (_images.Count > 0)
+            {
+                <div class="print-image-library" aria-label="Wgrane obrazki">
+                    @foreach (var image in _images)
+                    {
+                        <figure>
+                            <button type="button" class="print-image-library__add" title="Dodaj na wydruk: @image.Name" disabled="@(_stickers.Count >= PrintDecor.MaxStickers)" @onclick="() => AddStickerAsync(PrintSticker.ImagePrefix + image.Id)">
+                                <img src="@image.Url" alt="@image.Name" />
+                            </button>
+                            <button type="button" class="print-image-library__remove" title="Usuń obrazek z przeglądarki" aria-label="Usuń @image.Name" @onclick="() => RemoveImageAsync(image)">×</button>
+                        </figure>
+                    }
+                </div>
+            }
+            @if (_decorError is not null)
+            {
+                <p class="notice--error small">@_decorError</p>
+            }
+            <p class="muted small">Naklejki są zapamiętywane osobno dla każdego skryptu. Wgrane obrazki (do @PrintDecor.MaxImages) są wspólne i zostają tylko w tej przeglądarce; kliknij obrazek, żeby dodać go jeszcze raz.</p>
+        </details>
 
         <section class="panel">
             <h3>Wielkość tekstu</h3>
@@ -72,7 +226,7 @@
         <div class="print-dialog__footer">
             <div class="field-row">
                 <button class="button" @onclick="PrintAsync">Drukuj / zapisz PDF</button>
-                <button class="button button--ghost" @onclick="() => Update(o => Reset(o))">Ustawienia domyślne</button>
+                <button class="button button--ghost" @onclick="ResetAsync">Ustawienia domyślne</button>
                 <button class="button button--ghost" title="Zamknij (Esc)" @onclick="OnClose">Zamknij</button>
             </div>
             <p class="muted small">W oknie drukowania wybierz papier A4 i skalę 100%.</p>
@@ -93,7 +247,7 @@
                 var nightStar = core.SelectMany(g => g).Any(r => r.AbilityPl.Contains('*'));
             }
 
-            <PrintPage Title="@Script.Name" Script="Script" Bottom="@(nightStar ? NightStarNote : null)">
+            <PrintPage Title="@Script.Name" Script="Script" Decor="@Decor(PrintPageKind.Roles)" Bottom="@(nightStar ? NightStarNote : null)">
                 @foreach (var group in core)
                 {
                     <PrintRoleGroup Team="@group.Key" Roles="group.ToList()" Columns="_options.Columns" AbilityBesideName="_options.AbilityBesideName" EnglishNames="_options.ShowEnglishNames" TeamNameBeside="_options.TeamNameBeside" ColoredNames="_options.ColoredNames" GoodEvil="_options.GoodEvilColors" />
@@ -103,7 +257,7 @@
             @if (showExtras || _options.ShowPlayerCount)
             {
                 @* Alone on the page the player count goes at the top; next to other content it stays at the bottom. *@
-                <PrintPage Title="@Script.Name" Script="Script"
+                <PrintPage Title="@Script.Name" Script="Script" Decor="@Decor(PrintPageKind.Extras)"
                            Bottom="@(showExtras && _options.ShowPlayerCount ? PlayerCountTable : null)">
                     <ChildContent>
                     @if (!showExtras)
@@ -135,7 +289,7 @@
 
             @if (_options.IncludeNightOrder)
             {
-                <PrintPage Title="@Script.Name" Script="Script" FillHeight="true">
+                <PrintPage Title="@Script.Name" Script="Script" Decor="@Decor(PrintPageKind.Night)" FillHeight="true">
                     <div class="print-nights">
                         <PrintNightList Title="Pierwsza noc" Steps="NightSteps(true)" FirstNight="true" ShowAbility="_options.NightShowsAbility" ShowReminder="_options.NightShowsReminder" EnglishNames="_options.ShowEnglishNames" ColoredNames="_options.NightColoredNames" GoodEvil="_options.GoodEvilColors" />
                         <PrintNightList Title="Pozostałe noce" Steps="NightSteps(false)" FirstNight="false" ShowAbility="_options.NightShowsAbility" ShowReminder="_options.NightShowsReminder" EnglishNames="_options.ShowEnglishNames" Flipped="_options.FlipOtherNights" ColoredNames="_options.NightColoredNames" GoodEvil="_options.GoodEvilColors" />
@@ -191,9 +345,16 @@
 
     private ScriptPrintOptions _options = new();
     private List<string> _customFonts = [];
+    private string? _background;
+    private List<PrintImage> _images = [];
+    private List<PrintSticker> _stickers = [];
+    private string _newRoleId = string.Empty;
+    private string? _openSticker;
+    private string? _decorError;
     private ElementReference _preview;
     private ElementReference _dialog;
     private IJSObjectReference? _module;
+    private DotNetObjectReference<ScriptPrintDialog>? _self;
 
     protected override async Task OnInitializedAsync()
     {
@@ -210,6 +371,174 @@
         {
             _options = new();
         }
+
+        // Pictures are in IndexedDB (too large for localStorage); the stickers of this script are small settings.
+        _background = await _module.InvokeAsync<string?>("dbGet", PrintDecor.BackgroundKey);
+        _images = ReadList<PrintImage>(await _module.InvokeAsync<string?>("dbGet", PrintDecor.ImagesKey));
+        _stickers = ReadList<PrintSticker>(await _module.InvokeAsync<string?>("getItem", PrintDecor.StickersKey(Script.Id)));
+        _newRoleId = Data.RolesOf(Script).FirstOrDefault()?.Id ?? string.Empty;
+    }
+
+    private static List<T> ReadList<T>(string? json)
+    {
+        try
+        {
+            return json is null ? [] : JsonSerializer.Deserialize<List<T>>(json, Json) ?? [];
+        }
+        catch (JsonException)
+        {
+            return [];
+        }
+    }
+
+    /// <summary>Paper, frame and the stickers of one page, with every picture resolved to its address.</summary>
+    private PrintPageDecor Decor(string page)
+    {
+        var paper = _options.Paper == PrintDecor.CustomPaper ? _background : PrintDecor.PaperUrl(_options.Paper);
+        var stickers = _stickers
+            .Where(s => s.IsOn(page))
+            .Select(s => StickerUrl(s) is { } url ? new PrintPlacedSticker(s, url) : null)
+            .OfType<PrintPlacedSticker>()
+            .ToList();
+        return new(paper, _options.PaperStrength, _options.Frame, _options.FrameColor, stickers);
+    }
+
+    /// <summary>A role icon or an uploaded picture; null when the picture was removed from the browser.</summary>
+    private string? StickerUrl(PrintSticker sticker) =>
+        sticker.Source.StartsWith(PrintSticker.RolePrefix, StringComparison.Ordinal)
+            ? Changes.IconUrl(sticker.Source[PrintSticker.RolePrefix.Length..])
+            : _images.FirstOrDefault(i => PrintSticker.ImagePrefix + i.Id == sticker.Source)?.Url;
+
+    private string StickerName(PrintSticker sticker)
+    {
+        if (sticker.Source.StartsWith(PrintSticker.RolePrefix, StringComparison.Ordinal))
+        {
+            var id = sticker.Source[PrintSticker.RolePrefix.Length..];
+            return Data.RolesOf(Script).FirstOrDefault(r => r.Id == id)?.NamePl ?? id;
+        }
+
+        return _images.FirstOrDefault(i => PrintSticker.ImagePrefix + i.Id == sticker.Source)?.Name ?? "Usunięty obrazek";
+    }
+
+    private async Task SaveStickersAsync()
+    {
+        if (_module is not null)
+        {
+            await _module.InvokeAsync<bool>("setItem", PrintDecor.StickersKey(Script.Id), JsonSerializer.Serialize(_stickers, Json));
+        }
+    }
+
+    private async Task UpdateSticker(PrintSticker sticker, Action<PrintSticker> change)
+    {
+        change(sticker);
+        await SaveStickersAsync();
+    }
+
+    private Task AddRoleStickerAsync() =>
+        _newRoleId.Length > 0 ? AddStickerAsync(PrintSticker.RolePrefix + _newRoleId) : Task.CompletedTask;
+
+    /// <summary>A new sticker starts in the next free corner, open for editing.</summary>
+    private async Task AddStickerAsync(string source)
+    {
+        if (_stickers.Count >= PrintDecor.MaxStickers)
+        {
+            return;
+        }
+
+        string[] corners = ["top-left", "top-right", "bottom-left", "bottom-right"];
+        var sticker = new PrintSticker { Source = source, Anchor = corners[_stickers.Count % corners.Length] };
+        _stickers.Add(sticker);
+        _openSticker = sticker.Id;
+        await SaveStickersAsync();
+    }
+
+    private async Task RemoveStickerAsync(PrintSticker sticker)
+    {
+        _stickers.Remove(sticker);
+        await SaveStickersAsync();
+    }
+
+    /// <summary>The picture as a data URL, shrunk in the browser; null (with a message) when it cannot be read.</summary>
+    private async Task<string?> ReadPictureAsync(IBrowserFile file, int maxPixels, string type, double? quality)
+    {
+        _decorError = null;
+        try
+        {
+            using var stream = file.OpenReadStream(PrintDecor.MaxUploadBytes);
+            using var memory = new MemoryStream();
+            await stream.CopyToAsync(memory);
+            var dataUrl = $"data:{file.ContentType};base64,{Convert.ToBase64String(memory.ToArray())}";
+            return await _module!.InvokeAsync<string>("resizeImage", dataUrl, maxPixels, type, quality);
+        }
+        catch (IOException)
+        {
+            _decorError = $"Plik jest za duży (maksymalnie {PrintDecor.MaxUploadBytes / 1024 / 1024} MB).";
+        }
+        catch (JSException)
+        {
+            _decorError = "Nie można odczytać obrazka.";
+        }
+
+        return null;
+    }
+
+    private async Task UploadBackgroundAsync(InputFileChangeEventArgs e)
+    {
+        // JPEG: a full-page picture as PNG would take several megabytes.
+        if (await ReadPictureAsync(e.File, PrintDecor.BackgroundPixels, "image/jpeg", 0.85) is not { } url)
+        {
+            return;
+        }
+
+        if (await _module!.InvokeAsync<bool>("dbSet", PrintDecor.BackgroundKey, url))
+        {
+            _background = url;
+        }
+        else
+        {
+            _decorError = "Przeglądarka nie pozwoliła zapisać obrazu.";
+        }
+    }
+
+    private async Task RemoveBackgroundAsync()
+    {
+        _background = null;
+        await _module!.InvokeAsync<bool>("dbSet", PrintDecor.BackgroundKey, null);
+    }
+
+    private async Task UploadStickerAsync(InputFileChangeEventArgs e)
+    {
+        if (_images.Count >= PrintDecor.MaxImages)
+        {
+            _decorError = $"Można trzymać najwyżej {PrintDecor.MaxImages} obrazków; usuń któryś z nich.";
+            return;
+        }
+
+        // PNG keeps transparency.
+        if (await ReadPictureAsync(e.File, PrintDecor.StickerPixels, "image/png", null) is not { } url)
+        {
+            return;
+        }
+
+        var image = new PrintImage(Guid.NewGuid().ToString("N")[..8], Path.GetFileNameWithoutExtension(e.File.Name), url);
+        var images = _images.Append(image).ToList();
+        if (!await _module!.InvokeAsync<bool>("dbSet", PrintDecor.ImagesKey, JsonSerializer.Serialize(images, Json)))
+        {
+            _decorError = "Przeglądarka nie pozwoliła zapisać obrazka.";
+            return;
+        }
+
+        _images = images;
+        await AddStickerAsync(PrintSticker.ImagePrefix + image.Id);
+    }
+
+    /// <summary>Removes the picture from the browser; its stickers on this script go with it (other scripts skip them).</summary>
+    private async Task RemoveImageAsync(PrintImage image)
+    {
+        _images.Remove(image);
+        await _module!.InvokeAsync<bool>("dbSet", PrintDecor.ImagesKey, JsonSerializer.Serialize(_images, Json));
+        _stickers.RemoveAll(s => s.Source == PrintSticker.ImagePrefix + image.Id);
+        await SaveStickersAsync();
     }
 
     // Fit after every change, once fonts are ready so measurements use the final glyphs.
@@ -217,18 +546,25 @@
     {
         if (firstRender)
         {
-            // Focus inside the dialog, so Esc closes it before anything in it was clicked.
             await _dialog.FocusAsync(preventScroll: true);
         }
 
         if (_module is not null)
         {
+            // Esc closes the dialog wherever the focus is (the module is ready only after the first render).
+            if (_self is null)
+            {
+                _self = DotNetObjectReference.Create(this);
+                await _module.InvokeVoidAsync("listenEscape", _self);
+            }
+
             await _module.InvokeVoidAsync("preloadFonts", (object)_options.Fonts());
             await _module.InvokeVoidAsync("fitPages", _preview);
         }
     }
 
-    private Task OnKeyDownAsync(KeyboardEventArgs e) => e.Key == "Escape" ? OnClose.InvokeAsync() : Task.CompletedTask;
+    [JSInvokable]
+    public Task CloseFromEscape() => OnClose.InvokeAsync();
 
     private static string Css(double value) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
@@ -239,7 +575,7 @@
     {
         static string Quoted(string family) => $"\"{family.Replace("\"", string.Empty).Replace(";", string.Empty)}\"";
 
-        var css = $"--print-scale: {Css(_options.Scale)}; --preview-zoom: {Css(_options.PreviewZoom)}; --print-title-font: {Quoted(_options.TitleFontFamily)}";
+        var css = $"--print-scale: {Css(_options.Scale)}; --preview-zoom: {Css(_options.PreviewZoom)}; --print-title-font: {Quoted(_options.TitleFontFamily)}; --print-title-color: {ScriptPrintOptions.SafeColor(_options.TitleColor)}; --print-text: {ScriptPrintOptions.SafeColor(_options.TextColor)}";
         return _options.TextFontFamily.Length > 0 ? css + $"; --print-text-font: {Quoted(_options.TextFontFamily)}" : css;
     }
 
@@ -257,11 +593,21 @@
         }
     }
 
+    /// <summary>Default settings, and no stickers on this script; uploaded pictures stay for later.</summary>
+    private async Task ResetAsync()
+    {
+        _stickers.Clear();
+        await SaveStickersAsync();
+        await Update(Reset);
+    }
+
     private static void Reset(ScriptPrintOptions options)
     {
         var defaults = new ScriptPrintOptions();
         options.TitleFontFamily = defaults.TitleFontFamily;
         options.TextFontFamily = defaults.TextFontFamily;
+        options.TitleColor = defaults.TitleColor;
+        options.TextColor = defaults.TextColor;
         options.Columns = defaults.Columns;
         options.AbilityBesideName = defaults.AbilityBesideName;
         options.ShowEnglishNames = defaults.ShowEnglishNames;
@@ -279,6 +625,10 @@
         options.NightShowsEvilInfo = defaults.NightShowsEvilInfo;
         options.FlipOtherNights = defaults.FlipOtherNights;
         options.PreviewZoom = defaults.PreviewZoom;
+        options.Paper = defaults.Paper;
+        options.PaperStrength = defaults.PaperStrength;
+        options.Frame = defaults.Frame;
+        options.FrameColor = defaults.FrameColor;
     }
 
     private async Task PrintAsync()
@@ -295,6 +645,7 @@
         {
             try
             {
+                await _module.InvokeVoidAsync("stopEscape");
                 await _module.DisposeAsync();
             }
             catch (JSDisconnectedException)
@@ -302,5 +653,7 @@
                 // Page is going away.
             }
         }
+
+        _self?.Dispose();
     }
 }

@@ -95,8 +95,11 @@ function fitNightColumns(inner) {
     }
 }
 
-/** Scales an image (data URL) down to fit maxSize × maxSize and returns it as a PNG data URL. */
-export async function resizeImage(dataUrl, maxSize) {
+/**
+ * Scales an image (data URL) down to fit maxSize × maxSize and returns it as a data URL: PNG by default, or e.g.
+ * image/jpeg with a quality (0–1) for large pictures without transparency (put on white).
+ */
+export async function resizeImage(dataUrl, maxSize, type = 'image/png', quality = undefined) {
     // onload rather than decode(): decode() can stay pending while the page is in the background.
     const img = await new Promise((resolve, reject) => {
         const image = new Image();
@@ -108,8 +111,36 @@ export async function resizeImage(dataUrl, maxSize) {
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(img.width * scale);
     canvas.height = Math.round(img.height * scale);
-    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL('image/png');
+    const context = canvas.getContext('2d');
+    if (type !== 'image/png') {
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    context.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL(type, quality);
+}
+
+let escapeHandler = null;
+
+/**
+ * Calls the .NET object's CloseFromEscape when Esc is pressed anywhere on the page (not only with the focus inside a
+ * dialog), until stopEscape. An open list or colour picker takes the first Esc itself.
+ */
+export function listenEscape(dotNet) {
+    stopEscape();
+    escapeHandler = event => {
+        if (event.key === 'Escape' && !event.defaultPrevented) {
+            dotNet.invokeMethodAsync('CloseFromEscape');
+        }
+    };
+    document.addEventListener('keydown', escapeHandler);
+}
+
+export function stopEscape() {
+    if (escapeHandler) {
+        document.removeEventListener('keydown', escapeHandler);
+        escapeHandler = null;
+    }
 }
 
 export async function print(families = []) {
