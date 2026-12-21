@@ -12,8 +12,7 @@
 
 <div class="generator fill-viewport">
     <div class="generator__controls">
-        <section class="panel">
-            <h2>Preset</h2>
+        <FoldPanel Title="Preset" Key="generator.preset">
             <p class="muted small">Zapisuje wygląd tokena (czcionki, rozmiary, kolory, położenie, tło, rozmiar wydruku) w tej przeglądarce. Treść i obrazek nie są zapisywane.</p>
             @* Each control on its own line with its buttons under it, the same way for both. *@
             <div class="preset-block">
@@ -51,10 +50,9 @@
             {
                 <p class="notice">@_presetMessage</p>
             }
-        </section>
+        </FoldPanel>
 
-        <section class="panel">
-            <h2>Rola</h2>
+        <FoldPanel Title="Rola" Key="generator.role">
             @if (_data is null)
             {
                 <p class="muted">Wczytywanie ról…</p>
@@ -92,13 +90,12 @@
                     </div>
                 }
             }
-        </section>
+        </FoldPanel>
 
         @if (_data is not null)
         {
             var bulk = BulkTokens();
-            <section class="panel">
-                <h2>Cały skrypt</h2>
+            <FoldPanel Title="Cały skrypt" Key="generator.script">
                 <p class="muted small">Dodaje do arkusza tokeny wszystkich postaci ze skryptu i ich przypominajki, każde w wybranym presecie. Bez presetu dostają tła wybrane w sekcji „Obrazek i tło” dla postaci i przypominajek.</p>
                 <label class="field">
                     <span>Skrypt</span>
@@ -149,22 +146,26 @@
                 <button class="button button--wide" disabled="@(bulk.Count == 0 || _bulkProgress is not null)" @onclick="AddScriptAsync">
                     @(_bulkProgress ?? (bulk.Count == 0 ? "Dodaj do arkusza" : $"Dodaj do arkusza ({bulk.Count} {TokenWord(bulk.Count)})"))
                 </button>
-            </section>
+            </FoldPanel>
         }
 
         <section class="panel">
-            <h2>Nazwa</h2>
+            <h2>Typ tokena</h2>
+            <select @bind="_settings.TokenType" aria-label="Typ tokena">
+                <option value="@TokenSettings.PlayerType">Postać</option>
+                <option value="@TokenSettings.ReminderType">Przypomnienie</option>
+            </select>
+        </section>
+
+        <FoldPanel Title="Nazwa" Key="generator.name">
             <div class="field-row">
-                <label class="field">
-                    <span>Typ tokena</span>
-                    <select @bind="_settings.TokenType">
-                        <option value="@TokenSettings.PlayerType">Postać</option>
-                        <option value="@TokenSettings.ReminderType">Przypomnienie</option>
-                    </select>
-                </label>
                 <label class="field">
                     <span>Czcionka</span>
                     <FontSelect @bind-Value="_settings.Font" Custom="_customFonts" />
+                </label>
+                <label class="field field--color">
+                    <span>Kolor</span>
+                    <input type="color" @bind="_settings.TextColor" @bind:event="oninput" />
                 </label>
             </div>
             <label class="field">
@@ -174,12 +175,11 @@
             <Slider Label="Rozmiar" Min="10" Max="72" Step="1" @bind-Value="_settings.FontSize" />
             <Slider Label="Odstęp liter" Min="-5" Max="20" Step="0.5" @bind-Value="_settings.LetterSpacing" />
             <Slider Label="Położenie pionowe" Min="-1.5" Max="1" Step="0.05" @bind-Value="_settings.TextVertical" Format="0.00" />
-        </section>
+        </FoldPanel>
 
         @if (_settings.IsPlayer)
         {
-            <section class="panel">
-                <h2>Opis</h2>
+            <FoldPanel Title="Opis" Key="generator.description">
                 <label class="field field--inline">
                     <input type="checkbox" @bind="_settings.HideDescription" />
                     <span>Ukryj opis</span>
@@ -188,17 +188,22 @@
                     <span>Tekst</span>
                     <textarea rows="3" @bind="_settings.Description" @bind:event="oninput"></textarea>
                 </label>
-                <label class="field">
-                    <span>Czcionka</span>
-                    <FontSelect @bind-Value="_settings.DescriptionFont" Custom="_customFonts" />
-                </label>
+                <div class="field-row">
+                    <label class="field">
+                        <span>Czcionka</span>
+                        <FontSelect @bind-Value="_settings.DescriptionFont" Custom="_customFonts" />
+                    </label>
+                    <label class="field field--color">
+                        <span>Kolor</span>
+                        <input type="color" @bind="_settings.DescriptionColor" @bind:event="oninput" />
+                    </label>
+                </div>
                 <Slider Label="Rozmiar" Min="8" Max="48" Step="1" @bind-Value="_settings.DescriptionFontSize" />
                 <Slider Label="Przesunięcie pionowe" Min="-0.3" Max="0.6" Step="0.01" @bind-Value="_settings.DescriptionVertical" Format="0.00" />
-            </section>
+            </FoldPanel>
         }
 
-        <section class="panel">
-            <h2>Obrazek i tło</h2>
+        <FoldPanel Title="Obrazek i tło" Key="generator.image">
             <div class="field-row">
                 <label class="button button--ghost button--file">
                     Wybierz obrazek…
@@ -217,12 +222,11 @@
             <Slider Label="Wielkość obrazka" Min="0.2" Max="1.5" Step="0.05" @bind-Value="_settings.ImageScale" Format="0%" />
             <Slider Label="Przesunięcie pionowe" Min="-0.5" Max="0.5" Step="0.01" @bind-Value="_settings.ImageVertical" Format="0.00" />
             <Slider Label="Przesunięcie poziome" Min="-0.5" Max="0.5" Step="0.01" @bind-Value="_settings.ImageHorizontal" Format="0.00" />
-        </section>
+        </FoldPanel>
 
         @if (_settings.IsPlayer)
         {
-            <section class="panel">
-                <h2>Obwódka</h2>
+            <FoldPanel Title="Obwódka" Key="generator.border">
                 <div class="field-row">
                     <label class="field field--inline">
                         <input type="color" @bind="_settings.BorderColor" @bind:event="oninput" />
@@ -283,10 +287,9 @@
                         }
                     </details>
                 }
-            </section>
+            </FoldPanel>
 
-            <section class="panel">
-                <h2>Liście</h2>
+            <FoldPanel Title="Liście" Key="generator.leaves">
                 <div class="checks">
                     <label><input type="checkbox" @bind="_settings.LeafFirstNight" /> Pierwsza noc</label>
                     <label><input type="checkbox" @bind="_settings.LeafOtherNights" /> Pozostałe noce</label>
@@ -298,7 +301,7 @@
                     <Slider Label="Liczba znaczników" Min="1" Max="5" Step="1" @bind-Value="_settings.LeafReminderCount" />
                 }
                 <Slider Label="Rozmiar liści" Min="0.5" Max="1.5" Step="0.05" @bind-Value="_settings.LeafScale" Format="0%" />
-            </section>
+            </FoldPanel>
         }
 
         @* Rarely needed, so it comes last and starts folded. *@

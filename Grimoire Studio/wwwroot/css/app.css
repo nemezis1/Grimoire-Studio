@@ -463,6 +463,13 @@ a.team-badge:hover { filter: brightness(1.15); text-decoration: underline; }
 }
 
 .panel h2 { margin-top: 0; font-size: 1.05rem; }
+/* Panel folding under its heading (FoldPanel). */
+.fold-panel > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; cursor: pointer; list-style: none; user-select: none; }
+.fold-panel > summary::-webkit-details-marker { display: none; }
+.fold-panel > summary h2 { margin: 0; }
+.fold-panel > summary::after { content: "▾"; color: var(--muted); transition: transform 0.15s; }
+.fold-panel:not([open]) > summary::after { transform: rotate(-90deg); }
+.fold-panel[open] > summary { margin-bottom: 0.75rem; }
 
 .ability { font-size: 1.1rem; margin: 0 0 0.5rem; }
 .ability--en { font-size: 0.95rem; color: var(--muted); font-style: italic; }
@@ -671,6 +678,10 @@ a.team-badge:hover { filter: brightness(1.15); text-decoration: underline; }
 .field--inline > span { font-size: 0.95rem; color: var(--text); }
 .field-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-bottom: 0.75rem; }
 .field-row .field { margin-bottom: 0; }
+/* Colour picker next to a select, as tall as the select. */
+.field--color { flex: 0 0 auto; }
+.field-row:has(.field--color) { align-items: end; flex-wrap: nowrap; }
+.generator .field--color input[type="color"] { height: 2.35rem; }
 
 .generator select, .generator textarea, .generator input[type="number"] {
     font: inherit;

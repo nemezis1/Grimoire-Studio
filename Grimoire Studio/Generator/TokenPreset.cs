@@ -21,6 +21,7 @@ public sealed record TokenPreset
     public bool HideDescription { get; init; }
     public string DescriptionFont { get; init; } = TokenFonts.DefaultDescription;
     public int DescriptionFontSize { get; init; } = 25;
+    public string DescriptionColor { get; init; } = "#000000";
     public double DescriptionVertical { get; init; }
 
     public double ImageScale { get; init; } = 1.0;
@@ -85,6 +86,7 @@ public sealed record TokenPreset
         HideDescription = s.HideDescription,
         DescriptionFont = s.DescriptionFont,
         DescriptionFontSize = s.DescriptionFontSize,
+        DescriptionColor = s.DescriptionColor,
         DescriptionVertical = s.DescriptionVertical,
         ImageScale = s.ImageScale,
         ImageVertical = s.ImageVertical,
@@ -114,6 +116,7 @@ public sealed record TokenPreset
         s.HideDescription = HideDescription;
         s.DescriptionFont = DescriptionFont;
         s.DescriptionFontSize = DescriptionFontSize;
+        s.DescriptionColor = DescriptionColor;
         s.DescriptionVertical = DescriptionVertical;
         s.ImageScale = ImageScale;
         s.ImageVertical = ImageVertical;

@@ -435,7 +435,7 @@ function drawBorder(ctx, s, r, k) {
 
 function drawDescription(ctx, s, layout, r, k) {
     ctx.font = fontCss('normal', s.descriptionFontSize * k, s.descriptionFont);
-    ctx.fillStyle = s.textColor;
+    ctx.fillStyle = s.descriptionColor || s.textColor;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
 

@@ -1,0 +1,59 @@
+@* Panel whose content folds away under its heading; this browser remembers which panels are folded. *@
+@inject LocalStore Store
+
+<details class="panel fold-panel @Class" open="@_open">
+    <summary @onclick="ToggleAsync" @onclick:preventDefault><h2>@Title</h2></summary>
+    @ChildContent
+</details>
+
+@code {
+    /// <summary>Heading shown also while folded.</summary>
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    /// <summary>Name the folded state is saved under, e.g. "generator.border".</summary>
+    [Parameter, EditorRequired]
+    public string Key { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    private bool _open = true;
+
+    private string StorageKey => $"grimoire-studio.folded.{Key}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _open = await Store.GetSettingAsync(StorageKey) is null;
+        }
+        catch (JSException)
+        {
+            // Storage unavailable: panels start open.
+        }
+    }
+
+    private async Task ToggleAsync()
+    {
+        _open = !_open;
+        try
+        {
+            if (_open)
+            {
+                await Store.RemoveSettingAsync(StorageKey);
+            }
+            else
+            {
+                await Store.SetSettingAsync(StorageKey, "1");
+            }
+        }
+        catch (JSException)
+        {
+            // Not remembered, still folded for this visit.
+        }
+    }
+}

@@ -32,6 +32,7 @@ public sealed class TokenSettings
 
     public string DescriptionFont { get; set; } = TokenFonts.DefaultDescription;
     public int DescriptionFontSize { get; set; } = 25;
+    public string DescriptionColor { get; set; } = "#000000";
 
     /// <summary>Shift (fraction of the radius) from the automatic position below the border and top leaves.</summary>
     public double DescriptionVertical { get; set; }
