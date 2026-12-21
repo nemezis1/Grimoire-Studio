@@ -35,7 +35,7 @@
     </label>
 
     <label class="field">
-        <span>Podpis (nieobowiązkowy)</span>
+        <span>Podpis</span>
         <input type="text" maxlength="40" @bind="_author" @bind:event="oninput" placeholder="np. nick z Discorda" />
     </label>
 
@@ -71,7 +71,7 @@
     }
 
     <div class="field-row">
-        <button type="submit" class="button" disabled="@(_busy || string.IsNullOrWhiteSpace(_title) || string.IsNullOrWhiteSpace(_description))">
+        <button type="submit" class="button" disabled="@(_busy || string.IsNullOrWhiteSpace(_title) || string.IsNullOrWhiteSpace(_description) || string.IsNullOrWhiteSpace(_author))">
             @(_busy ? "Wysyłanie…" : "Wyślij")
         </button>
     </div>
@@ -126,6 +126,9 @@
     protected override async Task OnInitializedAsync()
     {
         _page = From is { Length: > 0 } from && !from.StartsWith("report", StringComparison.OrdinalIgnoreCase) ? "/" + from.TrimStart('/') : string.Empty;
+
+        // The same signature as on proposals of changes, remembered in this browser.
+        _author = await Store.GetSettingAsync(LocalStore.AuthorKey) ?? string.Empty;
         await LoadMineAsync();
         await Reports.RefreshMineAsync();
         await LoadMineAsync();
@@ -153,7 +156,7 @@
 
     private async Task SubmitAsync()
     {
-        if (string.IsNullOrWhiteSpace(_title) || string.IsNullOrWhiteSpace(_description) || _busy)
+        if (string.IsNullOrWhiteSpace(_title) || string.IsNullOrWhiteSpace(_description) || string.IsNullOrWhiteSpace(_author) || _busy)
         {
             return;
         }
@@ -177,6 +180,7 @@
                 Page = _page,
                 Technical = _kind == Report.Bug && _withTechnical ? _technical : string.Empty,
             }, _website);
+            await Store.SetSettingAsync(LocalStore.AuthorKey, _author.Trim());
             _title = string.Empty;
             _description = string.Empty;
             Show("Dziękujemy! Zgłoszenie wysłane; jego stan i odpowiedź zobaczysz niżej, w „Moich zgłoszeniach”.");

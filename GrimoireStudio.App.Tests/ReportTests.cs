@@ -20,6 +20,7 @@ public class ReportTests : AppTestContext
 
         page.Find(".report-form input[type=text]").Input("Wydruk ucina ostatnią rolę");
         page.Find(".report-form textarea").Input("Na skrypcie Trouble Brewing brakuje Chochlika.");
+        page.Find(Signature).Input("Ola");
         page.Find(".report-form").Submit();
 
         page.WaitForAssertion(() => Assert.Contains("Dziękujemy!", page.Find(".notice").TextContent));
@@ -27,6 +28,21 @@ public class ReportTests : AppTestContext
         Assert.Contains("Wydruk ucina ostatnią rolę", mine);
         Assert.Contains("nowe", mine);
         Assert.Equal(string.Empty, page.Find(".report-form input[type=text]").GetAttribute("value") ?? string.Empty);
+    }
+
+    private const string Signature = ".report-form input[placeholder='np. nick z Discorda']";
+
+    [Fact]
+    public void ReportPage_Should_NotSend_When_SignatureMissing()
+    {
+        var page = Render<ReportPage>();
+
+        page.Find(".report-form input[type=text]").Input("Wydruk ucina ostatnią rolę");
+        page.Find(".report-form textarea").Input("Brakuje Chochlika.");
+
+        Assert.True(page.Find(".report-form button[type=submit]").HasAttribute("disabled"));
+        page.Find(Signature).Input("Ola");
+        Assert.False(page.Find(".report-form button[type=submit]").HasAttribute("disabled"));
     }
 
     [Fact]

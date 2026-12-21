@@ -109,7 +109,6 @@ else
 
 @code {
     private const long MaxImportBytes = 50 * 1024 * 1024;
-    private const string AuthorKey = "grimoire-studio.author";
 
     [Inject]
     private LocalStore Store { get; set; } = default!;
@@ -141,7 +140,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        _author = await Store.GetSettingAsync(AuthorKey) ?? string.Empty;
+        _author = await Store.GetSettingAsync(LocalStore.AuthorKey) ?? string.Empty;
         await ReloadAsync();
 
         // Decisions made since the last visit.
@@ -232,7 +231,7 @@ else
             _busy = false;
         }
 
-        await Store.SetSettingAsync(AuthorKey, proposal.Author);
+        await Store.SetSettingAsync(LocalStore.AuthorKey, proposal.Author);
         if (_clearAfterSubmit)
         {
             foreach (var key in proposal.Changes.Keys())

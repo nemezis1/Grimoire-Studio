@@ -168,7 +168,7 @@ else if (_loading)
         return parts switch
         {
             ["roles", var id, ..] when _data?.FindRole(id) is { } role => parts.Length == 2 ? $"Rola: {role.NamePl}" : $"Rola: {role.NamePl} ({parts[2]})",
-            ["scripts", var id, ..] when _data?.FindScript(id) is { } script => parts.Length == 2 ? $"Skrypt: {script.Name}" : $"Skrypt: {script.Name} ({parts[2]})",
+            ["scripts", var id, ..] when _data?.FindScript(id) is { } script => parts.Length == 2 ? $"Skrypt: {script.FullName}" : $"Skrypt: {script.FullName} ({parts[2]})",
             _ => path,
         };
     }

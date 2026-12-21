@@ -50,9 +50,13 @@
                             <img class="script-card__icon" src="@GameDataClient.EditionIconUrl(script)" alt="" />
                             <div>
                                 <div class="script-card__name">
-                                    @script.Name
+                                    @script.Title
                                     <ChangeBadge Key="@LocalBackup.ScriptKey(script.Id)" />
                                 </div>
+                                @if (script.Subtitle is { } original)
+                                {
+                                    <div class="muted" lang="en">@original</div>
+                                }
                                 <div class="muted">
                                     @string.Join(" · ", Teams.All
                                         .Select(t => (Team: t.Id, Count: roles.Count(r => r.Team == t.Id)))

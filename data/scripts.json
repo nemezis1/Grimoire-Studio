@@ -4,18 +4,21 @@
     {
       "id": "tb",
       "name": "Trouble Brewing",
+      "namePl": "Esencja Chaosu",
       "roles": [ "washerwoman", "librarian", "investigator", "chef", "empath", "fortuneteller", "undertaker", "monk", "ravenkeeper", "virgin", "slayer", "soldier", "mayor", "butler", "drunk", "recluse", "saint", "poisoner", "spy", "scarletwoman", "baron", "imp", "bureaucrat", "thief", "gunslinger", "scapegoat", "beggar" ],
       "isOfficial": true
     },
     {
       "id": "bmr",
       "name": "Bad Moon Rising",
+      "namePl": "Pełnia Zła",
       "roles": [ "grandmother", "sailor", "chambermaid", "exorcist", "innkeeper", "gambler", "gossip", "courtier", "professor", "minstrel", "tealady", "pacifist", "fool", "tinker", "moonchild", "goon", "lunatic", "godfather", "devilsadvocate", "assassin", "mastermind", "zombuul", "pukka", "shabaloth", "po", "apprentice", "matron", "judge", "bishop", "voudon" ],
       "isOfficial": true
     },
     {
       "id": "snv",
       "name": "Sects & Violets",
+      "namePl": "Sekty i Fiołki",
       "roles": [ "clockmaker", "dreamer", "snakecharmer", "mathematician", "flowergirl", "towncrier", "oracle", "savant", "seamstress", "philosopher", "artist", "juggler", "sage", "mutant", "sweetheart", "barber", "klutz", "eviltwin", "witch", "cerenovus", "pithag", "fanggu", "vigormortis", "nodashii", "vortox", "barista", "harlot", "butcher", "bonecollector", "deviant" ],
       "isOfficial": true
     },

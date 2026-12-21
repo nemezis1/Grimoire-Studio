@@ -12,24 +12,19 @@
     }
     @if (Framed)
     {
-        <div class="print-frame print-frame--@Decor.Frame" style="color: @PrintDecor.FrameColor(Decor.FrameColor)">
-            @if (Decor.Frame == "corners")
+        <div class="print-frame @FrameClass" style="color: @PrintDecor.FrameColor(Decor.FrameColor); --corner-size: @Css(Math.Clamp(Decor.CornerSize, PrintCorners.MinSize, PrintCorners.MaxSize))mm">
+            @if (PrintCorners.IsCorner(Decor.Corners))
             {
                 @foreach (var corner in new[] { "tl", "tr", "bl", "br" })
                 {
-                    <svg class="print-frame__corner print-frame__corner--@corner" viewBox="0 0 60 60" aria-hidden="true">
-                        <path d="M3 57 V14 Q3 3 14 3 H57" fill="none" stroke="currentColor" stroke-width="1.6" />
-                        <path d="M9 57 V18 Q9 9 18 9 H57" fill="none" stroke="currentColor" stroke-width="0.6" />
-                        <path d="M15 30 Q15 15 30 15 Q22 22 15 30 Z" fill="currentColor" />
-                        <circle cx="21" cy="21" r="1.8" fill="currentColor" />
-                    </svg>
+                    <svg class="print-frame__corner print-frame__corner--@corner" viewBox="0 0 60 60" aria-hidden="true">@PrintCorners.Shape(Decor.Corners)</svg>
                 }
             }
         </div>
     }
     @foreach (var (sticker, url) in Decor.Stickers.Where(s => !s.Sticker.AboveText))
     {
-        <img class="print-sticker" src="@url" alt="" style="@PrintDecor.StickerStyle(sticker)" />
+        @Sticker(sticker, url, null)
     }
     <header class="print-page__header">
         <img class="print-page__icon" src="@GameDataClient.EditionIconUrl(Script)" alt="" />
@@ -47,7 +42,7 @@
     <footer class="print-page__footer"><span class="logo"><span class="logo__main">Grimoire</span><span class="logo__studio">Studio</span></span></footer>
     @foreach (var (sticker, url) in Decor.Stickers.Where(s => s.Sticker.AboveText))
     {
-        <img class="print-sticker print-sticker--above" src="@url" alt="" style="@PrintDecor.StickerStyle(sticker)" />
+        @Sticker(sticker, url, "print-sticker--above")
     }
 </section>
 
@@ -73,7 +68,17 @@
     [Parameter]
     public PrintPageDecor Decor { get; set; } = PrintPageDecor.None;
 
-    private bool Framed => PrintDecor.IsFrame(Decor.Frame);
+    /// <summary>A sticker with the handles the preview uses to resize and turn it (hidden in print).</summary>
+    private static RenderFragment Sticker(PrintSticker sticker, string url, string? extraClass) =>
+        @<div class="print-sticker @extraClass" data-sticker="@sticker.Id" data-size="@Css(sticker.Size)" style="@PrintDecor.StickerStyle(sticker)">
+            <img src="@url" alt="" draggable="false" />
+            <span class="print-sticker__handle print-sticker__handle--turn" data-mode="turn" title="Obróć (Shift: co 15°)"></span>
+            <span class="print-sticker__handle print-sticker__handle--size" data-mode="size" title="Zmień wielkość"></span>
+        </div>;
+
+    private bool Framed => PrintDecor.IsFramed(Decor.Frame, Decor.Corners);
+
+    private string? FrameClass => PrintDecor.IsFrame(Decor.Frame) ? "print-frame--" + Decor.Frame : null;
 
     private static string Css(double value) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 }

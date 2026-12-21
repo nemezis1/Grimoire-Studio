@@ -103,7 +103,7 @@
                         <option value="">— wybierz —</option>
                         @foreach (var script in _data.Scripts.Scripts)
                         {
-                            <option value="@script.Id">@script.Name</option>
+                            <option value="@script.Id">@script.FullName</option>
                         }
                     </select>
                 </label>

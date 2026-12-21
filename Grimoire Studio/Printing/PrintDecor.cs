@@ -33,6 +33,12 @@ public static class PrintDecor
     /// <summary>Largest file the dialog reads; pictures are shrunk before they are stored.</summary>
     public const long MaxUploadBytes = 15 * 1024 * 1024;
 
+    /// <summary>Largest sticker move sideways: enough to cross an A4 page (210 mm) from any anchor.</summary>
+    public const double MaxOffsetX = 200;
+
+    /// <summary>Largest sticker move up or down: enough to cross an A4 page (297 mm) from any anchor.</summary>
+    public const double MaxOffsetY = 290;
+
     /// <summary>Distance of a sticker from the page edge before its own offset.</summary>
     public const double EdgeMm = 8;
 
@@ -51,7 +57,8 @@ public static class PrintDecor
         new(NoFrame, "Bez ramki"),
         new("line", "Cienka linia"),
         new("double", "Podwójna linia"),
-        new("corners", "Ozdobne narożniki"),
+        new("thickthin", "Gruba i cienka"),
+        new("dotted", "Kropki"),
     ];
 
     public static readonly IReadOnlyList<PrintChoice> FrameColors =
@@ -91,6 +98,9 @@ public static class PrintDecor
         paper != WhitePaper && paper != CustomPaper && Papers.Any(p => p.Id == paper) ? $"Assets/paper/{paper}.svg" : null;
 
     public static bool IsFrame(string frame) => frame != NoFrame && Frames.Any(f => f.Id == frame);
+
+    /// <summary>A frame line or corner ornaments: the page content moves in from the edge.</summary>
+    public static bool IsFramed(string frame, string corners) => IsFrame(frame) || PrintCorners.IsCorner(corners);
 
     /// <summary>A known frame colour, or the first one for anything else, so a stored value never reaches the CSS.</summary>
     public static string FrameColor(string color) => FrameColors.FirstOrDefault(c => c.Id == color)?.Id ?? FrameColors[0].Id;
@@ -137,6 +147,20 @@ public static class PrintDecor
 
         css.Add($"transform: translate({shiftX}, {shiftY}) rotate({Num(sticker.Rotation)}deg)");
         return string.Join("; ", css);
+    }
+
+    /// <summary>
+    /// Adds a move (millimetres right and down), a new width and a turn (degrees) made on the preview, kept within the
+    /// ranges of the sliders.
+    /// </summary>
+    public static void ApplyEdit(PrintSticker sticker, double dx, double dy, double size, double turn)
+    {
+        sticker.OffsetX = Math.Round(Math.Clamp(sticker.OffsetX + dx, -MaxOffsetX, MaxOffsetX), 1);
+        sticker.OffsetY = Math.Round(Math.Clamp(sticker.OffsetY + dy, -MaxOffsetY, MaxOffsetY), 1);
+        sticker.Size = Math.Round(Math.Clamp(size, 5, 150), 1);
+        var rotation = (sticker.Rotation + turn) % 360;
+        rotation = rotation > 180 ? rotation - 360 : rotation <= -180 ? rotation + 360 : rotation;
+        sticker.Rotation = Math.Round(rotation, 1);
     }
 
     private static string Num(double value) => Math.Round(value, 2).ToString(CultureInfo.InvariantCulture);

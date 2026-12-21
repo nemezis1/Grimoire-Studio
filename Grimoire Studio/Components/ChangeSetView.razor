@@ -49,7 +49,7 @@ else
                     <li>
                         @Checkbox(LocalBackup.ScriptKey(local.Id))
                         <span class="change-list__what">
-                            <a href="scripts/@local.Id">@local.Name</a>
+                            <a href="scripts/@local.Id">@local.FullName</a>
                             <span class="local-badge">@(original is null ? "nowy" : "zmieniony")</span>
                             @Origin(LocalBackup.ScriptKey(local.Id))
                             <span class="change-list__fields">@(original is null ? $"{local.Roles.Count} ról" : Fields(LocalDiff.Script(original, local)))</span>
@@ -140,7 +140,7 @@ else
                 {
                     var (kind, id) = ItemLabel.Split(key);
                     var role = kind == "role" ? Base.FindRole(id) : null;
-                    var scripts = role is null ? [] : Base.ScriptsWithRole(id).Select(s => s.Name).ToList();
+                    var scripts = role is null ? [] : Base.ScriptsWithRole(id).Select(s => s.Title).ToList();
                     <li style="@(role is null ? null : Teams.Style(role.Team))">
                         @Checkbox(key)
                         <span class="change-list__what">

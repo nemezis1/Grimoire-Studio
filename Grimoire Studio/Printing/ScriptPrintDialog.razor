@@ -19,6 +19,10 @@
         <section class="panel">
             <h3>Arkusz postaci</h3>
             <div class="checks checks--column">
+                @* Always shown, so it can be found; off for a script with no English name (added in the script editor). *@
+                <label title="@(Script.Subtitle is { } original ? $"Tytuł na każdej stronie: „{original}” zamiast „{Script.Title}”" : "Ten skrypt nie ma angielskiej nazwy: dodaj ją w edytorze skryptu (Edytuj)")">
+                    <input type="checkbox" checked="@(_options.EnglishTitle && Script.Subtitle is not null)" disabled="@(Script.Subtitle is null)" @onchange="e => Update(o => o.EnglishTitle = e.Value is true)" /> Angielska nazwa skryptu w tytule
+                </label>
                 <label><input type="radio" name="columns" checked="@(_options.Columns == 1)" @onchange="() => Update(o => o.Columns = 1)" /> Jedna kolumna</label>
                 <label><input type="radio" name="columns" checked="@(_options.Columns == 2)" @onchange="() => Update(o => o.Columns = 2)" /> Dwie kolumny</label>
                 <label><input type="checkbox" checked="@_options.AbilityBesideName" @onchange="e => Update(o => o.AbilityBesideName = e.Value is true)" /> Opis roli obok nazwy</label>
@@ -103,9 +107,9 @@
         </details>
 
         <details class="panel print-dialog__fold">
-            <summary><h3>Ramka</h3></summary>
+            <summary><h3>Ramka i narożniki</h3></summary>
             <label class="field">
-                <span>Wzór</span>
+                <span>Ramka</span>
                 <select value="@_options.Frame" @onchange="e => Update(o => o.Frame = e.Value?.ToString() ?? PrintDecor.NoFrame)">
                     @foreach (var frame in PrintDecor.Frames)
                     {
@@ -113,7 +117,20 @@
                     }
                 </select>
             </label>
-            @if (PrintDecor.IsFrame(_options.Frame))
+            <label class="field">
+                <span>Narożniki</span>
+                <select value="@_options.Corners" @onchange="e => Update(o => o.Corners = e.Value?.ToString() ?? PrintCorners.None)">
+                    @foreach (var corner in PrintCorners.All)
+                    {
+                        <option value="@corner.Id">@corner.Label</option>
+                    }
+                </select>
+            </label>
+            @if (PrintCorners.IsCorner(_options.Corners))
+            {
+                <PrintSlider Label="Wielkość narożników" Min="PrintCorners.MinSize" Max="PrintCorners.MaxSize" Step="1" Format="0' mm'" Value="_options.CornerSize" ValueChanged="v => Update(o => o.CornerSize = v)" />
+            }
+            @if (PrintDecor.IsFramed(_options.Frame, _options.Corners))
             {
                 <label class="field">
                     <span>Kolor</span>
@@ -162,8 +179,8 @@
                         </select>
                     </label>
                     <PrintSlider Label="Szerokość" Min="5" Max="150" Step="1" Format="0' mm'" Value="sticker.Size" ValueChanged="v => UpdateSticker(sticker, s => s.Size = v)" />
-                    <PrintSlider Label="Przesunięcie w prawo" Min="-100" Max="100" Step="1" Format="0' mm'" Value="sticker.OffsetX" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetX = v)" />
-                    <PrintSlider Label="Przesunięcie w dół" Min="-140" Max="140" Step="1" Format="0' mm'" Value="sticker.OffsetY" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetY = v)" />
+                    <PrintSlider Label="Przesunięcie w prawo" Min="-PrintDecor.MaxOffsetX" Max="PrintDecor.MaxOffsetX" Step="1" Format="0' mm'" Value="sticker.OffsetX" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetX = v)" />
+                    <PrintSlider Label="Przesunięcie w dół" Min="-PrintDecor.MaxOffsetY" Max="PrintDecor.MaxOffsetY" Step="1" Format="0' mm'" Value="sticker.OffsetY" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetY = v)" />
                     <PrintSlider Label="Obrót" Min="-180" Max="180" Step="5" Format="0'°'" Value="sticker.Rotation" ValueChanged="v => UpdateSticker(sticker, s => s.Rotation = v)" />
                     <PrintSlider Label="Krycie" Min="0.1" Max="1" Step="0.05" Value="sticker.Opacity" ValueChanged="v => UpdateSticker(sticker, s => s.Opacity = v)" />
                     <div class="checks checks--column">
@@ -247,7 +264,7 @@
                 var nightStar = core.SelectMany(g => g).Any(r => r.AbilityPl.Contains('*'));
             }
 
-            <PrintPage Title="@Script.Name" Script="Script" Decor="@Decor(PrintPageKind.Roles)" Bottom="@(nightStar ? NightStarNote : null)">
+            <PrintPage Title="@PrintTitle" Script="Script" Decor="@Decor(PrintPageKind.Roles)" Bottom="@(nightStar ? NightStarNote : null)">
                 @foreach (var group in core)
                 {
                     <PrintRoleGroup Team="@group.Key" Roles="group.ToList()" Columns="_options.Columns" AbilityBesideName="_options.AbilityBesideName" EnglishNames="_options.ShowEnglishNames" TeamNameBeside="_options.TeamNameBeside" ColoredNames="_options.ColoredNames" GoodEvil="_options.GoodEvilColors" />
@@ -257,7 +274,7 @@
             @if (showExtras || _options.ShowPlayerCount)
             {
                 @* Alone on the page the player count goes at the top; next to other content it stays at the bottom. *@
-                <PrintPage Title="@Script.Name" Script="Script" Decor="@Decor(PrintPageKind.Extras)"
+                <PrintPage Title="@PrintTitle" Script="Script" Decor="@Decor(PrintPageKind.Extras)"
                            Bottom="@(showExtras && _options.ShowPlayerCount ? PlayerCountTable : null)">
                     <ChildContent>
                     @if (!showExtras)
@@ -289,7 +306,7 @@
 
             @if (_options.IncludeNightOrder)
             {
-                <PrintPage Title="@Script.Name" Script="Script" Decor="@Decor(PrintPageKind.Night)" FillHeight="true">
+                <PrintPage Title="@PrintTitle" Script="Script" Decor="@Decor(PrintPageKind.Night)" FillHeight="true">
                     <div class="print-nights">
                         <PrintNightList Title="Pierwsza noc" Steps="NightSteps(true)" FirstNight="true" ShowAbility="_options.NightShowsAbility" ShowReminder="_options.NightShowsReminder" EnglishNames="_options.ShowEnglishNames" ColoredNames="_options.NightColoredNames" GoodEvil="_options.GoodEvilColors" />
                         <PrintNightList Title="Pozostałe noce" Steps="NightSteps(false)" FirstNight="false" ShowAbility="_options.NightShowsAbility" ShowReminder="_options.NightShowsReminder" EnglishNames="_options.ShowEnglishNames" Flipped="_options.FlipOtherNights" ColoredNames="_options.NightColoredNames" GoodEvil="_options.GoodEvilColors" />
@@ -366,6 +383,7 @@
         try
         {
             _options = json is null ? new() : JsonSerializer.Deserialize<ScriptPrintOptions>(json, Json) ?? new();
+            _options.Upgrade();
         }
         catch (JsonException)
         {
@@ -400,7 +418,7 @@
             .Select(s => StickerUrl(s) is { } url ? new PrintPlacedSticker(s, url) : null)
             .OfType<PrintPlacedSticker>()
             .ToList();
-        return new(paper, _options.PaperStrength, _options.Frame, _options.FrameColor, stickers);
+        return new(paper, _options.PaperStrength, _options.Frame, _options.FrameColor, _options.Corners, _options.CornerSize, stickers);
     }
 
     /// <summary>A role icon or an uploaded picture; null when the picture was removed from the browser.</summary>
@@ -556,6 +574,7 @@
             {
                 _self = DotNetObjectReference.Create(this);
                 await _module.InvokeVoidAsync("listenEscape", _self);
+                await _module.InvokeVoidAsync("startStickerEditing", _preview, _self);
             }
 
             await _module.InvokeVoidAsync("preloadFonts", (object)_options.Fonts());
@@ -565,6 +584,29 @@
 
     [JSInvokable]
     public Task CloseFromEscape() => OnClose.InvokeAsync();
+
+    /// <summary>A sticker moved, resized or turned with the mouse on the preview (millimetres and degrees).</summary>
+    [JSInvokable]
+    public async Task StickerEdited(string id, double dx, double dy, double size, double turn)
+    {
+        if (_stickers.FirstOrDefault(s => s.Id == id) is not { } sticker)
+        {
+            return;
+        }
+
+        PrintDecor.ApplyEdit(sticker, dx, dy, size, turn);
+        _openSticker = id;
+        await SaveStickersAsync();
+        StateHasChanged();
+    }
+
+    /// <summary>A sticker clicked on the preview: its settings open in the panel.</summary>
+    [JSInvokable]
+    public void StickerSelected(string id)
+    {
+        _openSticker = id;
+        StateHasChanged();
+    }
 
     private static string Css(double value) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
@@ -601,6 +643,9 @@
         await Update(Reset);
     }
 
+    /// <summary>Page title: the Polish name, or the English one when chosen.</summary>
+    private string PrintTitle => _options.EnglishTitle ? Script.Name : Script.Title;
+
     private static void Reset(ScriptPrintOptions options)
     {
         var defaults = new ScriptPrintOptions();
@@ -611,6 +656,7 @@
         options.Columns = defaults.Columns;
         options.AbilityBesideName = defaults.AbilityBesideName;
         options.ShowEnglishNames = defaults.ShowEnglishNames;
+        options.EnglishTitle = defaults.EnglishTitle;
         options.TeamNameBeside = defaults.TeamNameBeside;
         options.ColoredNames = defaults.ColoredNames;
         options.GoodEvilColors = defaults.GoodEvilColors;
@@ -629,6 +675,8 @@
         options.PaperStrength = defaults.PaperStrength;
         options.Frame = defaults.Frame;
         options.FrameColor = defaults.FrameColor;
+        options.Corners = defaults.Corners;
+        options.CornerSize = defaults.CornerSize;
     }
 
     private async Task PrintAsync()
@@ -646,6 +694,7 @@
             try
             {
                 await _module.InvokeVoidAsync("stopEscape");
+                await _module.InvokeVoidAsync("stopStickerEditing");
                 await _module.DisposeAsync();
             }
             catch (JSDisconnectedException)

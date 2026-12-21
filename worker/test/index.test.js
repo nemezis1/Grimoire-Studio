@@ -505,13 +505,14 @@ test('anyone reports a bug or an idea and reads it back by its id, with only the
     assert.deepEqual([read.kind, read.title, read.author, read.page], ['bug', 'Nie działa druk', 'Ola', '/scripts/tb']);
 });
 
-test('a report needs a kind, a title and a description; the signature is optional', async () => {
+test('a report needs a kind, a title, a description and a signature', async () => {
     const send = body => call('POST', '/api/reports', { key: null, body });
     assert.equal((await send({ ...report, kind: 'translation' })).status, 400);
     assert.equal((await send({ ...report, title: ' ' })).status, 400);
     assert.equal((await send({ ...report, description: '' })).status, 400);
     assert.equal((await send({ ...report, title: 'x'.repeat(121) })).status, 400);
-    assert.equal((await send({ ...report, kind: 'idea', author: '' })).status, 201);
+    assert.equal((await send({ ...report, kind: 'idea', author: ' ' })).status, 400);
+    assert.equal((await send({ ...report, kind: 'idea' })).status, 201);
 });
 
 test('a filled hidden field gets a receipt but stores nothing', async () => {

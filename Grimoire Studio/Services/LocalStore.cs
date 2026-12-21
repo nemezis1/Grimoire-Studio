@@ -5,6 +5,9 @@ namespace Grimoire_Studio.Services;
 /// <summary>Browser storage for local changes (IndexedDB) and the small helpers around it (localStorage, download).</summary>
 public sealed class LocalStore(IJSRuntime js)
 {
+    /// <summary>The visitor's signature, shared by proposals of changes and by reports.</summary>
+    public const string AuthorKey = "grimoire-studio.author";
+
     private Task<IJSObjectReference>? _module;
 
     private Task<IJSObjectReference> Module =>

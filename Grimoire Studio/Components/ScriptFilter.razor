@@ -16,7 +16,7 @@
                 <label class="field field--inline">
                     <input type="checkbox" checked="@Ticked.Contains(script.Id)" @onchange="() => Toggled.InvokeAsync(script.Id)" />
                     <img class="multi-select__icon" src="@GameDataClient.EditionIconUrl(script)" alt="" loading="lazy" />
-                    <span>@script.Name</span>
+                    <span>@script.FullName</span>
                 </label>
             }
         }
@@ -54,7 +54,7 @@
             return ticked.Count switch
             {
                 0 => "Wszystkie skrypty",
-                1 => ticked[0].Name,
+                1 => ticked[0].FullName,
                 _ => $"Skrypty: {ticked.Count}",
             };
         }

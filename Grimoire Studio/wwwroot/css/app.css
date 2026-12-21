@@ -1122,16 +1122,31 @@ a.team-badge:hover { filter: brightness(1.15); text-decoration: underline; }
 }
 
 /* Decorations: paper (0), frame and stickers under the text (1), the text (2), stickers over the text (3). */
-.print-page > header, .print-page > div:not(.print-frame), .print-page > footer { position: relative; z-index: 2; }
+.print-page > header, .print-page > div:not(.print-frame):not(.print-sticker), .print-page > footer { position: relative; z-index: 2; }
 .print-page__paper { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
 .print-sticker { position: absolute; height: auto; z-index: 1; pointer-events: none; transform-origin: center; }
 .print-sticker--above { z-index: 3; }
+.print-sticker > img { display: block; width: 100%; height: auto; pointer-events: none; }
+.print-sticker__handle { display: none; }
+
+/* Preview only: stickers take the mouse (the text lets it through), the picked one shows its handles. */
+@media screen {
+    .print-dialog__preview .print-page > :not(.print-sticker) { pointer-events: none; }
+    .print-dialog__preview .print-sticker { pointer-events: auto; cursor: move; touch-action: none; }
+    .print-dialog__preview .print-sticker:hover, .print-dialog__preview .print-sticker--selected { outline: 1px dashed #3b82f6; outline-offset: 1px; }
+    .print-dialog__preview .print-sticker--selected .print-sticker__handle { display: block; position: absolute; width: 12px; height: 12px; background: #ffffff; border: 2px solid #3b82f6; border-radius: 50%; }
+    .print-dialog__preview .print-sticker__handle--size { right: -7px; bottom: -7px; cursor: nwse-resize; }
+    .print-dialog__preview .print-sticker__handle--turn { top: -24px; left: calc(50% - 7px); cursor: grab; }
+}
 .print-page--framed { padding: 13mm 13mm 8mm; }
 .print-frame { position: absolute; inset: 5mm; z-index: 1; pointer-events: none; }
 .print-frame--line { border: 0.35mm solid currentColor; }
 .print-frame--double { border: 1.2mm double currentColor; }
 .print-frame--double::after { content: ""; position: absolute; inset: 1.2mm; border: 0.2mm solid currentColor; }
-.print-frame__corner { position: absolute; width: 20mm; height: 20mm; }
+.print-frame--thickthin { border: 0.9mm solid currentColor; }
+.print-frame--thickthin::after { content: ""; position: absolute; inset: 1.4mm; border: 0.2mm solid currentColor; }
+.print-frame--dotted { border: 0.7mm dotted currentColor; }
+.print-frame__corner { position: absolute; width: var(--corner-size, 20mm); height: var(--corner-size, 20mm); }
 .print-frame__corner--tl { top: 0; left: 0; }
 .print-frame__corner--tr { top: 0; right: 0; transform: scaleX(-1); }
 .print-frame__corner--bl { bottom: 0; left: 0; transform: scaleY(-1); }

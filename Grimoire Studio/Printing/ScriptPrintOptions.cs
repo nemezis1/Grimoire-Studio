@@ -42,6 +42,9 @@ public sealed class ScriptPrintOptions
     /// <summary>English role names in smaller type next to the Polish ones (under them when the ability is beside).</summary>
     public bool ShowEnglishNames { get; set; }
 
+    /// <summary>English name of the script (Trouble Brewing) in the page titles instead of the Polish one.</summary>
+    public bool EnglishTitle { get; set; }
+
     /// <summary>Role names on the character sheet in their team's colour.</summary>
     public bool ColoredNames { get; set; }
 
@@ -83,6 +86,24 @@ public sealed class ScriptPrintOptions
 
     /// <summary>A <see cref="PrintDecor.Frames"/> id.</summary>
     public string Frame { get; set; } = PrintDecor.NoFrame;
+
+    /// <summary>A <see cref="PrintCorners.All"/> id, drawn on its own or over the frame line.</summary>
+    public string Corners { get; set; } = PrintCorners.None;
+
+    /// <summary>Side of a corner ornament in millimetres.</summary>
+    public double CornerSize { get; set; } = PrintCorners.DefaultSize;
+
+    /// <summary>Settings saved before corners had their own choice kept "corners" as the frame: now the leaf corners.</summary>
+    public void Upgrade()
+    {
+        if (Frame == "corners")
+        {
+            Frame = PrintDecor.NoFrame;
+            Corners = Corners == PrintCorners.None ? "leaf" : Corners;
+        }
+
+        CornerSize = Math.Clamp(CornerSize, PrintCorners.MinSize, PrintCorners.MaxSize);
+    }
 
     /// <summary>A <see cref="PrintDecor.FrameColors"/> colour.</summary>
     public string FrameColor { get; set; } = PrintDecor.FrameColors[0].Id;

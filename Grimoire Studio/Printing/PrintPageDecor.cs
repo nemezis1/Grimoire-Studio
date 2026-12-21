@@ -6,7 +6,9 @@ public sealed record PrintPageDecor(
     double PaperStrength,
     string Frame,
     string FrameColor,
+    string Corners,
+    double CornerSize,
     IReadOnlyList<PrintPlacedSticker> Stickers)
 {
-    public static readonly PrintPageDecor None = new(null, 1, PrintDecor.NoFrame, PrintDecor.FrameColors[0].Id, []);
+    public static readonly PrintPageDecor None = new(null, 1, PrintDecor.NoFrame, PrintDecor.FrameColors[0].Id, PrintCorners.None, PrintCorners.DefaultSize, []);
 }

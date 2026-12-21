@@ -33,7 +33,7 @@ public static class SiteSearch
             .Select(x => SearchHit.For(x.Item))
             .ToList();
 
-        var scripts = Rank(data.Scripts.Scripts, s => Score(q, s.Name, s.Id), s => s.Name)
+        var scripts = Rank(data.Scripts.Scripts, s => Score(q, s.Name, s.NamePl ?? string.Empty, s.Id), s => s.Title)
             .Select(x => SearchHit.For(x.Item))
             .ToList();
 

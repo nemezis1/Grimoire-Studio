@@ -5,7 +5,7 @@
 @inject NavigationManager Nav
 @inject RolePreferences Preferences
 
-<PageTitle>@(IsNew ? "Nowy skrypt" : $"Edycja: {_name}") – Grimoire Studio</PageTitle>
+<PageTitle>@(IsNew ? "Nowy skrypt" : $"Edycja: {MainName}") – Grimoire Studio</PageTitle>
 
 <header class="page-head">
     <h1>@(IsNew ? "Nowy skrypt" : "Edycja skryptu")</h1>
@@ -29,11 +29,14 @@ else
             @* Name, id and picture in one row without captions (placeholders and tooltips name them); they wrap on narrow screens. *@
             @* Narrow screens: name, id and picture fold into this one line (open for a new script). *@
             <button class="button button--ghost script-head__toggle" aria-expanded="@HeadOpen" @onclick="() => _headOpen = !HeadOpen">
-                @(string.IsNullOrWhiteSpace(_name) ? "Nazwa i obrazek" : _name) @(HeadOpen ? "▴" : "✎")
+                @(MainName.Length == 0 ? "Nazwa i obrazek" : MainName) @(HeadOpen ? "▴" : "✎")
             </button>
             <div class="script-head @(HeadOpen ? "script-head--open" : null)">
                 <label class="field script-head__name">
-                    <input type="text" @bind="_name" @bind:event="oninput" placeholder="Nazwa skryptu" aria-label="Nazwa skryptu" title="Nazwa skryptu" />
+                    <input type="text" @bind="_namePl" @bind:event="oninput" placeholder="Nazwa polska" aria-label="Nazwa polska" title="Nazwa polska, pokazywana na stronie i na wydruku" />
+                </label>
+                <label class="field script-head__name">
+                    <input type="text" @bind="_nameEn" @bind:event="oninput" placeholder="Nazwa angielska" aria-label="Nazwa angielska" title="Nazwa angielska: idzie do pliku Script Tool i na wydruk z opcją angielskiej nazwy; pusta to nazwa polska" />
                 </label>
                 @if (IsNew)
                 {
@@ -59,10 +62,17 @@ else
             {
                 <p class="notice notice--error">@idError</p>
             }
+            @if (Changes.IsAdmin)
+            {
+                <label class="field field--inline" title="Tylko admin: oficjalne skrypty są na liście nad własnymi i w filtrze nad kreską">
+                    <input type="checkbox" @bind="_official" />
+                    <span>Skrypt oficjalny (wydany przez The Pandemonium Institute)</span>
+                </label>
+            }
 
             @* Search and filters as on the role list: one row on wide screens; on narrow ones the filters fold behind "Filtry". *@
             <div class="filters script-filters" data-fold-rows="2">
-                <input class="filters__search" type="search" placeholder="Szukaj roli lub zdolności…" @bind="_query" @bind:event="oninput" />
+                <input class="filters__search" type="search" placeholder="Szukaj roli po nazwie…" @bind="_query" @bind:event="oninput" />
                 <button class="button button--ghost filters__toggle" aria-expanded="@_filtersOpen" @onclick="() => _filtersOpen = !_filtersOpen">
                     Filtry@(ActiveFilters is var active and > 0 ? $" ({active})" : null)
                 </button>
@@ -217,7 +227,12 @@ else
     private GameData? _data;
     private Script? _existing;
     private bool _notFound;
-    private string _name = string.Empty;
+    private string _namePl = string.Empty;
+    private bool _official;
+    private string _nameEn = string.Empty;
+
+    /// <summary>The Polish name, or the English one while the Polish is empty.</summary>
+    private string MainName => (string.IsNullOrWhiteSpace(_namePl) ? _nameEn : _namePl).Trim();
     private List<string> _selected = [];
     private string _query = string.Empty;
     private string? _error;
@@ -275,7 +290,13 @@ else
         _notFound = Id is not null && _existing is null;
 
         var source = _existing ?? (IsNew && From is not null ? _data.FindScript(From) : null);
-        _name = _existing?.Name ?? (source is null ? string.Empty : $"{source.Name} (kopia)");
+        // A script without a Polish name has its only name in Name: it shows as the Polish one.
+        _namePl = source is null ? string.Empty : source.Title + (_existing is null ? " (kopia)" : string.Empty);
+        _nameEn = source?.Subtitle ?? string.Empty;
+
+        // A copy starts as the visitor's own script; only the admin sees and changes the flag.
+        _official = _existing?.IsOfficial ?? false;
+        await Changes.GetCurrentAsync();
         _selected = source?.Roles.ToList() ?? [];
         _iconName = source?.IconName ?? "custom";
         _image = source?.Image;
@@ -321,7 +342,7 @@ else
             .Where(r => _teams.Count == 0 || _teams.Contains(r.Team))
             .Where(r => _shown.Contains(PreferenceFilter.KindOf(Preferences, r.Id)))
             .Where(r => _origins.Contains(OriginFilter.KindOf(r)))
-            .Where(r => SearchText.Matches(_query, r.NamePl, r.NameEn, r.Id, r.AbilityPl, r.AbilityEn))
+            .Where(r => SearchText.Matches(_query, r.NamePl, r.NameEn, r.Id))
             .Where(r => RoleFilters.Where(f => _filters.Contains(f.Label)).All(f => f.Matches(r)));
     }
 
@@ -381,7 +402,7 @@ else
         if (id.Length == 0)
         {
             // With no name yet the empty id is expected; saving asks for the name first.
-            return string.IsNullOrWhiteSpace(_name) ? null : "Podaj identyfikator skryptu.";
+            return MainName.Length == 0 ? null : "Podaj identyfikator skryptu.";
         }
 
         if (!DataValidator.IsValidId(id))
@@ -389,7 +410,7 @@ else
             return "Identyfikator może zawierać tylko małe litery (bez polskich znaków) i cyfry.";
         }
 
-        return _data?.FindScript(id) is { } other ? $"Skrypt o identyfikatorze „{id}” już istnieje ({other.Name})." : null;
+        return _data?.FindScript(id) is { } other ? $"Skrypt o identyfikatorze „{id}” już istnieje ({other.FullName})." : null;
     }
 
     /// <summary>
@@ -398,12 +419,12 @@ else
     /// </summary>
     private string NewId()
     {
-        if (string.IsNullOrWhiteSpace(_name))
+        if (MainName.Length == 0)
         {
             return string.Empty;
         }
 
-        var baseId = new string(SearchText.Fold(_name).Where(char.IsAsciiLetterOrDigit).ToArray());
+        var baseId = new string(SearchText.Fold(MainName).Where(char.IsAsciiLetterOrDigit).ToArray());
         if (baseId.Length == 0)
         {
             baseId = "skrypt";
@@ -426,7 +447,7 @@ else
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(_name))
+        if (MainName.Length == 0)
         {
             _error = "Podaj nazwę skryptu.";
             return;
@@ -449,7 +470,9 @@ else
         var id = _existing?.Id ?? EffectiveId;
         var script = (_existing ?? new Script { Id = id, Name = string.Empty }) with
         {
-            Name = _name.Trim(),
+            Name = ScriptNames.Original(_namePl, _nameEn),
+            NamePl = ScriptNames.Polish(_namePl, _nameEn),
+            IsOfficial = Changes.IsAdmin ? _official : _existing?.IsOfficial ?? false,
             Roles = roles,
 
             // An edition icon named like the script (tb for tb) needs no override.

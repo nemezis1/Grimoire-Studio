@@ -21,6 +21,43 @@ public class PrintDecorTests
         Assert.Equal(1, options.Columns);
     }
 
+    [Fact]
+    public void Upgrade_Should_TurnTheOldCornerFrameIntoLeafCorners()
+    {
+        var options = JsonSerializer.Deserialize<ScriptPrintOptions>("""{"frame":"corners"}""", Web)!;
+
+        options.Upgrade();
+
+        Assert.Equal(PrintDecor.NoFrame, options.Frame);
+        Assert.Equal("leaf", options.Corners);
+        Assert.True(PrintDecor.IsFramed(options.Frame, options.Corners));
+    }
+
+    [Fact]
+    public void Corners_Should_HaveAShapeForEveryChoice()
+    {
+        foreach (var corner in PrintCorners.All.Where(c => c.Id != PrintCorners.None))
+        {
+            Assert.True(PrintCorners.IsCorner(corner.Id), corner.Id);
+            Assert.Contains("currentColor", PrintCorners.Shape(corner.Id).Value);
+        }
+
+        Assert.False(PrintCorners.IsCorner("unknown"));
+    }
+
+    [Fact]
+    public void ApplyEdit_Should_AddTheMoveAndTurn_And_KeepThemInRange()
+    {
+        var sticker = new PrintSticker { OffsetX = 10, OffsetY = -5, Size = 25, Rotation = 170 };
+
+        PrintDecor.ApplyEdit(sticker, 4.26, 400, 300, 30);
+
+        Assert.Equal(14.3, sticker.OffsetX);
+        Assert.Equal(PrintDecor.MaxOffsetY, sticker.OffsetY);
+        Assert.Equal(150, sticker.Size);
+        Assert.Equal(-160, sticker.Rotation);
+    }
+
     [Theory]
     [InlineData("parchment", "Assets/paper/parchment.svg")]
     [InlineData(PrintDecor.WhitePaper, null)]

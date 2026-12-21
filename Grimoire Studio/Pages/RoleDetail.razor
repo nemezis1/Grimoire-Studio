@@ -28,7 +28,7 @@
                         @role.NameEn · <TeamBadge Team="@role.Team" />
                         @if (edition is not null)
                         {
-                            <span> · <a href="scripts/@edition.Id">@edition.Name</a></span>
+                            <span> · <a href="scripts/@edition.Id">@edition.Title</a></span>
                         }
                         @if (role.IsOfficial != true)
                         {
@@ -138,7 +138,7 @@
                             <ul class="tags">
                                 @foreach (var script in scripts)
                                 {
-                                    <li><a class="tag tag--link" href="scripts/@script.Id">@script.Name</a></li>
+                                    <li><a class="tag tag--link" href="scripts/@script.Id">@script.Title</a></li>
                                 }
                             </ul>
                         }

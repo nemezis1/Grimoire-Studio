@@ -151,12 +151,13 @@ let escapeHandler = null;
 
 /**
  * Calls the .NET object's CloseFromEscape when Esc is pressed anywhere on the page (not only with the focus inside a
- * dialog), until stopEscape. An open list or colour picker takes the first Esc itself.
+ * dialog), until stopEscape. An open list or colour picker takes the first Esc itself, and so does a sticker picked
+ * on the print preview (it is let go instead).
  */
 export function listenEscape(dotNet) {
     stopEscape();
     escapeHandler = event => {
-        if (event.key === 'Escape' && !event.defaultPrevented) {
+        if (event.key === 'Escape' && !event.defaultPrevented && !deselectStickers()) {
             dotNet.invokeMethodAsync('CloseFromEscape');
         }
     };
@@ -292,4 +293,103 @@ export function technicalInfo() {
         `Window: ${innerWidth}×${innerHeight} (${devicePixelRatio}x)`,
         `Theme: ${theme}`,
     ].join('\n');
+}
+
+
+let stickerRoot = null;
+let stickerHandler = null;
+
+/**
+ * Lets the stickers on the print preview be moved, resized (corner handle) and turned (top handle; Shift snaps to
+ * 15°) with the mouse or a finger. The sticker follows the pointer through CSS translate / width / rotate, and on
+ * release the change in millimetres and degrees goes to the .NET object's StickerEdited, which stores it.
+ */
+export function startStickerEditing(root, dotNet) {
+    stopStickerEditing();
+    stickerRoot = root;
+    stickerHandler = event => dragSticker(event, dotNet);
+    root.addEventListener('pointerdown', stickerHandler);
+}
+
+/** Hides the handles of the picked sticker; true when one was picked. */
+function deselectStickers() {
+    const picked = document.querySelectorAll('.print-sticker--selected');
+    for (const sticker of picked) {
+        sticker.classList.remove('print-sticker--selected');
+    }
+    return picked.length > 0;
+}
+
+export function stopStickerEditing() {
+    if (stickerRoot && stickerHandler) {
+        stickerRoot.removeEventListener('pointerdown', stickerHandler);
+    }
+    stickerRoot = null;
+    stickerHandler = null;
+}
+
+function dragSticker(event, dotNet) {
+    const sticker = event.target.closest('.print-sticker[data-sticker]');
+    const page = sticker?.closest('.print-page');
+    if (!sticker || !page || event.button !== 0) {
+        // A click beside the stickers (on the text or around the pages) lets go of the picked one.
+        if (!sticker) {
+            deselectStickers();
+        }
+        return;
+    }
+
+    event.preventDefault();
+    const mode = event.target.closest('[data-mode]')?.dataset.mode ?? 'move';
+    const pxPerMm = page.getBoundingClientRect().width / 210;
+    const box = sticker.getBoundingClientRect();
+    const cx = box.left + box.width / 2;
+    const cy = box.top + box.height / 2;
+    const width = parseFloat(sticker.dataset.size);
+    const startDistance = Math.max(1, Math.hypot(event.clientX - cx, event.clientY - cy));
+    const startAngle = Math.atan2(event.clientY - cy, event.clientX - cx);
+    const change = { dx: 0, dy: 0, size: width, turn: 0 };
+
+    for (const other of stickerRoot.querySelectorAll('.print-sticker--selected')) {
+        other.classList.remove('print-sticker--selected');
+    }
+    sticker.classList.add('print-sticker--selected');
+    sticker.setPointerCapture(event.pointerId);
+
+    const move = e => {
+        if (mode === 'size') {
+            const ratio = Math.hypot(e.clientX - cx, e.clientY - cy) / startDistance;
+            change.size = Math.min(150, Math.max(5, width * ratio));
+            sticker.style.width = change.size + 'mm';
+        } else if (mode === 'turn') {
+            let turn = (Math.atan2(e.clientY - cy, e.clientX - cx) - startAngle) * 180 / Math.PI;
+            if (e.shiftKey) {
+                turn = Math.round(turn / 15) * 15;
+            }
+            change.turn = turn;
+            sticker.style.rotate = turn + 'deg';
+        } else {
+            change.dx = (e.clientX - event.clientX) / pxPerMm;
+            change.dy = (e.clientY - event.clientY) / pxPerMm;
+            sticker.style.translate = change.dx + 'mm ' + change.dy + 'mm';
+        }
+    };
+
+    const end = async () => {
+        sticker.removeEventListener('pointermove', move);
+        sticker.removeEventListener('pointerup', end);
+        sticker.removeEventListener('pointercancel', end);
+        const changed = Math.abs(change.dx) + Math.abs(change.dy) > 0.2 || Math.abs(change.size - width) > 0.2 || Math.abs(change.turn) > 0.5;
+        if (changed) {
+            await dotNet.invokeMethodAsync('StickerEdited', sticker.dataset.sticker, change.dx, change.dy, change.size, change.turn);
+        } else {
+            await dotNet.invokeMethodAsync('StickerSelected', sticker.dataset.sticker);
+        }
+        sticker.style.removeProperty('translate');
+        sticker.style.removeProperty('rotate');
+    };
+
+    sticker.addEventListener('pointermove', move);
+    sticker.addEventListener('pointerup', end);
+    sticker.addEventListener('pointercancel', end);
 }

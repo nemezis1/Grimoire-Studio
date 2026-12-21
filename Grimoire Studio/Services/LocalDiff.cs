@@ -64,6 +64,16 @@ public static class LocalDiff
             changes.Add(new FieldChange("Nazwa", original.Name, local.Name));
         }
 
+        if ((original.NamePl ?? string.Empty) != (local.NamePl ?? string.Empty))
+        {
+            changes.Add(new FieldChange("Nazwa polska", original.NamePl, local.NamePl));
+        }
+
+        if (original.IsOfficial != local.IsOfficial)
+        {
+            changes.Add(new FieldChange("Oficjalny", YesNo(original.IsOfficial), YesNo(local.IsOfficial)));
+        }
+
         var added = local.Roles.Except(original.Roles, StringComparer.OrdinalIgnoreCase).Select(roleName).ToList();
         var removed = original.Roles.Except(local.Roles, StringComparer.OrdinalIgnoreCase).Select(roleName).ToList();
         if (added.Count > 0)
@@ -174,6 +184,16 @@ public static class LocalDiff
         if (local.Name != original.Name)
         {
             changes.Add($"nazwa: {original.Name} → {local.Name}");
+        }
+
+        if ((original.NamePl ?? string.Empty) != (local.NamePl ?? string.Empty))
+        {
+            changes.Add($"nazwa polska: {original.NamePl} → {local.NamePl}");
+        }
+
+        if (original.IsOfficial != local.IsOfficial)
+        {
+            changes.Add(local.IsOfficial ? "oficjalny" : "własny");
         }
 
         var added = local.Roles.Except(original.Roles, StringComparer.OrdinalIgnoreCase).Count();

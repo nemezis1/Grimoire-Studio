@@ -24,7 +24,7 @@ public class FilterTests : AppTestContext
             .Add(f => f.Ticked, new HashSet<string>()));
 
         var names = filter.FindAll(".multi-select__menu label").Select(l => l.TextContent.Trim()).ToList();
-        var official = _data.Scripts.Scripts.Where(s => s.IsOfficial).Select(s => s.Name).ToList();
+        var official = _data.Scripts.Scripts.Where(s => s.IsOfficial).Select(s => s.FullName).ToList();
         Assert.NotEmpty(official);
         Assert.Equal(official, names.Take(official.Count));
         Assert.Single(filter.FindAll("hr.multi-select__separator"));

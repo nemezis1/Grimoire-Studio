@@ -10,7 +10,7 @@ public static class ItemLabel
     public static string Of(GameData data, string kind, string id, JsonElement? json = null) => kind switch
     {
         "role" => data.FindRole(id)?.NamePl ?? Text(json, "namePl") ?? id,
-        "script" => data.FindScript(id)?.Name ?? Text(json, "name") ?? id,
+        "script" => data.FindScript(id)?.FullName ?? Text(json, "name") ?? id,
         "team" => data.FindTeam(id)?.PluralPl ?? Text(json, "pluralPl") ?? id,
         "jinx" => string.Join(" + ", id.Split('/').Select(role => data.FindRole(role)?.NamePl ?? role)),
         _ => id,

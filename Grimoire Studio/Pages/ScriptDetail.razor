@@ -20,14 +20,18 @@
             .DistinctBy(x => x.Jinx)
             .ToList();
 
-        <PageTitle>@script.Name – Grimoire Studio</PageTitle>
+        <PageTitle>@script.FullName – Grimoire Studio</PageTitle>
 
         <div class="pinned__top">
             <header class="script-header">
                 <img class="script-header__icon" src="@GameDataClient.EditionIconUrl(script)" alt="" />
                 <div>
-                    <h1>@script.Name</h1>
+                    <h1>@script.Title</h1>
                     <p class="muted">
+                        @if (script.Subtitle is { } original)
+                        {
+                            <span lang="en">@original</span><span> · </span>
+                        }
                         @(script.IsOfficial ? "Skrypt oficjalny" : "Skrypt własny") · @roles.Count ról · <a href="roles?script=@script.Id">filtruj role</a>
                         @if (_isLocal)
                         {
@@ -43,7 +47,7 @@
                     <div class="actions__secondary @(_moreOpen ? "actions__secondary--open" : null)">
                         <a class="button button--ghost" href="generator?script=@script.Id">Generuj tokeny</a>
                         <a class="button button--ghost" href="scripts/new?from=@script.Id">Duplikuj</a>
-                        <ItemHistoryButton Kind="script" Id="@script.Id" Title="@script.Name" />
+                        <ItemHistoryButton Kind="script" Id="@script.Id" Title="@script.FullName" />
                         <button class="button button--ghost" title="Plik JSON do script.bloodontheclocktower.com" @onclick="() => ExportAsync(script)">Eksport do Script Tool</button>
                         @if (_isLocal)
                         {

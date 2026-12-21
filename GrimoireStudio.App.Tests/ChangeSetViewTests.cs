@@ -76,7 +76,7 @@ public class ChangeSetViewTests : AppTestContext
         var removed = Item(view, _data.FindRole("imp")!.NamePl);
         Assert.Contains("usunięta", removed.QuerySelector(".local-badge")!.TextContent);
         Assert.Contains("znika też ze skryptów", removed.TextContent);
-        Assert.Contains(_data.FindScript("tb")!.Name, removed.TextContent);
+        Assert.Contains(_data.FindScript("tb")!.Title, removed.TextContent);
     }
 
     [Fact]

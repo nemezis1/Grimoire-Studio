@@ -23,6 +23,19 @@ public class DataFilesTests
     }
 
     [Fact]
+    public void Load_Should_GiveOfficialScriptsTheirPolishNames()
+    {
+        var tb = Data.FindScript("tb")!;
+        var custom = Data.FindScript("luf")!;
+
+        Assert.Equal("Esencja Chaosu", tb.Title);
+        Assert.Equal("Trouble Brewing", tb.Subtitle);
+        Assert.Equal("Esencja Chaosu (Trouble Brewing)", tb.FullName);
+        Assert.Equal(custom.Name, custom.FullName);
+        Assert.Null(custom.Subtitle);
+    }
+
+    [Fact]
     public void ChangedFiles_Should_BeEmpty_When_NothingChanged()
     {
         Assert.Empty(RepositoryExport.ChangedFiles(Data, new LocalBackup()));

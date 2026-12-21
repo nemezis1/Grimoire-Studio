@@ -35,7 +35,7 @@ public sealed record SearchHit
     public static SearchHit For(Script script) => new()
     {
         Key = $"script:{script.Id}",
-        Title = script.Name,
+        Title = script.FullName,
         Subtitle = RoleCount(script.Roles.Count),
         Href = $"scripts/{script.Id}",
         Script = script,

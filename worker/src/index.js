@@ -495,8 +495,8 @@ async function submitReport(request, env) {
     }
 
     const author = clip(body?.author, MAX_NAME_LENGTH + 1);
-    if (author.length > MAX_NAME_LENGTH) {
-        throw new HttpError(400, `Podpis może mieć do ${MAX_NAME_LENGTH} znaków.`);
+    if (!author || author.length > MAX_NAME_LENGTH) {
+        throw new HttpError(400, `Podpisz się (do ${MAX_NAME_LENGTH} znaków).`);
     }
 
     const report = {
@@ -831,7 +831,7 @@ const STATS_MAX_PAGES = 500;
 const STATS_TIMEZONE = 'Europe/Warsaw';
 
 /** Name of the Analytics Engine dataset of the VISITS binding (wrangler.toml); queries read it by this name. */
-export const VISITS_DATASET = 'grimoire_visits';
+const VISITS_DATASET = 'grimoire_visits';
 
 const MAX_VISIT_PATH = 200;
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|curl|wget|python|scrapy|httpclient|monitor/i;

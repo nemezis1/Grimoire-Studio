@@ -131,4 +131,28 @@ public class ScriptToolFormatTests
         Assert.Equal(["chef", "bigwig"], back.Script.Roles);
         Assert.Equal("Big Wig", Assert.Single(back.NewRoles).NameEn);
     }
+    [Fact]
+    public void Export_Should_UseTheEnglishName_And_ImportShouldKeepItAsTheOnlyName()
+    {
+        var script = new Script { Id = "tb2", Name = "Trouble Brewing", NamePl = "Esencja Chaosu", Roles = ["chef"] };
+
+        var json = ScriptToolFormat.Export(script, Data, Data);
+        var back = ScriptToolFormat.Import(json, Data, "tb2");
+
+        Assert.Contains("\"Trouble Brewing\"", json);
+        Assert.DoesNotContain("Esencja", json);
+        Assert.Equal("Trouble Brewing", back.Script.Name);
+        Assert.Null(back.Script.NamePl);
+    }
+
+    [Theory]
+    [InlineData("Esencja Chaosu", "Trouble Brewing", "Trouble Brewing", "Esencja Chaosu")]
+    [InlineData("Lament Dusz", "", "Lament Dusz", null)]
+    [InlineData("", "Trouble Brewing", "Trouble Brewing", null)]
+    [InlineData(" Sekty ", "Sekty", "Sekty", null)]
+    public void ScriptNames_Should_KeepTheEnglishNameForScriptTool(string polish, string english, string name, string? namePl)
+    {
+        Assert.Equal(name, ScriptNames.Original(polish, english));
+        Assert.Equal(namePl, ScriptNames.Polish(polish, english));
+    }
 }
