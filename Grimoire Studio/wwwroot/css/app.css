@@ -1127,7 +1127,8 @@ a.team-badge:hover { filter: brightness(1.15); text-decoration: underline; }
 .print-frame__corner--br { bottom: 0; right: 0; transform: scale(-1, -1); }
 
 .print-page__header { flex: none; display: flex; align-items: center; justify-content: center; gap: 4mm; margin-bottom: 3mm; }
-.print-page__icon { width: 16mm; height: 16mm; object-fit: contain; }
+/* Fixed height, width from the picture: a wide logo (e.g. "Custom Script" of imported scripts) is not squeezed into a square. */
+.print-page__icon { width: auto; max-width: 45mm; height: 16mm; object-fit: contain; }
 .print-page__title { margin: 0; font-family: var(--print-title-font, "Great Vibes"), Georgia, serif; font-weight: normal; font-size: 34pt; line-height: 1.1; color: var(--print-title-color, #111111); }
 .print-page__content { flex: 1; min-height: 0; overflow: hidden; }
 .print-page__inner { font-family: var(--print-text-font, system-ui), "Segoe UI", Roboto, sans-serif; font-size: calc(8pt * var(--print-scale, 1)); line-height: 1.25; }

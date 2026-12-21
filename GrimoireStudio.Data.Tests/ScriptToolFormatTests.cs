@@ -61,6 +61,56 @@ public class ScriptToolFormatTests
     }
 
     [Fact]
+    public void Import_Should_KeepTheLogoAndHomebrewImages_When_TheFileHasThem()
+    {
+        const string json = """
+            [{"id": "_meta", "name": "Z logo", "logo": " https://example.com/logo.png "},
+             {"id": "big_wig", "name": "Big Wig", "team": "townsfolk", "image": ["https://example.com/wig.png", "https://example.com/wig-evil.png"]},
+             {"id": "hermit", "name": "Hermit", "team": "outsider", "image": "javascript:alert(1)"},
+             "chef"]
+            """;
+
+        var result = ScriptToolFormat.Import(json, Data, "x");
+
+        Assert.Equal("https://example.com/logo.png", result.LogoUrl);
+        Assert.Equal("https://example.com/wig.png", result.RoleImageUrls["bigwig"]);
+        Assert.False(result.RoleImageUrls.ContainsKey("hermit"));
+    }
+
+    [Fact]
+    public void Import_Should_HaveNoLogo_When_TheMetaHasNone()
+    {
+        var result = ScriptToolFormat.Import("""[{"id": "_meta", "name": "Bez"}, "chef"]""", Data, "x");
+
+        Assert.Null(result.LogoUrl);
+        Assert.Empty(result.RoleImageUrls);
+    }
+
+    [Fact]
+    public void Export_Should_WriteTheLogoAndLocalRoleIcons_When_TheyAreSet()
+    {
+        var local = CreateRole("bigwig") with { NameEn = "Big Wig" };
+        var data = Data.WithRoles([local]);
+        var script = new Script { Id = "x", Name = "X", Roles = ["chef", "bigwig"], Image = "data:image/png;base64,AAAA" };
+
+        var json = ScriptToolFormat.Export(script, data, Data, id => id == "bigwig" ? "https://example.com/wig.png" : "data:unused");
+        var back = ScriptToolFormat.Import(json, Data, "x");
+
+        Assert.Equal("data:image/png;base64,AAAA", back.LogoUrl);
+        Assert.Equal("https://example.com/wig.png", back.RoleImageUrls["bigwig"]);
+        Assert.DoesNotContain("data:unused", json);
+    }
+
+    [Fact]
+    public void Export_Should_LeaveOutTheLogo_When_TheScriptHasNoPicture()
+    {
+        var json = ScriptToolFormat.Export(new Script { Id = "x", Name = "X", Roles = ["chef"] }, Data, Data);
+
+        Assert.DoesNotContain("logo", json);
+        Assert.DoesNotContain("image", json);
+    }
+
+    [Fact]
     public void Import_Should_Throw_When_NotAnArray()
     {
         Assert.Throws<FormatException>(() => ScriptToolFormat.Import("""{"id": "chef"}""", Data, "x"));

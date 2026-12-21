@@ -54,6 +54,25 @@ public sealed class LocalStore(IJSRuntime js)
     public async Task<string> ResizeImageAsync(string dataUrl, int maxSize) =>
         await (await Module).InvokeAsync<string>("resizeImage", dataUrl, maxSize);
 
+    /// <summary>
+    /// A picture from a web address (or a data URL) as a PNG data URL of at most <paramref name="maxSize"/> px; null when
+    /// the browser cannot read it (the server does not allow it, not an image, no network).
+    /// </summary>
+    public async Task<string?> DownloadImageAsync(string url, int maxSize)
+    {
+        try
+        {
+            var module = await Module;
+            return await module.InvokeAsync<string?>("fetchImage", url) is { } dataUrl
+                ? await module.InvokeAsync<string>("resizeImage", dataUrl, maxSize)
+                : null;
+        }
+        catch (JSException)
+        {
+            return null;
+        }
+    }
+
     /// <returns>false when the browser did not allow copying.</returns>
     public async Task<bool> CopyAsync(string text) => await (await Module).InvokeAsync<bool>("copyText", text);
 

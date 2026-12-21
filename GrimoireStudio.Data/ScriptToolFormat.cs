@@ -29,6 +29,8 @@ public static class ScriptToolFormat
         }
 
         var name = "Importowany skrypt";
+        string? logo = null;
+        var roleImages = new Dictionary<string, string>();
         var roleIds = new List<string>();
         var newRoles = new List<Role>();
         var newTeams = new List<TeamInfo>();
@@ -47,6 +49,7 @@ public static class ScriptToolFormat
             if (rawId == MetaId && item is JsonObject meta)
             {
                 name = Text(meta, "name") is { Length: > 0 } metaName ? metaName : name;
+                logo = ImageUrl(meta["logo"]);
                 continue;
             }
 
@@ -63,6 +66,10 @@ public static class ScriptToolFormat
                     var role = ReadRole(homebrew, id, data, newTeams);
                     newRoles.Add(role);
                     newJinxes.AddRange(ReadJinxes(homebrew, id));
+                    if (ImageUrl(homebrew["image"]) is { } image)
+                    {
+                        roleImages[id] = image;
+                    }
                 }
                 else
                 {
@@ -75,20 +82,61 @@ public static class ScriptToolFormat
         }
 
         var script = new Script { Id = scriptId, Name = name, Roles = roleIds, CustomIcon = "custom" };
-        return new ScriptToolImport(script, newRoles, newTeams, newJinxes, unknown);
+        return new ScriptToolImport(script, newRoles, newTeams, newJinxes, unknown, logo, roleImages);
+    }
+
+    /// <summary>
+    /// A picture address of the Script Tool: a string, or a list whose first entry is the default picture (role
+    /// images per team). Only web addresses and image data URLs; anything else is null.
+    /// </summary>
+    public static string? ImageUrl(JsonNode? node)
+    {
+        var url = node switch
+        {
+            JsonValue value when value.TryGetValue<string>(out var text) => text.Trim(),
+            JsonArray list => list.Select(n => n is JsonValue v && v.TryGetValue<string>(out var text) ? text.Trim() : null)
+                .FirstOrDefault(t => !string.IsNullOrEmpty(t)),
+            _ => null,
+        };
+
+        return url is not null
+            && (url.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+                || url.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                || url.StartsWith("data:image/", StringComparison.OrdinalIgnoreCase))
+            ? url
+            : null;
     }
 
     /// <summary>
     /// Script Tool JSON of a script. Roles from the data folder are written as ids; roles that exist only in this
-    /// browser (not in <paramref name="original"/>) are written in full, with their jinxes.
+    /// browser (not in <paramref name="original"/>) are written in full, with their jinxes and their uploaded icon
+    /// (<paramref name="roleImage"/>, null for none). The script's own picture goes into the "logo" of the meta entry.
+    /// Pictures are written as they are kept: a data URL, or the web address of an imported picture.
     /// </summary>
-    public static string Export(Script script, GameData data, GameData original)
+    public static string Export(Script script, GameData data, GameData original, Func<string, string?>? roleImage = null)
     {
-        var items = new JsonArray { new JsonObject { ["id"] = MetaId, ["name"] = script.Name, ["author"] = string.Empty } };
+        var meta = new JsonObject { ["id"] = MetaId, ["name"] = script.Name, ["author"] = string.Empty };
+        if (script.Image is { Length: > 0 } logo)
+        {
+            meta["logo"] = logo;
+        }
 
+        var items = new JsonArray { meta };
         foreach (var role in data.RolesOf(script))
         {
-            items.Add(original.FindRole(role.Id) is null ? WriteRole(role, data) : JsonValue.Create(role.Id));
+            if (original.FindRole(role.Id) is not null)
+            {
+                items.Add(JsonValue.Create(role.Id));
+                continue;
+            }
+
+            var written = WriteRole(role, data);
+            if (roleImage?.Invoke(role.Id) is { Length: > 0 } image)
+            {
+                written["image"] = image;
+            }
+
+            items.Add(written);
         }
 
         return items.ToJsonString(new JsonSerializerOptions { WriteIndented = true });

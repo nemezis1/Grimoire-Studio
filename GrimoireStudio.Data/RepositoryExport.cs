@@ -97,6 +97,12 @@ public static class RepositoryExport
             bytes = [];
         }
 
+        if (dataUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+        {
+            // Imported from a Script Tool file whose server did not let the browser copy the picture.
+            throw new InvalidDataException($"{what}: obrazek jest tylko adresem w internecie ({dataUrl}); wczytaj go jako plik w edytorze.");
+        }
+
         if (!bytes.AsSpan().StartsWith(PngSignature))
         {
             throw new InvalidDataException($"{what}: to nie jest obrazek PNG.");

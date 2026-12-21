@@ -73,8 +73,14 @@
 @code {
     private const long MaxImportBytes = 5 * 1024 * 1024;
 
+    /// <summary>Same size as a picture loaded in the script editor.</summary>
+    private const int ScriptImageSize = 512;
+
     [Inject]
     private GameDataClient Client { get; set; } = default!;
+
+    [Inject]
+    private LocalStore Store { get; set; } = default!;
 
     /// <summary>Imported roles, teams and jinxes go where the script goes: the wiki while editing it, otherwise personal changes.</summary>
     private LocalChanges Changes => ChangeSets.Current;
@@ -114,9 +120,29 @@
                 saved &= await Changes.Teams.SaveAsync(team);
             }
 
+            // Pictures the file points to are copied into the browser; one the server does not let us read stays a
+            // web address: shown as it is, but to publish it has to be loaded as a file in the editor.
+            var linked = new List<string>();
+            async Task<string?> PictureAsync(string? url, int maxSize, string what)
+            {
+                if (url is null)
+                {
+                    return null;
+                }
+
+                if (await Store.DownloadImageAsync(url, maxSize) is { } picture)
+                {
+                    return picture;
+                }
+
+                linked.Add(what);
+                return url;
+            }
+
             foreach (var role in result.NewRoles)
             {
-                saved &= await Changes.Roles.SaveAsync(new LocalRole(role, null));
+                var icon = await PictureAsync(result.RoleImageUrls.GetValueOrDefault(role.Id), 256, role.NamePl);
+                saved &= await Changes.Roles.SaveAsync(new LocalRole(role, icon));
             }
 
             foreach (var jinx in result.NewJinxes)
@@ -124,13 +150,14 @@
                 saved &= await Changes.Jinxes.SaveAsync(jinx);
             }
 
-            saved &= await (await ChangeSets.GetCurrentAsync()).Scripts.SaveAsync(result.Script with { Id = id });
+            var image = await PictureAsync(result.LogoUrl, ScriptImageSize, "obrazek skryptu");
+            saved &= await (await ChangeSets.GetCurrentAsync()).Scripts.SaveAsync(result.Script with { Id = id, Image = image });
             if (!saved)
             {
                 throw new FormatException("Przeglądarka nie pozwoliła zapisać skryptu (tryb prywatny lub brak miejsca).");
             }
 
-            if (result.UnknownRoles.Count == 0)
+            if (result.UnknownRoles.Count == 0 && linked.Count == 0)
             {
                 Nav.NavigateTo($"scripts/{id}", forceLoad: true);
                 return;
@@ -138,7 +165,19 @@
 
             _importedId = id;
             _importFailed = false;
-            _importMessage = $"Zaimportowano „{result.Script.Name}”, ale pominięto nieznane role: {string.Join(", ", result.UnknownRoles)}.";
+            var notes = new List<string>();
+            if (result.UnknownRoles.Count > 0)
+            {
+                notes.Add($"pominięto nieznane role: {string.Join(", ", result.UnknownRoles)}");
+            }
+
+            if (linked.Count > 0)
+            {
+                notes.Add($"tych grafik serwer nie pozwolił skopiować, więc są pokazywane z adresu w pliku: {string.Join(", ", linked)} "
+                    + "(do wysłania na wiki wczytaj je jako pliki w edytorze)");
+            }
+
+            _importMessage = $"Zaimportowano „{result.Script.Name}”, ale {string.Join("; ", notes)}.";
             _status.Add(LocalBackup.ScriptKey(id), ChangeSets.EditingWiki);
         }
         catch (Exception ex) when (ex is FormatException or IOException)

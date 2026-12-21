@@ -130,6 +130,9 @@ public sealed class ChangeSets(LocalStore store)
     }
 
     /// <summary>Icon of a role: personal upload (or the reviewed proposal's), then wiki upload, then the data folder's file.</summary>
-    public string IconUrl(string roleId) =>
-        (Reviewing is null ? Personal : Review).Roles.IconUrl(roleId) ?? Wiki.Roles.IconUrl(roleId) ?? GameDataClient.IconUrl(roleId);
+    public string IconUrl(string roleId) => UploadedIconUrl(roleId) ?? GameDataClient.IconUrl(roleId);
+
+    /// <summary>Icon uploaded in this browser (personal, the reviewed proposal's or the wiki's); null when the role has none.</summary>
+    public string? UploadedIconUrl(string roleId) =>
+        (Reviewing is null ? Personal : Review).Roles.IconUrl(roleId) ?? Wiki.Roles.IconUrl(roleId);
 }

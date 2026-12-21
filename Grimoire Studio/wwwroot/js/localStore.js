@@ -120,6 +120,33 @@ export async function resizeImage(dataUrl, maxSize, type = 'image/png', quality 
     return canvas.toDataURL(type, quality);
 }
 
+/**
+ * Downloads a picture from the web as a data URL; null when the server does not allow it (no CORS headers), it is not
+ * an image or the network fails. A data URL is returned as it is.
+ */
+export async function fetchImage(url) {
+    if (url.startsWith('data:image/')) {
+        return url;
+    }
+
+    try {
+        const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+        const blob = response.ok ? await response.blob() : null;
+        if (!blob || !blob.type.startsWith('image/')) {
+            return null;
+        }
+
+        return await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(blob);
+        });
+    } catch {
+        return null;
+    }
+}
+
 let escapeHandler = null;
 
 /**
