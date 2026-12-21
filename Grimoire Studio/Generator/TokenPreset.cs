@@ -16,6 +16,7 @@ public sealed record TokenPreset
     public double LetterSpacing { get; init; }
     public double TextVertical { get; init; }
     public string TextColor { get; init; } = "#000000";
+    public bool CurvedReminderText { get; init; }
 
     /// <summary>Player tokens without the ability text.</summary>
     public bool HideDescription { get; init; }
@@ -83,6 +84,7 @@ public sealed record TokenPreset
         LetterSpacing = s.LetterSpacing,
         TextVertical = s.TextVertical,
         TextColor = s.TextColor,
+        CurvedReminderText = s.CurvedReminderText,
         HideDescription = s.HideDescription,
         DescriptionFont = s.DescriptionFont,
         DescriptionFontSize = s.DescriptionFontSize,
@@ -113,6 +115,7 @@ public sealed record TokenPreset
         s.LetterSpacing = LetterSpacing;
         s.TextVertical = TextVertical;
         s.TextColor = TextColor;
+        s.CurvedReminderText = CurvedReminderText;
         s.HideDescription = HideDescription;
         s.DescriptionFont = DescriptionFont;
         s.DescriptionFontSize = DescriptionFontSize;

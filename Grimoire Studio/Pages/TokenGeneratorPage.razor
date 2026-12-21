@@ -151,7 +151,7 @@
 
         <section class="panel">
             <h2>Typ tokena</h2>
-            <select @bind="_settings.TokenType" aria-label="Typ tokena">
+            <select @bind="_settings.TokenType" @bind:after="_settings.ApplyTypeTextPosition" aria-label="Typ tokena">
                 <option value="@TokenSettings.PlayerType">Postać</option>
                 <option value="@TokenSettings.ReminderType">Przypomnienie</option>
             </select>
@@ -172,9 +172,17 @@
                 <span>Tekst</span>
                 <textarea rows="2" @bind="_settings.Text" @bind:event="oninput"></textarea>
             </label>
+            @if (!_settings.IsPlayer)
+            {
+                <label class="field field--inline">
+                    <input type="checkbox" @bind="_settings.CurvedReminderText" @bind:after="_settings.ClampTextVertical" />
+                    <span>Tekst po łuku</span>
+                </label>
+            }
             <Slider Label="Rozmiar" Min="10" Max="72" Step="1" @bind-Value="_settings.FontSize" />
             <Slider Label="Odstęp liter" Min="-5" Max="20" Step="0.5" @bind-Value="_settings.LetterSpacing" />
-            <Slider Label="Położenie pionowe" Min="-1.5" Max="1" Step="0.05" @bind-Value="_settings.TextVertical" Format="0.00" />
+            @{ var (verticalMin, verticalMax, verticalStep) = _settings.TextVerticalRange; }
+            <Slider Label="Położenie pionowe" Min="verticalMin" Max="verticalMax" Step="verticalStep" @bind-Value="_settings.TextVertical" Format="0.00" />
         </FoldPanel>
 
         @if (_settings.IsPlayer)

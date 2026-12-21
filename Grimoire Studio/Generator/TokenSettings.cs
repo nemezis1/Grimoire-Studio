@@ -25,6 +25,27 @@ public sealed class TokenSettings
     public double TextVertical { get; set; }
     public string TextColor { get; set; } = "#000000";
 
+    /// <summary>Reminder text along the bottom of the token, like the name of a player token, instead of straight lines.</summary>
+    public bool CurvedReminderText { get; set; }
+
+    /// <summary>
+    /// Range of <see cref="TextVertical"/> for this token: the curved name or reminder text moves inwards from the
+    /// edge (further for reminders, whose picture leaves more room); straight reminder text stays inside the token.
+    /// </summary>
+    public (double Min, double Max, double Step) TextVerticalRange => IsPlayer
+        ? (-1.5, 1, 0.05)
+        : CurvedReminderText ? (-2.5, 1, 0.05) : (-0.4, 0.4, 0.01);
+
+    /// <summary>Puts the text where a new token of the current type has it, after the type is switched in the editor.</summary>
+    public void ApplyTypeTextPosition() => TextVertical = IsPlayer ? 0 : ReminderTextVertical;
+
+    /// <summary>Brings <see cref="TextVertical"/> into <see cref="TextVerticalRange"/>, e.g. after the text mode changes.</summary>
+    public void ClampTextVertical()
+    {
+        var (min, max, _) = TextVerticalRange;
+        TextVertical = Math.Clamp(TextVertical, min, max);
+    }
+
     public string Description { get; set; } = string.Empty;
 
     /// <summary>Leaves the ability text off player tokens; <see cref="Description"/> is kept for turning it back on.</summary>

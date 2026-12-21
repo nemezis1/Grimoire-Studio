@@ -305,8 +305,7 @@ function layoutPlayer(ctx, s, assets, r, k) {
 
     // Name on the bottom arc.
     const nameSize = s.fontSize * k;
-    const base = Math.max(0, r - nameSize * 0.6);
-    const nameRadius = Math.max(nameSize, Math.min(base + s.textVertical * (r - base), r - 2));
+    const nameRadius = labelRadius(s, r, k);
     const nameTop = s.text?.trim() ? r + nameRadius - nameSize * 0.9 : r + inner * 0.85;
 
     // Picture: fills the band between the description and the name.
@@ -321,7 +320,14 @@ function layoutPlayer(ctx, s, assets, r, k) {
 function layoutReminder(s, assets, r, k) {
     const inner = r - 10 * k;
     const image = assets.image && fitImage(assets.image, s, r, r - inner * 0.18, inner * 1.1, inner * 1.2);
-    return { leaves: [], lines: [], image };
+    return { leaves: [], lines: [], image, nameRadius: s.curvedReminderText ? labelRadius(s, r, k) : 0 };
+}
+
+/** Radius of the curved label's baseline: just inside the edge, moved by the vertical setting. */
+function labelRadius(s, r, k) {
+    const size = s.fontSize * k;
+    const base = Math.max(0, r - size * 0.6);
+    return Math.max(size, Math.min(base + s.textVertical * (r - base), r - 2));
 }
 
 function fitImage(img, s, r, centerY, maxH, maxW) {
@@ -446,6 +452,13 @@ function drawDescription(ctx, s, layout, r, k) {
     }
 }
 
+/** Length of a curved label along its baseline, with the letter spacing. */
+function labelLength(ctx, s, text, k) {
+    const chars = [...text];
+    const widths = chars.map(c => ctx.measureText(c).width);
+    return widths.reduce((a, b) => a + b, 0) + Math.max(0, chars.length - 1) * s.letterSpacing * k;
+}
+
 function drawCurvedLabel(ctx, s, text, radius, r, k) {
     const spacing = s.letterSpacing * k;
     const chars = [...text];
@@ -474,7 +487,9 @@ function drawStraightLabel(ctx, s, r, k) {
     const spacing = s.letterSpacing * k;
     const lineHeight = size * 1.15;
     const lines = wrap(ctx, s.text, r * 1.6);
-    let y = r + s.textVertical * r * 2 - (lines.length * lineHeight) / 2;
+    // Same limits as the editor's slider, so older settings cannot push the text off the token.
+    const vertical = Math.min(0.4, Math.max(-0.4, s.textVertical));
+    let y = r + vertical * r * 2 - (lines.length * lineHeight) / 2;
 
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
@@ -501,6 +516,14 @@ function drawLabel(ctx, s, layout, r, k) {
 
     if (s.tokenType === 'player') {
         drawCurvedLabel(ctx, s, s.text.split(/\r?\n/).filter(Boolean).join(' '), layout.nameRadius, r, k);
+    } else if (s.curvedReminderText) {
+        const text = s.text.split(/\r?\n/).filter(Boolean).join(' ');
+        // Long reminders shrink to fit the lower half of the token instead of running round it.
+        const fit = Math.min(1, (Math.PI * layout.nameRadius * 0.95) / labelLength(ctx, s, text, k));
+        if (fit < 1) {
+            ctx.font = fontCss('bold', s.fontSize * k * fit, s.font);
+        }
+        drawCurvedLabel(ctx, s, text, layout.nameRadius, r, k);
     } else {
         drawStraightLabel(ctx, s, r, k);
     }
