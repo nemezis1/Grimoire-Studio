@@ -348,11 +348,15 @@ function clipCircle(ctx, cx, cy, r) {
     ctx.clip();
 }
 
-function drawFace(ctx, background, r) {
+// The default player art (Assets/token.png) has a dark ring baked in from 0.925 of its radius outwards; drawn this
+// much larger the ring falls outside the token, which then shows only the set border (none at thickness 0).
+const DEFAULT_PLAYER_ZOOM = 1 / 0.915;
+
+function drawFace(ctx, background, r, zoom = 1) {
     ctx.save();
     clipCircle(ctx, r, r, r);
     if (background) {
-        const scale = Math.max((r * 2) / background.width, (r * 2) / background.height);
+        const scale = Math.max((r * 2) / background.width, (r * 2) / background.height) * zoom;
         const w = background.width * scale;
         const h = background.height * scale;
         ctx.drawImage(background, r - w / 2, r - h / 2, w, h);
@@ -502,7 +506,7 @@ function draw(canvas, s, size, assets) {
     const layout = isPlayer ? layoutPlayer(ctx, s, assets, r, k) : layoutReminder(s, assets, r, k);
 
     ctx.clearRect(0, 0, size, size);
-    drawFace(ctx, assets.background, r);
+    drawFace(ctx, assets.background, r, isPlayer && !s.playerBackgroundUrl ? DEFAULT_PLAYER_ZOOM : 1);
     drawImage(ctx, layout.image, r, k);
     if (isPlayer) {
         drawBorder(ctx, s, r, k);
