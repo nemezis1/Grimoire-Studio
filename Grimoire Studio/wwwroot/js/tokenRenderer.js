@@ -91,12 +91,18 @@ function leafNames(s) {
     return names;
 }
 
-async function prepare(s) {
-    const leaves = s.tokenType === 'player' ? leafNames(s) : [];
+/** Reminder counts with their own top leaf art (Assets/leaf-top1.png … leaf-top5.png). */
+const TOP_LEAF_COUNTS = [1, 2, 3, 4, 5];
 
-    const [background, image, ...leafImages] = await Promise.all([
+async function prepare(s) {
+    const isPlayer = s.tokenType === 'player';
+    const leaves = isPlayer ? leafNames(s) : [];
+
+    const [background, image, topLeafVariants, ...leafImages] = await Promise.all([
         loadImage(s.effectiveBackgroundUrl),
         loadImage(s.imageUrl),
+        // Every top leaf set, so the description sits at the same height whatever the token's reminder count.
+        isPlayer ? Promise.all(TOP_LEAF_COUNTS.map(n => loadImage(`Assets/leaf-top${n}.png`))) : [],
         ...leaves.map(([name]) => loadImage(`Assets/${name}.png`)),
         loadFont('bold', s.font),
         loadFont('normal', s.descriptionFont),
@@ -105,6 +111,7 @@ async function prepare(s) {
     return {
         background,
         image,
+        topLeafVariants: topLeafVariants.filter(Boolean),
         leaves: leaves.map(([, direction], i) => ({ img: leafImages[i], direction })).filter(l => l.img),
     };
 }
@@ -276,11 +283,15 @@ function layoutPlayer(ctx, s, assets, r, k) {
         return half;
     };
 
-    // Description: starts below the border and below the leaves around the centre line.
+    // Description: starts below the border and below the lowest top leaves any token could have around the centre
+    // line, so tokens with 0–5 reminder leaves (a whole script) keep their text at one height.
     const descSize = s.descriptionFontSize * k;
     const lineHeight = descSize * 1.2;
     const minHalfWidth = descSize * 2;
-    const centreLeaves = slices.filter(slice => slice.x + slice.w > r - minHalfWidth && slice.x < r + minHalfWidth);
+    const reserved = (assets.topLeafVariants ?? []).flatMap(img => layoutTopLeaves(img, s, r)[0].slices)
+        .concat(slices)
+        .filter(slice => slice.bottom >= 0);
+    const centreLeaves = reserved.filter(slice => slice.x + slice.w > r - minHalfWidth && slice.x < r + minHalfWidth);
     const topLeafBottom = Math.max(0, ...centreLeaves.map(slice => slice.bottom));
     const descTop = Math.max(r - inner + 4 * k, topLeafBottom + margin) + s.descriptionVertical * r;
     let lines = [];
