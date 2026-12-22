@@ -298,6 +298,7 @@ export function technicalInfo() {
 
 let stickerRoot = null;
 let stickerHandler = null;
+let stickerDotNet = null;
 
 /**
  * Lets the stickers on the print preview be moved, resized (corner handle) and turned (top handle; Shift snaps to
@@ -307,6 +308,7 @@ let stickerHandler = null;
 export function startStickerEditing(root, dotNet) {
     stopStickerEditing();
     stickerRoot = root;
+    stickerDotNet = dotNet;
     stickerHandler = event => dragSticker(event, dotNet);
     root.addEventListener('pointerdown', stickerHandler);
 }
@@ -317,6 +319,9 @@ function deselectStickers() {
     for (const sticker of picked) {
         sticker.classList.remove('print-sticker--selected');
     }
+    if (picked.length > 0) {
+        stickerDotNet?.invokeMethodAsync('StickerSelected', null);
+    }
     return picked.length > 0;
 }
 
@@ -326,6 +331,7 @@ export function stopStickerEditing() {
     }
     stickerRoot = null;
     stickerHandler = null;
+    stickerDotNet = null;
 }
 
 function dragSticker(event, dotNet) {
@@ -341,6 +347,10 @@ function dragSticker(event, dotNet) {
 
     event.preventDefault();
     const mode = event.target.closest('[data-mode]')?.dataset.mode ?? 'move';
+    if (mode === 'remove') {
+        dotNet.invokeMethodAsync('StickerRemoved', sticker.dataset.sticker);
+        return;
+    }
     const pxPerMm = page.getBoundingClientRect().width / 210;
     const box = sticker.getBoundingClientRect();
     const cx = box.left + box.width / 2;

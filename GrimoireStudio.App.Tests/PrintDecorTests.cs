@@ -22,6 +22,22 @@ public class PrintDecorTests
     }
 
     [Fact]
+    public void PatternFrames_Should_DrawABandOnEveryEdge_When_TheFrameIsAPattern()
+    {
+        foreach (var frame in PrintDecor.Frames.Where(f => PrintFramePatterns.IsPattern(f.Id)))
+        {
+            var svg = PrintFramePatterns.Svg(frame.Id).Value;
+            foreach (var edge in new[] { "-t)", "-b)", "-l)", "-r)" })
+            {
+                Assert.Contains("url(#print-frame-" + frame.Id + edge, svg);
+            }
+        }
+
+        Assert.True(PrintDecor.Frames.Count(f => PrintFramePatterns.IsPattern(f.Id)) >= 10);
+        Assert.Equal(string.Empty, PrintFramePatterns.Svg("line").Value ?? string.Empty);
+    }
+
+    [Fact]
     public void Upgrade_Should_TurnTheOldCornerFrameIntoLeafCorners()
     {
         var options = JsonSerializer.Deserialize<ScriptPrintOptions>("""{"frame":"corners"}""", Web)!;
@@ -36,10 +52,10 @@ public class PrintDecorTests
     [Fact]
     public void Corners_Should_HaveAShapeForEveryChoice()
     {
-        foreach (var corner in PrintCorners.All.Where(c => c.Id != PrintCorners.None))
+        foreach (var corner in PrintCorners.All.Where(c => c.Id is not (PrintCorners.None or PrintCorners.Custom)))
         {
             Assert.True(PrintCorners.IsCorner(corner.Id), corner.Id);
-            Assert.Contains("currentColor", PrintCorners.Shape(corner.Id).Value);
+            Assert.StartsWith("<", PrintCorners.Shape(corner.Id).Value.Trim());
         }
 
         Assert.False(PrintCorners.IsCorner("unknown"));
@@ -90,9 +106,10 @@ public class PrintDecorTests
     }
 
     [Fact]
-    public void FrameColor_Should_FallBackToBlack_When_TheStoredColourIsNotOnTheList()
+    public void FrameColor_Should_KeepAnyHexColour_And_FallBackToBlack_When_TheStoredValueIsNotOne()
     {
         Assert.Equal("#7a1f1f", PrintDecor.FrameColor("#7a1f1f"));
+        Assert.Equal("#abcdef", PrintDecor.FrameColor("#ABCDEF"));
         Assert.Equal(PrintDecor.FrameColors[0].Id, PrintDecor.FrameColor("red; background: url(x)"));
     }
 

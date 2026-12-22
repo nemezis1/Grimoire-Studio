@@ -8,7 +8,10 @@ public sealed record PrintPageDecor(
     string FrameColor,
     string Corners,
     double CornerSize,
-    IReadOnlyList<PrintPlacedSticker> Stickers)
+    IReadOnlyList<PrintPlacedSticker> Stickers,
+    string? FrameImage = null,
+    string? CornerImage = null,
+    string? SelectedSticker = null)
 {
     public static readonly PrintPageDecor None = new(null, 1, PrintDecor.NoFrame, PrintDecor.FrameColors[0].Id, PrintCorners.None, PrintCorners.DefaultSize, []);
 }

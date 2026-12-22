@@ -117,6 +117,17 @@
                     }
                 </select>
             </label>
+            @if (_options.Frame == PrintDecor.CustomFrame)
+            {
+                <label class="field">
+                    <span>@(_frameImage is null ? "Wgraj ramkę (PNG z przezroczystym środkiem)" : "Zmień obraz ramki")</span>
+                    <InputFile accept="image/png,image/webp" OnChange="UploadFrameAsync" />
+                </label>
+                @if (_frameImage is not null)
+                {
+                    <button class="button button--ghost print-dialog__small-button" @onclick="RemoveFrameImageAsync">Usuń własną ramkę</button>
+                }
+            }
             <label class="field">
                 <span>Narożniki</span>
                 <select value="@_options.Corners" @onchange="e => Update(o => o.Corners = e.Value?.ToString() ?? PrintCorners.None)">
@@ -126,40 +137,56 @@
                     }
                 </select>
             </label>
+            @if (_options.Corners == PrintCorners.Custom)
+            {
+                <label class="field">
+                    <span>@(_cornerImage is null ? "Wgraj narożnik (lewy górny róg, pozostałe są odbiciem)" : "Zmień obraz narożnika")</span>
+                    <InputFile accept="image/png,image/webp,image/jpeg" OnChange="UploadCornerAsync" />
+                </label>
+                @if (_cornerImage is not null)
+                {
+                    <button class="button button--ghost print-dialog__small-button" @onclick="RemoveCornerImageAsync">Usuń własny narożnik</button>
+                }
+            }
             @if (PrintCorners.IsCorner(_options.Corners))
             {
                 <PrintSlider Label="Wielkość narożników" Min="PrintCorners.MinSize" Max="PrintCorners.MaxSize" Step="1" Format="0' mm'" Value="_options.CornerSize" ValueChanged="v => Update(o => o.CornerSize = v)" />
             }
             @if (PrintDecor.IsFramed(_options.Frame, _options.Corners))
             {
-                <label class="field">
-                    <span>Kolor</span>
-                    <select value="@PrintDecor.FrameColor(_options.FrameColor)" @onchange="e => Update(o => o.FrameColor = PrintDecor.FrameColor(e.Value?.ToString() ?? string.Empty))">
-                        @foreach (var color in PrintDecor.FrameColors)
-                        {
-                            <option value="@color.Id">@color.Label</option>
-                        }
-                    </select>
-                </label>
+                var frameColor = PrintDecor.FrameColor(_options.FrameColor);
+                <div class="field">
+                    <span>Kolor (wzory kolorowe mają własne barwy)</span>
+                    <span class="field-row">
+                        <select value="@(PrintDecor.FrameColors.Any(c => c.Id == frameColor) ? frameColor : "own")" aria-label="Kolor ramki" @onchange="e => Update(o => o.FrameColor = PrintDecor.FrameColor(e.Value?.ToString() ?? string.Empty))">
+                            @foreach (var color in PrintDecor.FrameColors)
+                            {
+                                <option value="@color.Id">@color.Label</option>
+                            }
+                            @if (PrintDecor.FrameColors.All(c => c.Id != frameColor))
+                            {
+                                <option value="own">Własny</option>
+                            }
+                        </select>
+                        <input type="color" value="@frameColor" title="Własny kolor" aria-label="Własny kolor ramki" @onchange="e => Update(o => o.FrameColor = PrintDecor.FrameColor(e.Value?.ToString() ?? string.Empty))" />
+                    </span>
+                </div>
             }
         </details>
 
         <details class="panel print-dialog__fold">
             <summary><h3>Naklejki</h3></summary>
-            @if (_stickers.Count == 0)
+            @if (_stickers.FirstOrDefault(s => s.Id == _openSticker) is { } sticker)
             {
-                <p class="muted small">Na tym skrypcie nie ma naklejek. Dodaj ikonę roli albo własny obrazek.</p>
-            }
-            @foreach (var sticker in _stickers)
-            {
-                <details class="print-sticker-edit" open="@(sticker.Id == _openSticker)">
-                    <summary>
+                <div @key="sticker.Id" class="print-sticker-edit">
+                    <div class="print-sticker-edit__head">
                         @if (StickerUrl(sticker) is { } url)
                         {
                             <img class="print-sticker-edit__thumb" src="@url" alt="" />
                         }
-                        @StickerName(sticker)
-                    </summary>
+                        <span class="print-sticker-edit__name">Zaznaczona: @StickerName(sticker)</span>
+                        <button type="button" class="print-sticker-edit__remove" title="Usuń naklejkę" aria-label="Usuń naklejkę @StickerName(sticker)" @onclick="() => RemoveStickerAsync(sticker)">×</button>
+                    </div>
                     <label class="field">
                         <span>Strona</span>
                         <select value="@sticker.Page" @onchange="e => UpdateSticker(sticker, s => s.Page = e.Value?.ToString() ?? PrintPageKind.All)">
@@ -169,25 +196,17 @@
                             }
                         </select>
                     </label>
-                    <label class="field">
-                        <span>Miejsce</span>
-                        <select value="@sticker.Anchor" @onchange="e => UpdateSticker(sticker, s => s.Anchor = e.Value?.ToString() ?? PrintDecor.Anchors[0].Id)">
-                            @foreach (var anchor in PrintDecor.Anchors)
-                            {
-                                <option value="@anchor.Id">@anchor.Label</option>
-                            }
-                        </select>
-                    </label>
-                    <PrintSlider Label="Szerokość" Min="5" Max="150" Step="1" Format="0' mm'" Value="sticker.Size" ValueChanged="v => UpdateSticker(sticker, s => s.Size = v)" />
-                    <PrintSlider Label="Przesunięcie w prawo" Min="-PrintDecor.MaxOffsetX" Max="PrintDecor.MaxOffsetX" Step="1" Format="0' mm'" Value="sticker.OffsetX" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetX = v)" />
-                    <PrintSlider Label="Przesunięcie w dół" Min="-PrintDecor.MaxOffsetY" Max="PrintDecor.MaxOffsetY" Step="1" Format="0' mm'" Value="sticker.OffsetY" ValueChanged="v => UpdateSticker(sticker, s => s.OffsetY = v)" />
-                    <PrintSlider Label="Obrót" Min="-180" Max="180" Step="5" Format="0'°'" Value="sticker.Rotation" ValueChanged="v => UpdateSticker(sticker, s => s.Rotation = v)" />
                     <PrintSlider Label="Krycie" Min="0.1" Max="1" Step="0.05" Value="sticker.Opacity" ValueChanged="v => UpdateSticker(sticker, s => s.Opacity = v)" />
                     <div class="checks checks--column">
                         <label><input type="checkbox" checked="@sticker.AboveText" @onchange="e => UpdateSticker(sticker, s => s.AboveText = e.Value is true)" /> Nad tekstem</label>
                     </div>
-                    <button class="button button--ghost print-dialog__small-button" @onclick="() => RemoveStickerAsync(sticker)">Usuń naklejkę</button>
-                </details>
+                </div>
+            }
+            else
+            {
+                <p class="muted small">
+                    @(_stickers.Count == 0 ? "Na tym skrypcie nie ma naklejek. Dodaj ikonę roli albo własny obrazek." : "Kliknij naklejkę na podglądzie, by zmienić jej stronę, krycie i położenie względem tekstu.")
+                </p>
             }
 
             <label class="field">
@@ -202,13 +221,9 @@
                     <button class="button button--ghost print-dialog__small-button" disabled="@(_stickers.Count >= PrintDecor.MaxStickers)" @onclick="AddRoleStickerAsync">Dodaj</button>
                 </span>
             </label>
-            <label class="field">
-                <span>Własny obrazek (najlepiej PNG z przezroczystym tłem)</span>
-                <InputFile accept="image/png,image/jpeg,image/webp" OnChange="UploadStickerAsync" />
-            </label>
-            @if (_images.Count > 0)
-            {
-                <div class="print-image-library" aria-label="Wgrane obrazki">
+            <div class="field">
+                <span>Własne obrazki (najlepiej PNG z przezroczystym tłem)</span>
+                <div class="print-image-library" aria-label="Własne obrazki">
                     @foreach (var image in _images)
                     {
                         <figure>
@@ -218,12 +233,21 @@
                             <button type="button" class="print-image-library__remove" title="Usuń obrazek z przeglądarki" aria-label="Usuń @image.Name" @onclick="() => RemoveImageAsync(image)">×</button>
                         </figure>
                     }
+                    <label class="print-image-library__upload" title="Wgraj nowy obrazek">
+                        <span aria-hidden="true">+</span>
+                        <InputFile @key="_stickerUploads" class="visually-hidden" aria-label="Wgraj nowy obrazek" accept="image/png,image/jpeg,image/webp" OnChange="UploadStickerAsync" />
+                    </label>
                 </div>
-            }
+                @if (_images.Count > 0)
+                {
+                    <span class="muted small">Kliknij obrazek, by dodać go jeszcze raz.</span>
+                }
+            </div>
             @if (_decorError is not null)
             {
                 <p class="notice--error small">@_decorError</p>
             }
+            <p class="muted small">Na podglądzie naklejkę przesuwasz myszą, róg zmienia jej wielkość, kółko nad nią obraca (Shift: co 15°), a × ją usuwa.</p>
             <p class="muted small">Naklejki są zapamiętywane osobno dla każdego skryptu. Wgrane obrazki (do @PrintDecor.MaxImages) są wspólne i zostają tylko w tej przeglądarce; kliknij obrazek, żeby dodać go jeszcze raz.</p>
         </details>
 
@@ -363,6 +387,9 @@
     private ScriptPrintOptions _options = new();
     private List<string> _customFonts = [];
     private string? _background;
+    private string? _frameImage;
+    private int _stickerUploads;
+    private string? _cornerImage;
     private List<PrintImage> _images = [];
     private List<PrintSticker> _stickers = [];
     private string _newRoleId = string.Empty;
@@ -392,8 +419,18 @@
 
         // Pictures are in IndexedDB (too large for localStorage); the stickers of this script are small settings.
         _background = await _module.InvokeAsync<string?>("dbGet", PrintDecor.BackgroundKey);
+        _frameImage = await _module.InvokeAsync<string?>("dbGet", PrintDecor.FrameImageKey);
+        _cornerImage = await _module.InvokeAsync<string?>("dbGet", PrintDecor.CornerImageKey);
         _images = ReadList<PrintImage>(await _module.InvokeAsync<string?>("dbGet", PrintDecor.ImagesKey));
         _stickers = ReadList<PrintSticker>(await _module.InvokeAsync<string?>("getItem", PrintDecor.StickersKey(Script.Id)));
+
+        // A sticker whose own picture was removed (e.g. while printing another script) has nothing to draw.
+        if (_stickers.RemoveAll(s => s.Source.StartsWith(PrintSticker.ImagePrefix, StringComparison.Ordinal)
+                && _images.All(i => PrintSticker.ImagePrefix + i.Id != s.Source)) > 0)
+        {
+            await SaveStickersAsync();
+        }
+
         _newRoleId = Data.RolesOf(Script).FirstOrDefault()?.Id ?? string.Empty;
     }
 
@@ -418,7 +455,10 @@
             .Select(s => StickerUrl(s) is { } url ? new PrintPlacedSticker(s, url) : null)
             .OfType<PrintPlacedSticker>()
             .ToList();
-        return new(paper, _options.PaperStrength, _options.Frame, _options.FrameColor, _options.Corners, _options.CornerSize, stickers);
+        // An own frame or corner without its picture (removed, or another browser) draws nothing.
+        var frame = _options.Frame == PrintDecor.CustomFrame && _frameImage is null ? PrintDecor.NoFrame : _options.Frame;
+        var corners = _options.Corners == PrintCorners.Custom && _cornerImage is null ? PrintCorners.None : _options.Corners;
+        return new(paper, _options.PaperStrength, frame, _options.FrameColor, corners, _options.CornerSize, stickers, _frameImage, _cornerImage, _openSticker);
     }
 
     /// <summary>A role icon or an uploaded picture; null when the picture was removed from the browser.</summary>
@@ -470,9 +510,23 @@
         await SaveStickersAsync();
     }
 
+    /// <summary>Removes the sticker; an own picture no other sticker of this script uses leaves the browser with it.</summary>
     private async Task RemoveStickerAsync(PrintSticker sticker)
     {
         _stickers.Remove(sticker);
+        if (sticker.Source.StartsWith(PrintSticker.ImagePrefix, StringComparison.Ordinal)
+            && _stickers.All(s => s.Source != sticker.Source)
+            && _images.FirstOrDefault(i => PrintSticker.ImagePrefix + i.Id == sticker.Source) is { } image)
+        {
+            _images.Remove(image);
+            await _module!.InvokeAsync<bool>("dbSet", PrintDecor.ImagesKey, JsonSerializer.Serialize(_images, Json));
+        }
+
+        if (_openSticker == sticker.Id)
+        {
+            _openSticker = null;
+        }
+
         await SaveStickersAsync();
     }
 
@@ -518,6 +572,41 @@
         }
     }
 
+    /// <summary>An own frame or corner picture: kept as PNG for its transparency, stored in IndexedDB.</summary>
+    private async Task<string?> UploadDecorPictureAsync(InputFileChangeEventArgs e, string key, int maxPixels)
+    {
+        if (await ReadPictureAsync(e.File, maxPixels, "image/png", null) is not { } url)
+        {
+            return null;
+        }
+
+        if (await _module!.InvokeAsync<bool>("dbSet", key, url))
+        {
+            return url;
+        }
+
+        _decorError = "Przeglądarka nie pozwoliła zapisać obrazu.";
+        return null;
+    }
+
+    private async Task UploadFrameAsync(InputFileChangeEventArgs e) =>
+        _frameImage = await UploadDecorPictureAsync(e, PrintDecor.FrameImageKey, PrintDecor.FramePixels) ?? _frameImage;
+
+    private async Task UploadCornerAsync(InputFileChangeEventArgs e) =>
+        _cornerImage = await UploadDecorPictureAsync(e, PrintDecor.CornerImageKey, PrintDecor.CornerPixels) ?? _cornerImage;
+
+    private async Task RemoveFrameImageAsync()
+    {
+        _frameImage = null;
+        await _module!.InvokeAsync<bool>("dbSet", PrintDecor.FrameImageKey, null);
+    }
+
+    private async Task RemoveCornerImageAsync()
+    {
+        _cornerImage = null;
+        await _module!.InvokeAsync<bool>("dbSet", PrintDecor.CornerImageKey, null);
+    }
+
     private async Task RemoveBackgroundAsync()
     {
         _background = null;
@@ -526,6 +615,8 @@
 
     private async Task UploadStickerAsync(InputFileChangeEventArgs e)
     {
+        // A new file input, so the chosen file name does not linger next to it.
+        _stickerUploads++;
         if (_images.Count >= PrintDecor.MaxImages)
         {
             _decorError = $"Można trzymać najwyżej {PrintDecor.MaxImages} obrazków; usuń któryś z nich.";
@@ -600,9 +691,20 @@
         StateHasChanged();
     }
 
-    /// <summary>A sticker clicked on the preview: its settings open in the panel.</summary>
+    /// <summary>The × on a sticker of the preview.</summary>
     [JSInvokable]
-    public void StickerSelected(string id)
+    public async Task StickerRemoved(string id)
+    {
+        if (_stickers.FirstOrDefault(s => s.Id == id) is { } sticker)
+        {
+            await RemoveStickerAsync(sticker);
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>A sticker clicked on the preview: its settings open in the panel; null when it was let go of.</summary>
+    [JSInvokable]
+    public void StickerSelected(string? id)
     {
         _openSticker = id;
         StateHasChanged();

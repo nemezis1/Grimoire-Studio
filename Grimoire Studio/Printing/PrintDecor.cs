@@ -12,6 +12,21 @@ public static class PrintDecor
 
     public const string NoFrame = "none";
 
+    /// <summary>The frame is a picture uploaded by the visitor, stretched over the page (IndexedDB <see cref="FrameImageKey"/>).</summary>
+    public const string CustomFrame = "custom";
+
+    /// <summary>IndexedDB: the uploaded frame picture (data URL).</summary>
+    public const string FrameImageKey = ScriptPrintOptions.StorageKey + ".frame";
+
+    /// <summary>IndexedDB: the uploaded corner picture (data URL), drawn as the top-left corner and mirrored.</summary>
+    public const string CornerImageKey = ScriptPrintOptions.StorageKey + ".corner";
+
+    /// <summary>Longer side of an uploaded frame: A4 height at 200 dpi.</summary>
+    public const int FramePixels = 2340;
+
+    /// <summary>Longer side of an uploaded corner: 4 cm at 300 dpi.</summary>
+    public const int CornerPixels = 480;
+
     /// <summary>IndexedDB: the uploaded paper picture (data URL).</summary>
     public const string BackgroundKey = ScriptPrintOptions.StorageKey + ".background";
 
@@ -59,6 +74,31 @@ public static class PrintDecor
         new("double", "Podwójna linia"),
         new("thickthin", "Gruba i cienka"),
         new("dotted", "Kropki"),
+        new("dashed", "Przerywana"),
+        new("ribbon", "Wstęga"),
+        new("gold", "Złota (kolorowa)"),
+        new("goodevil", "Dobro i zło (kolorowa)"),
+        new("teams", "Kolory drużyn (kolorowa)"),
+        new("groove", "Rzeźbiona"),
+        new("triple", "Potrójna linia"),
+        new("stripes", "Ukośne paski"),
+        new("checker", "Szachownica"),
+        new("pearls", "Perełki"),
+        new("zigzag", "Zygzak"),
+        new("rainbow", "Tęcza (kolorowa)"),
+        new("night", "Noc (kolorowa)"),
+        new("blood", "Krew (kolorowa)"),
+        new("braid", "Wzór: plecionka"),
+        new("meander", "Wzór: meander"),
+        new("waves", "Wzór: fale"),
+        new("laurel", "Wzór: laur"),
+        new("chain", "Wzór: łańcuch"),
+        new("diamonds", "Wzór: romby"),
+        new("stars", "Wzór: gwiazdki"),
+        new("flowers", "Wzór: kwiatki"),
+        new("goldbraid", "Wzór: złota plecionka (kolorowa)"),
+        new("grapes", "Wzór: winorośl (kolorowa)"),
+        new(CustomFrame, "Własny obraz"),
     ];
 
     public static readonly IReadOnlyList<PrintChoice> FrameColors =
@@ -66,6 +106,10 @@ public static class PrintDecor
         new("#222222", "Czarny"),
         new("#6b4a2b", "Sepia"),
         new("#7a1f1f", "Bordowy"),
+        new("#b8860b", "Złoty"),
+        new("#2f6b3a", "Zielony"),
+        new("#1f3a6b", "Granatowy"),
+        new("#5b2a86", "Fioletowy"),
     ];
 
     /// <summary>Pages a sticker can go on.</summary>
@@ -102,8 +146,9 @@ public static class PrintDecor
     /// <summary>A frame line or corner ornaments: the page content moves in from the edge.</summary>
     public static bool IsFramed(string frame, string corners) => IsFrame(frame) || PrintCorners.IsCorner(corners);
 
-    /// <summary>A known frame colour, or the first one for anything else, so a stored value never reaches the CSS.</summary>
-    public static string FrameColor(string color) => FrameColors.FirstOrDefault(c => c.Id == color)?.Id ?? FrameColors[0].Id;
+    /// <summary>A #rrggbb colour (a listed one or the visitor's own), or the first listed one for anything else, so a stored value never reaches the CSS.</summary>
+    public static string FrameColor(string color) =>
+        color is { Length: 7 } && color[0] == '#' && color.Skip(1).All(char.IsAsciiHexDigit) ? color.ToLowerInvariant() : FrameColors[0].Id;
 
     /// <summary>
     /// Position, size, turn and opacity of a sticker on its page. The anchor is a corner, an edge or the middle of the

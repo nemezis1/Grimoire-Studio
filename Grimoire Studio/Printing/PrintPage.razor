@@ -13,7 +13,22 @@
     @if (Framed)
     {
         <div class="print-frame @FrameClass" style="color: @PrintDecor.FrameColor(Decor.FrameColor); --corner-size: @Css(Math.Clamp(Decor.CornerSize, PrintCorners.MinSize, PrintCorners.MaxSize))mm">
-            @if (PrintCorners.IsCorner(Decor.Corners))
+            @PrintFramePatterns.Svg(Decor.Frame)
+            @if (Decor.Frame == PrintDecor.CustomFrame && Decor.FrameImage is { } frameImage)
+            {
+                <img class="print-frame__image" src="@frameImage" alt="" />
+            }
+            @if (Decor.Corners == PrintCorners.Custom)
+            {
+                @if (Decor.CornerImage is { } cornerImage)
+                {
+                    @foreach (var corner in new[] { "tl", "tr", "bl", "br" })
+                    {
+                        <img class="print-frame__corner print-frame__corner--@corner" src="@cornerImage" alt="" />
+                    }
+                }
+            }
+            else if (PrintCorners.IsCorner(Decor.Corners))
             {
                 @foreach (var corner in new[] { "tl", "tr", "bl", "br" })
                 {
@@ -24,7 +39,7 @@
     }
     @foreach (var (sticker, url) in Decor.Stickers.Where(s => !s.Sticker.AboveText))
     {
-        @Sticker(sticker, url, null)
+        @Sticker(sticker, url, sticker.Id == Decor.SelectedSticker ? "print-sticker--selected" : null)
     }
     <header class="print-page__header">
         <img class="print-page__icon" src="@GameDataClient.EditionIconUrl(Script)" alt="" />
@@ -42,7 +57,7 @@
     <footer class="print-page__footer"><span class="logo"><span class="logo__main">Grimoire</span><span class="logo__studio">Studio</span></span></footer>
     @foreach (var (sticker, url) in Decor.Stickers.Where(s => s.Sticker.AboveText))
     {
-        @Sticker(sticker, url, "print-sticker--above")
+        @Sticker(sticker, url, sticker.Id == Decor.SelectedSticker ? "print-sticker--above print-sticker--selected" : "print-sticker--above")
     }
 </section>
 
@@ -74,11 +89,15 @@
             <img src="@url" alt="" draggable="false" />
             <span class="print-sticker__handle print-sticker__handle--turn" data-mode="turn" title="Obróć (Shift: co 15°)"></span>
             <span class="print-sticker__handle print-sticker__handle--size" data-mode="size" title="Zmień wielkość"></span>
+            <span class="print-sticker__handle print-sticker__handle--remove" data-mode="remove" title="Usuń naklejkę">×</span>
         </div>;
 
     private bool Framed => PrintDecor.IsFramed(Decor.Frame, Decor.Corners);
 
-    private string? FrameClass => PrintDecor.IsFrame(Decor.Frame) ? "print-frame--" + Decor.Frame : null;
+    private string? FrameClass =>
+        PrintFramePatterns.IsPattern(Decor.Frame) ? "print-frame--pattern"
+        : PrintDecor.IsFrame(Decor.Frame) && Decor.Frame != PrintDecor.CustomFrame ? "print-frame--" + Decor.Frame
+        : null;
 
     private static string Css(double value) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 }
