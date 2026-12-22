@@ -1820,10 +1820,10 @@
     "otherNightReminderEn": "The Lycanthrope points to a living player: if good, they die and no one else can die tonight.",
     "otherNightReminderPl": "Likantrop wskazuje gracza: jeśli jest dobry, ginie i jest to jedyna śmierć tej nocy.",
     "remindersEn": [ "Faux Paw", "Dead" ],
-    "remindersPl": [ "Fałszywa łapa", "Martwy" ],
+    "remindersPl": [ "Fałszywy Trop", "Śmierć" ],
     "setup": false,
     "abilityEn": "Each night*, choose an alive player. If good, they die & the Demon doesn’t kill tonight. One good player registers as evil.",
-    "abilityPl": "Każdej nocy* wybierz żyjącego gracza. Jeśli jest dobry, ginie, a Demon tej nocy nie zabija. Jeden dobry gracz jest rozpoznawany jako zły."
+    "abilityPl": "Każdej nocy* wybierz żywego gracza. Wybrany gracz, jeśli jest dobry ginie, a Demon nie zabija tej nocy. Jeden dobry gracz rejestruje się jako zły."
   },
   {
     "id": "amnesiac",
@@ -2615,7 +2615,7 @@
   {
     "id": "hermit",
     "nameEn": "Hermit",
-    "namePl": "Nadgorliwiec",
+    "namePl": "Pustelnik",
     "edition": "",
     "isOfficial": true,
     "team": "outsider",
