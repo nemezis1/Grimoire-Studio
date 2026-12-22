@@ -1250,10 +1250,10 @@
     "otherNightReminderEn": "If the Seamstress has not yet used their ability: the Seamstress either shows a 'no' head signal, or points to two other players. If the Seamstress chose players , nod 'yes' or shake 'no' for whether they are of same alignment.",
     "otherNightReminderPl": "Jeśli Szwaczka nie użyła zdolności: Wskazuje dwóch graczy. Potwierdź skinieniem, czy mają tę samą przynależność.",
     "remindersEn": [ "No ability" ],
-    "remindersPl": [ "Brak zdolności" ],
+    "remindersPl": [ "Użyta" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose 2 players (not yourself): you learn if they are the same alignment.",
-    "abilityPl": "Raz podczas gry, w nocy wybierz 2 graczy (nie siebie). Dowiadujesz się czy są w jednej drużynie."
+    "abilityPl": "Raz podczas gry w nocy wybierz 2 graczy (nie siebie). Dowiadujesz się, czy są w jednej drużynie."
   },
   {
     "id": "philosopher",
@@ -1939,7 +1939,7 @@
     "remindersGlobalPl": [ "Jest Alchemikiem" ],
     "setup": false,
     "abilityEn": "You have a Minion ability. When using this, the Storyteller may prompt you to choose differently.",
-    "abilityPl": "Masz zdolność Sługusa. Gdy jej używasz, Mistrz Gry może poprosić cię o inny wybór."
+    "abilityPl": "Masz zdolność Sługusa. Gdy jej używasz, Mistrz Gry może zobowiązać Cię do zmiany wyboru."
   },
   {
     "id": "farmer",
