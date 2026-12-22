@@ -216,19 +216,17 @@ else
         }
     </section>
 
-    <section class="panel admin-section">
-        <ReportsPanel />
-    </section>
+    <ReportsPanel />
 
     @if (History.Count > 0 || _sentSha is not null)
     {
-        <section class="panel admin-section">
-            <div class="title-row">
-                <h2>Historia</h2>
+        <FoldPanel Key="admin.history" Title="Historia" Class="admin-section">
+            <Actions>
                 <div class="script-actions">
                     <DeploymentPanel Sent="@_sentSha" StatusChanged="status => _deployStatus = status" />
                 </div>
-            </div>
+            </Actions>
+            <ChildContent>
             <p class="muted small">
                 Zmiany wysłane do repozytorium, czyli te, które są (albo za chwilę będą) w wiki. Wysłany commit można cofnąć
                 w „Pokaż zmiany”. Historię jednej roli, skryptu lub jinxa pokazuje przycisk „Historia zmian” na ich stronach.
@@ -286,7 +284,8 @@ else
                     </button>
                 </div>
             }
-        </section>
+            </ChildContent>
+        </FoldPanel>
     }
     else if (Publisher.IsConfigured && Publisher.AdminName is null)
     {
@@ -295,15 +294,13 @@ else
 
     @if (Publisher.AdminName is not null && Publisher.IsOwner)
     {
-        <section class="panel admin-section">
-            <h2>Statystyki odwiedzin</h2>
+        <FoldPanel Key="admin.stats" Title="Statystyki odwiedzin" Class="admin-section">
             <VisitStatsPanel />
-        </section>
+        </FoldPanel>
 
-        <details class="panel admin-section admin-admins">
-            <summary><h2>Administratorzy</h2></summary>
+        <FoldPanel Key="admin.admins" Title="Administratorzy" Class="admin-section admin-admins">
             <AdminsPanel />
-        </details>
+        </FoldPanel>
     }
 }
 

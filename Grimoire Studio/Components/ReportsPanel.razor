@@ -6,13 +6,15 @@
 @inject RepositoryPublisher Publisher
 @implements IDisposable
 
-<div class="title-row">
-    <h2>Błędy i pomysły @if (_reports is not null) {<span class="muted small">nowe: @_reports.Count(r => r.Status == Report.New)</span>}</h2>
+<FoldPanel Key="admin.reports" Class="admin-section">
+<TitleContent>Błędy i pomysły @if (_reports is not null) {<span class="muted small">nowe: @_reports.Count(r => r.Status == Report.New)</span>}</TitleContent>
+<Actions>
     <div class="chips" role="group" aria-label="Pokaż">
         <button class="chip @(_showClosed ? null : "chip--active")" @onclick="() => _showClosed = false">Otwarte</button>
         <button class="chip @(_showClosed ? "chip--active" : null)" @onclick="() => _showClosed = true">Wszystkie</button>
     </div>
-</div>
+</Actions>
+<ChildContent>
 
 @if (Reports.OnServer && Publisher.AdminName is null)
 {
@@ -88,6 +90,8 @@ else
         }
     </ul>
 }
+</ChildContent>
+</FoldPanel>
 
 @code {
     private List<Report>? _reports;

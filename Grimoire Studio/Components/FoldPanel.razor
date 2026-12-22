@@ -2,14 +2,29 @@
 @inject LocalStore Store
 
 <details class="panel fold-panel @Class" open="@_open">
-    <summary @onclick="ToggleAsync" @onclick:preventDefault><h2>@Title</h2></summary>
+    <summary @onclick="ToggleAsync" @onclick:preventDefault>
+        <h2>@if (TitleContent is not null) { @TitleContent } else { @Title }</h2>
+        @if (Actions is not null)
+        {
+            @* Buttons beside the heading work without folding the panel. *@
+            <div class="fold-panel__actions" @onclick:stopPropagation>@Actions</div>
+        }
+    </summary>
     @ChildContent
 </details>
 
 @code {
     /// <summary>Heading shown also while folded.</summary>
-    [Parameter, EditorRequired]
+    [Parameter]
     public string Title { get; set; } = string.Empty;
+
+    /// <summary>Heading with markup (e.g. a counter), in place of <see cref="Title"/>.</summary>
+    [Parameter]
+    public RenderFragment? TitleContent { get; set; }
+
+    /// <summary>Controls shown beside the heading, also while folded.</summary>
+    [Parameter]
+    public RenderFragment? Actions { get; set; }
 
     /// <summary>Name the folded state is saved under, e.g. "generator.border".</summary>
     [Parameter, EditorRequired]

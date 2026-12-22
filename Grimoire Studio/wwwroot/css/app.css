@@ -470,6 +470,8 @@ a.team-badge:hover { filter: brightness(1.15); text-decoration: underline; }
 .fold-panel > summary::after { content: "▾"; color: var(--muted); transition: transform 0.15s; }
 .fold-panel:not([open]) > summary::after { transform: rotate(-90deg); }
 .fold-panel[open] > summary { margin-bottom: 0.75rem; }
+.fold-panel > summary h2 { flex: 1; }
+.fold-panel__actions { cursor: default; }
 
 .ability { font-size: 1.1rem; margin: 0 0 0.5rem; }
 .ability--en { font-size: 0.95rem; color: var(--muted); font-style: italic; }
@@ -1450,8 +1452,6 @@ img.print-frame__corner { object-fit: contain; }
 .admin-session__leave { margin-left: auto; }
 
 /* The owner's list of admins, folded at the bottom. */
-.admin-admins > summary { cursor: pointer; }
-.admin-admins > summary h2 { display: inline; margin: 0; }
 .admin-admins .admins { margin-top: 0.75rem; padding-top: 0; border-top: 0; }
 
 /* Groups of a change list (roles, scripts…), folded by clicking their heading. */
