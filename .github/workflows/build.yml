@@ -42,6 +42,8 @@ jobs:
           site=publish/wwwroot
           echo "${GITHUB_SHA::7}" > "$site/data/version.txt"
           find "$site" \( -name "*.br" -o -name "*.gz" \) -delete
+          # The data files are public: other apps (Blood in a browser) may read them from their own address.
+          printf '/data/*\n  Access-Control-Allow-Origin: *\n' > "$site/_headers"
 
       - name: Deploy to Cloudflare
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
