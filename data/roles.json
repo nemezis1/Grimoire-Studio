@@ -2245,7 +2245,7 @@
     "remindersPl": [],
     "setup": false,
     "abilityEn": "Each day, before nominations, you may publicly choose a player: they die. If executed, you only die if you lose roshambo.",
-    "abilityPl": "Każdego dnia, przed nominacjami, możesz publicznie wybrać gracza: ginie on. Jeśli zostaniesz poddany egzekucji, giniesz tylko jeśli przegrasz w kamień-papier-nożyce."
+    "abilityPl": "Każdego dnia przed nominacjami możesz publicznie wybrać gracza, ten gracz ginie. Jeśli zostaniesz poddany egzekucji, giniesz jedynie, jeśli przegrasz w papier, kamień, nożyce."
   },
   {
     "id": "goblin",
