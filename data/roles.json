@@ -797,7 +797,7 @@
     "remindersPl": [ "Martwy" ],
     "setup": false,
     "abilityEn": "When you learn that you died, publicly choose 1 alive player. Tonight, if it was a good player, they die.",
-    "abilityPl": "Kiedy dowiadujesz się że umarłeś publicznie wybierz 1 żyjącego gracza; Tej nocy jeśli to był dobry gracz , ten gracz ginie."
+    "abilityPl": "Kiedy dowiadujesz się, że umarłeś, publicznie wybierz jednego żyjącego gracza. Tej nocy, jeśli był to dobry gracz, ten gracz ginie."
   },
   {
     "id": "goon",
@@ -1093,7 +1093,7 @@
     "team": "townsfolk",
     "firstNight": 410,
     "firstNightReminderEn": "Show the hand signal for the number (1, 2, 3, etc.) of places from Demon to closest Minion.",
-    "firstNightReminderPl": "Pokaż na palcach liczbę miejsc dzielących Demona od najbliższego Sługusa.",
+    "firstNightReminderPl": "Pokaż na palcach liczbę miejsc dzielących Demona od najbliższego Sługusa. 0 oznacza, że jedna osoba jest Demonem i Sługusem",
     "otherNight": 0,
     "otherNightReminderEn": "",
     "otherNightReminderPl": "",
@@ -1101,7 +1101,7 @@
     "remindersPl": [],
     "setup": false,
     "abilityEn": "You start knowing how many steps from the Demon to its nearest Minion.",
-    "abilityPl": "Na początku gry dowiadujesz się, ile 'kroków' dzieli Demona od jego najbliższego Sługusa."
+    "abilityPl": "Zaczynasz grę, wiedząc, ile „kroków” od Demona znajduje się najbliższy Sługus."
   },
   {
     "id": "dreamer",
