@@ -30,13 +30,17 @@
     },
     {
       "id": "pz",
-      "name": "Pełnia Zła",
-      "roles": [ "grandmother", "sailor", "chambermaid", "innkeeper", "gambler", "exorcist", "gossip", "courtier", "professor", "fool", "pacifist", "tealady", "minstrel", "goon", "tinker", "moonchild", "lunatic", "godfather", "devilsadvocate", "assassin", "mastermind", "pukka", "po", "zombuul" ]
+      "name": "Bad Moon Rising",
+      "namePl": "Pełnia Zła",
+      "roles": [ "grandmother", "sailor", "chambermaid", "innkeeper", "gambler", "exorcist", "gossip", "courtier", "professor", "fool", "pacifist", "tealady", "minstrel", "goon", "tinker", "moonchild", "lunatic", "godfather", "devilsadvocate", "assassin", "mastermind", "pukka", "po", "zombuul" ],
+      "isOfficial": true
     },
     {
       "id": "sf",
-      "name": "Sekty i Fiołki",
-      "roles": [ "clockmaker", "dreamer", "snakecharmer", "mathematician", "flowergirl", "towncrier", "oracle", "savant", "juggler", "artist", "seamstress", "philosopher", "sage", "sweetheart", "mutant", "klutz", "barber", "witch", "cerenovus", "pithag", "eviltwin", "nodashii", "vortox", "vigormortis", "fanggu" ]
+      "name": "Sects & Violets",
+      "namePl": "Sekty i Fiołki",
+      "roles": [ "clockmaker", "dreamer", "snakecharmer", "mathematician", "flowergirl", "towncrier", "oracle", "savant", "juggler", "artist", "seamstress", "philosopher", "sage", "sweetheart", "mutant", "klutz", "barber", "witch", "cerenovus", "pithag", "eviltwin", "nodashii", "vortox", "vigormortis", "fanggu" ],
+      "isOfficial": true
     },
     {
       "id": "nz",
@@ -60,8 +64,10 @@
     },
     {
       "id": "esencjachaosu",
-      "name": "Esencja Chaosu",
+      "name": "Trouble Brewing",
+      "namePl": "Esencja Chaosu",
       "roles": [ "chef", "investigator", "washerwoman", "librarian", "empath", "fortuneteller", "undertaker", "monk", "slayer", "soldier", "ravenkeeper", "virgin", "mayor", "saint", "recluse", "drunk", "butler", "poisoner", "spy", "scarletwoman", "baron", "imp" ],
+      "isOfficial": true,
       "customIcon": "ech"
     }
   ]
