@@ -2914,7 +2914,7 @@
     "remindersPl": [ "Zaraz zginie", "Pijany" ],
     "setup": false,
     "abilityEn": "All players keep their eyes closed when voting and the vote tally is secret. Each night, choose if you are drunk until dusk.",
-    "abilityPl": "Wszyscy gracze głosują z zamkniętymi oczami, a wynik głosowania jest tajny. Każdej nocy zdecyduj, czy jesteś pijany do zmierzchu."
+    "abilityPl": "Wszyscy gracze mają zamknięte oczy podczas głosowania, a wynik nie jest ogłaszany. Każdej nocy wybierz, czy jesteś pijany aż do zmierzchu."
   },
   {
     "id": "yaggababble",
