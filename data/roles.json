@@ -2309,7 +2309,7 @@
   {
     "id": "boomdandy",
     "nameEn": "Boomdandy",
-    "namePl": "Bum-Dandy",
+    "namePl": "Detonator",
     "edition": "",
     "isOfficial": true,
     "team": "minion",
@@ -2323,7 +2323,7 @@
     "remindersPl": [],
     "setup": false,
     "abilityEn": "If you are executed, all but 3 players die. After a 10 to 1 countdown, the player with the most players pointing at them, dies.",
-    "abilityPl": "Jeśli zostaniesz stracony, giną wszyscy oprócz 3 graczy. Po odliczaniu od 10 do 1 ginie gracz, na którego wskazuje najwięcej graczy."
+    "abilityPl": "Jeśli jesteś poddany egzekucji, giną wszyscy gracze poza trzema. Zaczyna się odliczanie od 10 do 1; po tym czasie ginie gracz z największą liczbą wskazujących na niego graczy."
   },
   {
     "id": "lilmonsta",
