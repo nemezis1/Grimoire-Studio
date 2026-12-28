@@ -27,7 +27,8 @@ dataset = "grimoire_visits"
 REPOSITORY = "nemezis1/Grimoire-Studio"
 BRANCH = "main"
 COMMIT_EMAIL = "grzegorz1992@o2.pl"
-ALLOWED_ORIGINS = "http://localhost:5126"
+# The wiki and the Blood app, both run locally (the site itself is served from this address).
+ALLOWED_ORIGINS = "http://localhost:5126,http://localhost:5237"
 # Visit statistics for the owners (the VISITS dataset above); the API token is the CF_ANALYTICS_TOKEN secret.
 CF_ACCOUNT_ID = "286cfb14f827151fcc3a62ac78d48ee7"
 
