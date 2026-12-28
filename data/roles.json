@@ -1193,7 +1193,7 @@
     "otherNightReminderEn": "Nod 'yes' or shake head 'no' for whether a Minion nominated today. Place the 'Minion not nominated' marker (remove 'Minion nominated', if any).",
     "otherNightReminderPl": "Skinieniem głowy potwierdź, czy Sługus dzisiaj nominował. Umieść odpowiedni znacznik.",
     "remindersEn": [ "Minions not nominated", "Minion nominated" ],
-    "remindersPl": [ "Sługus nie nominowałwał", "Sługus nominował" ],
+    "remindersPl": [ "Sługus nie nominował", "Sługus nominował" ],
     "setup": false,
     "abilityEn": "Each night*, you learn if a Minion nominated today.",
     "abilityPl": "Każdej nocy* dowiadujesz się, czy Sługus dzisiaj kogoś nominował."
@@ -1706,7 +1706,7 @@
     "otherNightReminderEn": "",
     "otherNightReminderPl": "",
     "remindersEn": [ "Mad", "Has ability" ],
-    "remindersPl": [ "Otrzma tę zdolność jeśli obłąkany", "Ma tę zdolność" ],
+    "remindersPl": [ "Otrzyma tę zdolność, jeśli obłąkany", "Ma tę zdolność" ],
     "setup": false,
     "abilityEn": "You start knowing 1 in-play Townsfolk. If you were mad that you were this character, you gain their ability when they die.",
     "abilityPl": "Zaczynasz znając 1 Mieszkańca będącego w grze. Jeśli będziesz obłąkany, że jesteś tą rolą otrzymasz jej zdolność po śmierci właściciela."
