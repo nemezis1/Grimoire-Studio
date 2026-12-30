@@ -23,10 +23,16 @@ else
     <p class="muted">Zmiany są zapisywane tylko w tej przeglądarce. Rola z danych strony zostaje nietknięta i można do niej wrócić.</p>
 }
 @* English texts show by themselves when the role has its own translation; otherwise they are hidden until asked for. *@
-<label class="field field--inline role-editor__english">
-    <input type="checkbox" checked="@_showEnglish" @onchange="e => _showEnglish = e.Value is true" />
-    <span>Pokaż wersję angielską</span>
-</label>
+<div class="role-editor__toggles">
+    <label class="field field--inline role-editor__english">
+        <input type="checkbox" checked="@_showEnglish" @onchange="e => _showEnglish = e.Value is true" />
+        <span>Pokaż wersję angielską</span>
+    </label>
+    <label class="field field--inline role-editor__actions">
+        <input type="checkbox" checked="@_showActions" @onchange="e => ShowActionsAsync(e.Value is true)" />
+        <span>Pokaż akcje roli</span>
+    </label>
+</div>
 
 @if (_data is null)
 {
@@ -113,14 +119,17 @@ else
                 }
             </section>
 
-            <section class="panel">
-                <h2>Na początku gry</h2>
-                <p class="muted small">
-                    Co prowadzący ustawia przed pierwszą nocą, bez budzenia nikogo (np. No Dashii truje dwóch sąsiadów). Akcje pokazuje
-                    aplikacja Blood jako podpowiedzi dla prowadzącego.
-                </p>
-                <ActionChips @bind-Actions="_startActions" Label="Akcje na początku gry" />
-            </section>
+            @if (_showActions)
+            {
+                <section class="panel">
+                    <h2>Na początku gry</h2>
+                    <p class="muted small">
+                        Co prowadzący ustawia przed pierwszą nocą, bez budzenia nikogo (np. No Dashii truje dwóch sąsiadów). Akcje pokazuje
+                        aplikacja Blood jako podpowiedzi dla prowadzącego.
+                    </p>
+                    <ActionChips @bind-Actions="_startActions" Label="Akcje na początku gry" />
+                </section>
+            }
 
             @foreach (var night in new[] { true, false })
             {
@@ -160,15 +169,30 @@ else
                             </label>
                         }
                     </div>
-                    <p class="action-chips__label">Co robi tej nocy</p>
-                    @if (first)
+                    @if (_showActions)
                     {
-                        <ActionChips @bind-Actions="_firstActions" Label="Akcje pierwszej nocy" />
+                        <p class="action-chips__label">Co robi tej nocy</p>
+                        @if (first)
+                        {
+                            <ActionChips @bind-Actions="_firstActions" Label="Akcje pierwszej nocy" />
+                        }
+                        else
+                        {
+                            <ActionChips @bind-Actions="_otherActions" Label="Akcje pozostałych nocy" />
+                        }
                     }
-                    else
-                    {
-                        <ActionChips @bind-Actions="_otherActions" Label="Akcje pozostałych nocy" />
-                    }
+                </section>
+            }
+
+            @if (_showActions)
+            {
+                <section class="panel">
+                    <h2>W dzień</h2>
+                    <p class="muted small">
+                        Kiedy rola może użyć zdolności w dzień i co wtedy robi (np. Pogromca raz na grę wskazuje gracza). Bez zaznaczenia
+                        nie pojawia się w panelu dnia aplikacji Blood.
+                    </p>
+                    <ActionChips @bind-Actions="_dayActions" ByDay Label="Akcje dnia" />
                 </section>
             }
 
@@ -276,6 +300,7 @@ else
     private string _firstReminderEn = string.Empty;
     private string _otherReminderEn = string.Empty;
     private IReadOnlyList<string> _startActions = [];
+    private IReadOnlyList<string> _dayActions = [];
     private IReadOnlyList<string> _firstActions = [];
     private IReadOnlyList<string> _otherActions = [];
     private List<ReminderText> _reminders = [];
@@ -286,7 +311,22 @@ else
     /// <summary>The English texts are shown: at first when the role has its own translation (<see cref="HasEnglish"/>).</summary>
     private bool _showEnglish;
 
-    protected override async Task OnInitializedAsync() => _author = await Store.GetSettingAsync(AuthorKey) ?? string.Empty;
+    /// <summary>The actions are only for the Blood app, so they stay out of the way until asked for; remembered in the browser.</summary>
+    private bool _showActions;
+
+    private const string ShowActionsKey = "grimoire-studio.role-editor-actions";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _author = await Store.GetSettingAsync(AuthorKey) ?? string.Empty;
+        _showActions = await Store.GetSettingAsync(ShowActionsKey) == "true";
+    }
+
+    private async Task ShowActionsAsync(bool show)
+    {
+        _showActions = show;
+        await Store.SetSettingAsync(ShowActionsKey, show ? "true" : "false");
+    }
 
     /// <summary>Some English text of the role differs from the Polish one (a missing translation repeats the Polish text).</summary>
     private static bool HasEnglish(Role role) =>
@@ -339,6 +379,7 @@ else
         _firstReminderEn = role.FirstNightReminderEn;
         _otherReminderEn = role.OtherNightReminderEn;
         _startActions = role.StartActions ?? [];
+        _dayActions = role.DayActions ?? [];
         _firstActions = role.FirstNightActions ?? [];
         _otherActions = role.OtherNightActions ?? [];
         _reminders = ReminderText.From(role.RemindersPl, role.RemindersEn);
@@ -556,6 +597,7 @@ else
             StartActions = _startActions,
             FirstNightActions = _firstActions,
             OtherNightActions = _otherActions,
+            DayActions = _dayActions,
             RemindersPl = ReminderText.Polish(_reminders),
             RemindersEn = ReminderText.English(_reminders),
             RemindersGlobalPl = ReminderText.Polish(_globalReminders),

@@ -91,7 +91,7 @@ public static partial class DataValidator
         }
 
         foreach (var action in (role.StartActions ?? []).Concat(role.FirstNightActions ?? []).Concat(role.OtherNightActions ?? [])
-            .Where(a => !RoleActions.IsKnown(a)).Distinct())
+            .Where(a => !RoleActions.IsKnown(a)).Concat((role.DayActions ?? []).Where(a => !RoleActions.IsKnownByDay(a))).Distinct())
         {
             errors.Add($"Role '{role.Id}': unknown action '{action}'.");
         }

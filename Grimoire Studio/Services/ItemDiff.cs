@@ -29,6 +29,7 @@ public static class ItemDiff
         ["startActions"] = "Akcje na początku gry",
         ["firstNightActions"] = "Akcje pierwszej nocy",
         ["otherNightActions"] = "Akcje pozostałych nocy",
+        ["dayActions"] = "Akcje dnia",
         ["setup"] = "Zmienia przygotowanie gry",
         ["roles"] = "Role",
         ["isOfficial"] = "Oficjalny",

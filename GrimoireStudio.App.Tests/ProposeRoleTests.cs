@@ -68,6 +68,20 @@ public class ProposeRoleTests : AppTestContext
     }
 
     [Fact]
+    public void Actions_Should_BeHidden_UntilAskedFor_AndThenRemembered()
+    {
+        var page = RenderEditor("roles/new");
+        Assert.Empty(page.FindAll(".action-chips"));
+
+        page.Find(".role-editor__actions input").Change(true);
+        Assert.Equal(4, page.FindAll(".action-chips").Count);
+
+        var next = RenderEditor("roles/new");
+        next.WaitForAssertion(() => Assert.Equal(4, next.FindAll(".action-chips").Count));
+        Assert.True(next.Find(".role-editor__actions input").HasAttribute("checked"));
+    }
+
+    [Fact]
     public async Task Editor_Should_LeaveEnglishEmpty_When_RoleWasSavedOnlyInPolish()
     {
         // Saving without a translation copies the Polish texts into the English ones.

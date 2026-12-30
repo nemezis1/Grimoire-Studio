@@ -1929,7 +1929,8 @@ html.search-is-open, html.search-is-open body { overflow: hidden; }
 .report-answer__reply { flex: 1 1 16rem; }
 
 /* Role editor: the switch for the English texts, above the form. */
-.role-editor__english { margin: -0.25rem 0 0.75rem; }
+.role-editor__toggles { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: -0.25rem 0 0.75rem; }
+.role-editor__toggles .field { margin: 0; }
 
 
 /* Role editor: reminder tokens as tiles, each with its name (and English name), plus a field to add one. */

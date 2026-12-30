@@ -1,10 +1,10 @@
 @* The actions of a role (RoleActions) as buttons turned on and off *@
 <div class="action-chips" role="group" aria-label="@Label">
-    @foreach (var (id, label) in RoleActions.All)
+    @foreach (var (id, label) in ByDay ? RoleActions.Day : RoleActions.All)
     {
         var on = Actions.Contains(id);
         <button type="button" class="action-chip @(on ? "action-chip--on" : null)" aria-pressed="@(on ? "true" : "false")"
-                @onclick="() => ActionsChanged.InvokeAsync(RoleActions.Toggle(Actions, id))">@label</button>
+                @onclick="() => ActionsChanged.InvokeAsync(ByDay ? RoleActions.ToggleByDay(Actions, id) : RoleActions.Toggle(Actions, id))">@label</button>
     }
 </div>
 
@@ -14,6 +14,10 @@
 
     [Parameter]
     public EventCallback<IReadOnlyList<string>> ActionsChanged { get; set; }
+
+    /// <summary>The actions of the day instead of the night's.</summary>
+    [Parameter]
+    public bool ByDay { get; set; }
 
     [Parameter, EditorRequired]
     public string Label { get; set; } = string.Empty;

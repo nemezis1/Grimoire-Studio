@@ -57,6 +57,9 @@ public sealed record Role
     /// <summary>What the role does on the other nights; also possible for a role that does not wake.</summary>
     public IReadOnlyList<string>? OtherNightActions { get; init; }
 
+    /// <summary>What the role can do by day (ids from <see cref="RoleActions.Day"/>).</summary>
+    public IReadOnlyList<string>? DayActions { get; init; }
+
     /// <summary>The role modifies game setup (e.g. Baron changes the outsider count).</summary>
     public bool Setup { get; init; }
 

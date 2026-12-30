@@ -215,6 +215,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Użyta" ],
+    "dayActions": [ "oncePerGame", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Once per game, during the day, publicly choose a player: if they are the Demon, they die.",
     "abilityPl": "Raz w trakcie gry, podczas dnia, publicznie wybierz gracza: jeśli jest nim Demon, ten gracz ginie."
@@ -493,6 +494,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "eachDay", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each day, after the 1st vote has been tallied, you may choose a player that voted: they die.",
     "abilityPl": "Każdego dnia, po podliczeniu pierwszego głosowania, możesz wybrać gracza, który brał w nim udział: ten gracz ginie."
@@ -674,6 +676,7 @@
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
     "otherNightActions": [ "onlyIf", "kills" ],
+    "dayActions": [ "eachDay" ],
     "setup": false,
     "abilityEn": "Each day, you may make a public statement. Tonight, if it was true, a player dies.",
     "abilityPl": "Każdego dnia możesz publicznie coś oznajmić; tej nocy jeśli była to prawda, któryś z graczy zginie."
@@ -831,6 +834,7 @@
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
     "otherNightActions": [ "onlyIf", "kills" ],
+    "dayActions": [ "onDeath", "choosesPlayer", "marksPlayer" ],
     "setup": false,
     "abilityEn": "When you learn that you died, publicly choose 1 alive player. Tonight, if it was a good player, they die.",
     "abilityPl": "Kiedy dowiadujesz się, że umarłeś, publicznie wybierz jednego żyjącego gracza. Tej nocy, jeśli był to dobry gracz, ten gracz ginie."
@@ -1072,6 +1076,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "eachDay" ],
     "setup": false,
     "abilityEn": "Each day, you may choose up to 3 sets of 2 players to swap seats. Players may not leave their seats to talk in private.",
     "abilityPl": "Każdego dnia możesz wybrać do 3 par graczy, aby zamienili się miejscami. Gracze nie mogą opuszczać swoich miejsc, aby rozmawiać na osobności."
@@ -1091,6 +1096,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Brak zdolności" ],
+    "dayActions": [ "oncePerGame" ],
     "setup": false,
     "abilityEn": "Once per game, if another player nominated, you may choose to force the current execution to pass or fail.",
     "abilityPl": "Raz na grę, po nominacji dokonanej przez innego gracza, możesz wymusić, aby trwająca egzekucja zakończyła się sukcesem lub porażką."
@@ -1291,6 +1297,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "eachDay" ],
     "setup": false,
     "abilityEn": "Each day, you may visit the Storyteller to learn 2 things in private: 1 is true & 1 is false.",
     "abilityPl": "Każdego dnia, możesz odwiedzić Mistrza Gry aby dowiedzieć się (prywatnie) dwóch rzeczy z których jedna jest prawdziwa, a druga fałszywa."
@@ -1352,6 +1359,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Brak zdolności" ],
+    "dayActions": [ "oncePerGame" ],
     "setup": false,
     "abilityEn": "Once per game, during the day, privately ask the Storyteller any yes/no question.",
     "abilityPl": "Raz podczas gry, w trakcie dnia, prywatnie zadaj Mistrzowi Gry dowolne pytanie na które można odpowiedzieć tak/nie."
@@ -1372,6 +1380,7 @@
     "remindersEn": [ "Correct", "Correct", "Correct", "Correct", "Correct" ],
     "remindersPl": [ "Poprawny", "Poprawny", "Poprawny", "Poprawny", "Poprawny" ],
     "otherNightActions": [ "onlyIf", "learnsNumber" ],
+    "dayActions": [ "firstDay", "marksPlayer" ],
     "setup": false,
     "abilityEn": "On your 1st day, publicly guess up to 5 players' characters. That night, you learn how many you got correct.",
     "abilityPl": "Swojego pierwszego dnia, publicznie spróbuj zgadnąć do 5 postaci innych graczy. Tej nocy dowiesz się ile z nich było trafnych."
@@ -1470,6 +1479,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "onDeath", "choosesPlayer" ],
     "setup": false,
     "abilityEn": "When you learn that you died, publicly choose 1 alive player: if they are evil, your team loses.",
     "abilityPl": "Kiedy dowiadujesz się, że zginąłeś, publicznie wybierz 1 żyjącego gracza: jeśli jest on zły, twoja drużyna przegrywa."
@@ -1691,6 +1701,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "eachDay" ],
     "setup": false,
     "abilityEn": "Each day, after the 1st execution, you may nominate again.",
     "abilityPl": "Każdego dnia, po pierwszej egzekucji, możesz ponownie nominować graczy."
@@ -1933,6 +1944,7 @@
     "otherNightReminderPl": "Wymyśl zdolność dla Amnezjaka. Jeśli wymaga budzenia, obudź go.",
     "remindersEn": [ "?", "?", "?" ],
     "remindersPl": [ "?", "?", "?" ],
+    "dayActions": [ "eachDay" ],
     "setup": false,
     "abilityEn": "You do not know what your ability is. Each day, privately guess what it is: you learn how accurate you are.",
     "abilityPl": "Nie wiesz, jaka jest twoja zdolność. Codziennie prywatnie możesz zgadnąć, jaka jest twoja zdolność; Dowiadujesz się, jak blisko jesteś poprawnej odpowiedzi."
@@ -1994,6 +2006,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Użyta" ],
+    "dayActions": [ "oncePerGame" ],
     "setup": false,
     "abilityEn": "Once per game, during the day, visit the Storyteller for some advice to help you win.",
     "abilityPl": "Raz w trakcie gry za dnia odwiedź Mistrza Gry, aby dostać poradę, która pomoże ci wygrać."
@@ -2213,6 +2226,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Drunk", "Guess used" ],
     "remindersPl": [ "Pijany", "Zgadywanie użyte" ],
+    "dayActions": [ "oncePerGame", "choosesPlayer" ],
     "setup": false,
     "abilityEn": "1 player is drunk, even if you die. If you guess (once) who it is, learn the Demon player, but guess wrong & get false info.",
     "abilityPl": "Jeden gracz jest pijany, nawet jeśli zginiesz. Jeśli zgadniesz (raz), kto to jest, poznasz Demona, ale jeśli zgadniesz źle, będziesz otrzymywać fałszywe informacje."
@@ -2252,6 +2266,7 @@
     "remindersEn": [ "Guess used" ],
     "remindersPl": [ "Sługus zgadywał" ],
     "otherNightActions": [ "onlyIf", "changesCharacter" ],
+    "dayActions": [ "oncePerGame" ],
     "setup": false,
     "abilityEn": "All Minions know a Damsel is in play. If a Minion publicly guesses you (once), your team loses.",
     "abilityPl": "Wszystkie Sługusy wiedzą, że Panienka jest w grze. Jeśli Sługus publicznie zgadnie, że jesteś Panienką, twoja drużyna przegrywa (Sługusy mogą zagadywać raz)."
@@ -2352,6 +2367,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "eachDay", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each day, before nominations, you may publicly choose a player: they die. If executed, you only die if you lose roshambo.",
     "abilityPl": "Każdego dnia przed nominacjami możesz publicznie wybrać gracza, ten gracz ginie. Jeśli zostaniesz poddany egzekucji, giniesz jedynie, jeśli przegrasz w papier, kamień, nożyce."
@@ -2371,6 +2387,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Claimed" ],
     "remindersPl": [ "Zadeklarowany" ],
+    "dayActions": [ "eachDay" ],
     "setup": false,
     "abilityEn": "If you publicly claim to be the Goblin when nominated & are executed that day, your team wins.",
     "abilityPl": "Jeśli po nominacji publicznie ogłosisz, że jesteś Goblinem i zostaniesz stracony tego samego dnia, twoja drużyna wygrywa."
@@ -2574,6 +2591,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "eachDay", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Once per day, you may choose to kill an alive neighbour, if your other alive neighbour agrees.",
     "abilityPl": "Raz dziennie możesz zabić żyjącego sąsiada, jeśli twój drugi żyjący sąsiad wyrazi na to zgodę."
@@ -2631,6 +2649,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "dayActions": [ "eachDay" ],
     "setup": false,
     "abilityEn": "Each day, if you publicly guess which players are Minion(s) and which are Demon(s), good wins.",
     "abilityPl": "Raz dziennie jeśli publicznie zgadłeś, którzy gracze są Sługami, a którzy Demonami - dobrzy wygrywaja."
@@ -2690,6 +2709,7 @@
     "remindersPl": [ "Nie ja" ],
     "firstNightActions": [ "choosesPlayer", "protects", "changesCharacter" ],
     "otherNightActions": [ "choosesPlayer", "protects", "changesCharacter" ],
+    "dayActions": [ "eachDay", "choosesPlayer", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each day, choose a player: a different player changes character tonight.",
     "abilityPl": "Każdej nocy jeden gracz zmieni rolę na inną. Codziennie wybierz gracza, który będzie chroniony przed Twoją zdolnością."
@@ -2728,6 +2748,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "?", "?" ],
     "remindersPl": [ "?", "?" ],
+    "dayActions": [ "oncePerGame" ],
     "setup": false,
     "abilityEn": "Once per game, choose to make a wish. If granted, it might have a price & leave a clue as to its nature.",
     "abilityPl": "Raz w trakcie gry możesz sobie czegoś zażyczyć. Jeśli życzenie zostanie spełnione, może mieć koszt i posiadać wskazówki czego ono dotyczyło."

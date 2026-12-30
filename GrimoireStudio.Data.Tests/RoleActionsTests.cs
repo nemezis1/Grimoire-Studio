@@ -24,6 +24,13 @@ public class RoleActionsTests
     }
 
     [Fact]
+    public void ToggleByDay_Should_KeepOneTimeOfUse()
+    {
+        Assert.Equal(["eachDay", "choosesPlayer"], RoleActions.ToggleByDay(["oncePerGame", "choosesPlayer"], "eachDay"));
+        Assert.Equal(["oncePerGame", "choosesPlayer", "kills"], Data.FindRole("slayer")!.DayActions);
+    }
+
+    [Fact]
     public void WithRoles_Should_KeepActions_When_TheChangeWasSavedWithoutThem()
     {
         var poisoner = Data.FindRole("poisoner")!;
@@ -47,8 +54,9 @@ public class RoleActionsTests
     [Fact]
     public void Validate_Should_ReportUnknownActions()
     {
-        var data = Data.WithRoles([Data.FindRole("chef")! with { StartActions = ["dances"] }]);
+        var data = Data.WithRoles([Data.FindRole("chef")! with { StartActions = ["dances"], DayActions = ["poisons"] }]);
 
         Assert.Contains(DataValidator.Validate(data), e => e.Contains("unknown action 'dances'"));
+        Assert.Contains(DataValidator.Validate(data), e => e.Contains("unknown action 'poisons'"));
     }
 }

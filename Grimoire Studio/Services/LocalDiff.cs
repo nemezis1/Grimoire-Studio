@@ -43,6 +43,7 @@ public static class LocalDiff
         Add("Akcje na początku gry", original is null ? null : RoleActions.Describe(original.StartActions), RoleActions.Describe(role.StartActions ?? original?.StartActions));
         Add("Akcje pierwszej nocy", original is null ? null : RoleActions.Describe(original.FirstNightActions), RoleActions.Describe(role.FirstNightActions ?? original?.FirstNightActions));
         Add("Akcje pozostałych nocy", original is null ? null : RoleActions.Describe(original.OtherNightActions), RoleActions.Describe(role.OtherNightActions ?? original?.OtherNightActions));
+        Add("Akcje dnia", original is null ? null : RoleActions.Describe(original.DayActions), RoleActions.Describe(role.DayActions ?? original?.DayActions));
 
         if (local.IconUrl is { } icon)
         {
@@ -184,7 +185,8 @@ public static class LocalDiff
             || !role.RemindersGlobalEn.SequenceEqual(original.RemindersGlobalEn), "znaczniki");
         Check(Differ(role.StartActions, original.StartActions)
             || Differ(role.FirstNightActions, original.FirstNightActions)
-            || Differ(role.OtherNightActions, original.OtherNightActions), "akcje");
+            || Differ(role.OtherNightActions, original.OtherNightActions)
+            || Differ(role.DayActions, original.DayActions), "akcje");
         Check(local.IconUrl is not null, "ikona");
         return changes;
     }

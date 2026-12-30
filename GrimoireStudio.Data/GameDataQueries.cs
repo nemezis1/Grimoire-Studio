@@ -49,6 +49,7 @@ public static class GameDataQueries
         StartActions = changed.StartActions ?? original?.StartActions,
         FirstNightActions = changed.FirstNightActions ?? original?.FirstNightActions,
         OtherNightActions = changed.OtherNightActions ?? original?.OtherNightActions,
+        DayActions = changed.DayActions ?? original?.DayActions,
     };
 
     /// <summary>
