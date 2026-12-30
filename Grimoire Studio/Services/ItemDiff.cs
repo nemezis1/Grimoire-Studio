@@ -1,4 +1,5 @@
 using System.Text.Json;
+using GrimoireStudio.Data;
 
 namespace Grimoire_Studio.Services;
 
@@ -25,6 +26,9 @@ public static class ItemDiff
         ["remindersEn"] = "Znaczniki (EN)",
         ["remindersGlobalPl"] = "Znaczniki globalne (PL)",
         ["remindersGlobalEn"] = "Znaczniki globalne (EN)",
+        ["startActions"] = "Akcje na początku gry",
+        ["firstNightActions"] = "Akcje pierwszej nocy",
+        ["otherNightActions"] = "Akcje pozostałych nocy",
         ["setup"] = "Zmienia przygotowanie gry",
         ["roles"] = "Role",
         ["isOfficial"] = "Oficjalny",
@@ -62,7 +66,9 @@ public static class ItemDiff
                 continue;
             }
 
-            rows.Add((Labels.GetValueOrDefault(key, key), Text(a), Text(b)));
+            rows.Add(key.EndsWith("Actions", StringComparison.Ordinal)
+                ? (Labels.GetValueOrDefault(key, key), Actions(a), Actions(b))
+                : (Labels.GetValueOrDefault(key, key), Text(a), Text(b)));
         }
 
         return rows;
@@ -74,6 +80,9 @@ public static class ItemDiff
             : [];
 
     private static IEnumerable<string> Strings(JsonElement array) => array.EnumerateArray().Select(Text);
+
+    private static string Actions(JsonElement value) =>
+        value.ValueKind == JsonValueKind.Array ? Join(Strings(value).Select(RoleActions.Label)) : Text(value);
 
     private static string Join(IEnumerable<string> values) => values.Any() ? string.Join(", ", values) : "–";
 

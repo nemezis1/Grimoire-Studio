@@ -14,6 +14,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Townsfolk", "Wrong" ],
     "remindersPl": [ "Mieszkaniec", "Wabik" ],
+    "firstNightActions": [ "learnsCharacter", "learnsPlayers" ],
     "setup": false,
     "abilityEn": "You start knowing that 1 of 2 players is a particular Townsfolk.",
     "abilityPl": "Rozpoczynając grę, dowiadujesz się, że 1 z 2 graczy jest konkretnym Mieszkańcem."
@@ -33,6 +34,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Outsider", "Wrong" ],
     "remindersPl": [ "Przybysz", "Wabik" ],
+    "firstNightActions": [ "learnsCharacter", "learnsPlayers" ],
     "setup": false,
     "abilityEn": "You start knowing that 1 of 2 players is a particular Outsider. (Or that zero are in play.)",
     "abilityPl": "Rozpoczynając grę, dowiadujesz się, że 1 z 2 graczy jest konkretnym Przybyszem (lub że w grze nie ma żadnych Przybyszów)."
@@ -52,6 +54,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Minion", "Wrong" ],
     "remindersPl": [ "Sługus", "Wabik" ],
+    "firstNightActions": [ "learnsCharacter", "learnsPlayers" ],
     "setup": false,
     "abilityEn": "You start knowing that 1 of 2 players is a particular Minion.",
     "abilityPl": "Rozpoczynając grę, dowiadujesz się, że 1 z 2 graczy jest konkretnym Sługusem."
@@ -71,6 +74,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "learnsNumber" ],
     "setup": false,
     "abilityEn": "You start knowing how many pairs of evil players there are.",
     "abilityPl": "Rozpoczynasz grę wiedząc ile jest par złych graczy."
@@ -90,6 +94,8 @@
     "otherNightReminderPl": "Pokaż na palcach liczbę (0, 1, 2) oznaczającą ile żywych, złych graczy sąsiaduje obecnie z Empatą",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "learnsNumber" ],
+    "otherNightActions": [ "learnsNumber" ],
     "setup": false,
     "abilityEn": "Each night, you learn how many of your 2 alive neighbours are evil.",
     "abilityPl": "Każdej nocy dowiadujesz się, ilu z twoich dwóch żyjących sąsiadów jest złych."
@@ -109,6 +115,8 @@
     "otherNightReminderPl": "Wróżbiarka wskazuje dwóch graczy. Skinieniem głowy (tak/nie) potwierdź, czy jeden z nich jest Demonem.",
     "remindersEn": [ "Red herring" ],
     "remindersPl": [ "Wabik" ],
+    "firstNightActions": [ "choosesPlayer", "learnsYesNo" ],
+    "otherNightActions": [ "choosesPlayer", "learnsYesNo" ],
     "setup": false,
     "abilityEn": "Each night, choose 2 players: you learn if either is a Demon. There is a good player that registers as a Demon to you.",
     "abilityPl": "Każdej nocy wybierasz 2 graczy. Dowiadujesz się czy jest pośród nich Demon. Jeden z dobrych graczy ukazuje Ci się jako Demon."
@@ -128,6 +136,7 @@
     "otherNightReminderPl": "Jeśli gracz został dzisiaj stracony: Pokaż żeton postaci tego gracza.",
     "remindersEn": [ "Executed" ],
     "remindersPl": [ "Stracony" ],
+    "otherNightActions": [ "onlyIf", "learnsCharacter" ],
     "setup": false,
     "abilityEn": "Each night*, you learn which character died by execution today.",
     "abilityPl": "Każdej nocy* dowiadujesz się jaka postać zginęła poprzez egzekucję."
@@ -147,6 +156,7 @@
     "otherNightReminderPl": "Poprzednio chroniony gracz traci ochronę. Mnich wskazuje gracza (nie siebie). Oznacz tego gracza jako 'Chroniony'.",
     "remindersEn": [ "Protected" ],
     "remindersPl": [ "Chroniony" ],
+    "otherNightActions": [ "choosesPlayer", "protects", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player (not yourself): they are safe from the Demon tonight.",
     "abilityPl": "Każdej nocy* wybierz gracza (nie siebie): Demon nie może negatywnie wpłynąć na tego gracza tej nocy."
@@ -166,6 +176,7 @@
     "otherNightReminderPl": "Jeśli Opiekun Kruków zginął tej nocy: Wskazuje on gracza. Pokaż mu żeton postaci tego gracza.",
     "remindersEn": [],
     "remindersPl": [],
+    "otherNightActions": [ "onlyIf", "choosesPlayer", "learnsCharacter" ],
     "setup": false,
     "abilityEn": "If you die at night, you are woken to choose a player: you learn their character.",
     "abilityPl": "Jeśli zginiesz w nocy, zostajesz obudzony, aby wskazać gracza: dowiadujesz się, jaką jest postacią."
@@ -261,6 +272,8 @@
     "otherNightReminderPl": "Lokaj wskazuje gracza. Oznacz tego gracza jako 'Pan'.",
     "remindersEn": [ "Master" ],
     "remindersPl": [ "Pan" ],
+    "firstNightActions": [ "choosesPlayer", "marksPlayer" ],
+    "otherNightActions": [ "choosesPlayer", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each night, choose a player (not yourself): tomorrow, you may only vote if they are voting too.",
     "abilityPl": "Każdej nocy wybierasz gracza (nie siebie): jutro możesz głosować tylko wtedy, gdy on również głosuje."
@@ -339,6 +352,8 @@
     "otherNightReminderPl": "Poprzednio otruty gracz przestaje być otruty. Truciciel wskazuje gracza. Ten gracz zostaje otruty.",
     "remindersEn": [ "Poisoned" ],
     "remindersPl": [ "Otruty" ],
+    "firstNightActions": [ "choosesPlayer", "poisons" ],
+    "otherNightActions": [ "choosesPlayer", "poisons" ],
     "setup": false,
     "abilityEn": "Each night, choose a player: they are poisoned tonight and tomorrow day.",
     "abilityPl": "Każdej nocy wybierz gracza: jest on zatruty tej nocy oraz w następującym po niej dniu."
@@ -377,6 +392,7 @@
     "otherNightReminderPl": "Jeśli Kusicielka stała się dzisiaj Demonem: Pokaż kartę 'Jesteś', a następnie żeton Demona.",
     "remindersEn": [ "Demon" ],
     "remindersPl": [ "Demon" ],
+    "otherNightActions": [ "onlyIf", "changesCharacter" ],
     "setup": false,
     "abilityEn": "If there are 5 or more players alive & the Demon dies, you become the Demon. (Travellers don’t count)",
     "abilityPl": "Jeśli Demon zginie, gdy w grze \u00A0jest 5 lub więcej żyjących graczy (Wędrowcy się nie liczą) stajesz się Demonem."
@@ -415,6 +431,7 @@
     "otherNightReminderPl": "Chochlik wskazuje gracza. Ten gracz ginie. Jeśli Chochlik wskazał siebie: Zmień postać jednego z żyjących Sługusów na wolny żeton Impa. Pokaż mu kartę 'Jesteś', a potem żeton Impa.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
+    "otherNightActions": [ "choosesPlayer", "kills", "changesCharacter" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player: they die. If you kill yourself this way, a Minion becomes the Imp.",
     "abilityPl": "Każdej nocy* wybierz gracza; wybrany gracz ginie. Jeśli zabijesz w ten sposób siebie, Sługus zostaje nowym Chochlikiem."
@@ -434,6 +451,8 @@
     "otherNightReminderPl": "Biurokrata wskazuje gracza. Umieść przypomnienie '3 głosy' przy żetonie wybranego gracza.",
     "remindersEn": [ "3 votes" ],
     "remindersPl": [ "3 głosy" ],
+    "firstNightActions": [ "choosesPlayer", "marksPlayer" ],
+    "otherNightActions": [ "choosesPlayer", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each night, choose a player (not yourself): their vote counts as 3 votes tomorrow.",
     "abilityPl": "Każdej nocy wybierasz gracza (nie siebie): jego głos jutro liczy się jako 3 głosy."
@@ -453,6 +472,8 @@
     "otherNightReminderPl": "Złodziej wskazuje gracza. Umieść przypomnienie 'Głos ujemny' przy żetonie wybranego gracza.",
     "remindersEn": [ "Negative vote" ],
     "remindersPl": [ "Głos ujemny" ],
+    "firstNightActions": [ "choosesPlayer", "marksPlayer" ],
+    "otherNightActions": [ "choosesPlayer", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each night, choose a player (not yourself): their vote counts negatively tomorrow.",
     "abilityPl": "Każdej nocy wybierasz gracza (nie siebie): jego głos jutro liczy się jako głos ujemny."
@@ -529,6 +550,8 @@
     "otherNightReminderPl": "Jeśli wnuk został zabity przez Demona, Babcia również ginie.",
     "remindersEn": [ "Grandchild", "Dead" ],
     "remindersPl": [ "Wnuk", "Martwy" ],
+    "firstNightActions": [ "learnsCharacter", "learnsPlayers" ],
+    "otherNightActions": [ "onlyIf", "kills" ],
     "setup": false,
     "abilityEn": "You start knowing a good player & their character. If the Demon kills them, you die too.",
     "abilityPl": "Zaczynasz grę znając jednego z dobrych graczy i znasz ich role. Jeśli Demon zabije ich, ty również giniesz."
@@ -548,6 +571,8 @@
     "otherNightReminderPl": "Poprzednio pijany gracz trzeźwieje. Marynarz wskazuje żyjącego gracza. Albo Marynarz, albo wybrany gracz staje się pijany.",
     "remindersEn": [ "Drunk" ],
     "remindersPl": [ "Pijany" ],
+    "firstNightActions": [ "choosesPlayer", "makesDrunk" ],
+    "otherNightActions": [ "choosesPlayer", "makesDrunk" ],
     "setup": false,
     "abilityEn": "Each night, choose an alive player: either you or they are drunk until dusk. You can't die.",
     "abilityPl": "Nie możesz umrzeć. Każdej nocy wybierz żyjącego gracza; któryś z was jest pijany aż do zmierzchu."
@@ -567,6 +592,8 @@
     "otherNightReminderPl": "Pokojówka wskazuje dwóch graczy. Pokaż na palcach (0, 1, 2, ...) liczbę tych graczy, którzy obudzili się tej nocy, aby użyć swojej zdolności.",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "choosesPlayer", "learnsNumber" ],
+    "otherNightActions": [ "choosesPlayer", "learnsNumber" ],
     "setup": false,
     "abilityEn": "Each night, choose 2 alive players (not yourself): you learn how many woke tonight due to their ability.",
     "abilityPl": "Każdej nocy wybierz 2 żyjących graczy (nie siebie): dowiadujesz się ilu z nich obudziło się tej nocy w związku z ich zdolnością."
@@ -586,6 +613,7 @@
     "otherNightReminderPl": "Egzorcysta wskazuje gracza innego niż poprzedniej nocy. Jeśli ten gracz jest Demonem: Obudź Demona. Pokaż mu żeton Egzorcysty. Wskaż na Egzorcystę. Demon nie wykonuje tej nocy żadnej akcji.",
     "remindersEn": [ "Chosen" ],
     "remindersPl": [ "Wybrany" ],
+    "otherNightActions": [ "choosesPlayer", "learnsCharacter", "learnsPlayers" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player (different to last night): the Demon, if chosen, learns who you are then doesn't wake tonight.",
     "abilityPl": "Każdej nocy* wybierz gracza (innego niż poprzedniej nocy); jeśli wybrany gracz jest Demonem, zostaje on poinformowany kim jesteś i nie budzi się tej nocy."
@@ -605,6 +633,7 @@
     "otherNightReminderPl": "Gracze wcześniej chronieni i pijani tracą te statusy. Oberżysta wskazuje dwóch graczy. Ci gracze są chronieni. Jeden z nich staje się pijany.",
     "remindersEn": [ "Safe", "Safe", "Drunk" ],
     "remindersPl": [ "Chroniony", "Chroniony", "Pijany" ],
+    "otherNightActions": [ "choosesPlayer", "makesDrunk", "protects" ],
     "setup": false,
     "abilityEn": "Each night*, choose 2 players: they can't die tonight, but 1 is drunk until dusk.",
     "abilityPl": "Każdej nocy* wybierz 2 graczy. Tej nocy nie mogą umrzeć, ale jeden z nich jest pijany od zmierzchu."
@@ -624,6 +653,7 @@
     "otherNightReminderPl": "Hazardzista wskazuje gracza i postać z listy. Jeśli wybór jest błędny, Hazardzista ginie.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Śmierć" ],
+    "otherNightActions": [ "choosesPlayer", "choosesCharacter", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player & guess their character: if you guess wrong, you die.",
     "abilityPl": "Każdej nocy* wybierz gracza i spróbuj zgadnąć jego postać: giniesz, jeśli twój domysł jest nieprawidłowy."
@@ -643,6 +673,7 @@
     "otherNightReminderPl": "Jeśli publiczne stwierdzenie Plotkarki było prawdziwe: Wybierz gracza, który nie jest chroniony przed śmiercią tej nocy. Ten gracz ginie.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
+    "otherNightActions": [ "onlyIf", "kills" ],
     "setup": false,
     "abilityEn": "Each day, you may make a public statement. Tonight, if it was true, a player dies.",
     "abilityPl": "Każdego dnia możesz publicznie coś oznajmić; tej nocy jeśli była to prawda, któryś z graczy zginie."
@@ -662,6 +693,8 @@
     "otherNightReminderPl": "Zmniejsz liczbę dni, przez które wskazany gracz jest pijany. Jeśli Pochlebca jeszcze nie użył zdolności: Kręci głową na 'nie' lub wskazuje postać. Jeśli użył: Ta postać w grze staje się pijana.",
     "remindersEn": [ "Drunk 3", "Drunk 2", "Drunk 1", "No ability" ],
     "remindersPl": [ "Pijany 3", "Pijany 2", "Pijany 1", "Brak zdolności" ],
+    "firstNightActions": [ "oncePerGame", "mayDecline", "choosesCharacter", "makesDrunk" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame", "mayDecline", "choosesCharacter", "poisons", "makesDrunk" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose a character: they are drunk for 3 nights & 3 days.",
     "abilityPl": "Jeden raz podczas gry w nocy wybierz postać, jest ona pijana przez 3 dni i 3 noce."
@@ -681,6 +714,7 @@
     "otherNightReminderPl": "Jeśli Profesor nie użył jeszcze swojej zdolności: Profesor kręci głową na 'nie' lub wskazuje gracza. Jeśli ten gracz jest Mieszkańcem, zostaje wskrzeszony.",
     "remindersEn": [ "Alive", "No ability" ],
     "remindersPl": [ "Żywy", "Brak zdolności" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame", "mayDecline", "choosesPlayer" ],
     "setup": false,
     "abilityEn": "Once per game, at night*, choose a dead player: if they are a Townsfolk, they are resurrected.",
     "abilityPl": "Raz podczas gry w nocy* wybierz martwego gracza. Jeśli jest on Mieszkańcem powraca do życia."
@@ -776,6 +810,7 @@
     "otherNightReminderPl": "Majster może zginąć.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
+    "otherNightActions": [ "kills" ],
     "setup": false,
     "abilityEn": "You might die at any time.",
     "abilityPl": "Możesz zginąć w każdej chwili."
@@ -795,6 +830,7 @@
     "otherNightReminderPl": "Jeśli Cyganka użyła dziś zdolności na graczu: Jeśli ten gracz jest dobry, ginie.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
+    "otherNightActions": [ "onlyIf", "kills" ],
     "setup": false,
     "abilityEn": "When you learn that you died, publicly choose 1 alive player. Tonight, if it was a good player, they die.",
     "abilityPl": "Kiedy dowiadujesz się, że umarłeś, publicznie wybierz jednego żyjącego gracza. Tej nocy, jeśli był to dobry gracz, ten gracz ginie."
@@ -833,6 +869,8 @@
     "otherNightReminderPl": "Pozwól Wariatowi wykonać akcje Demona. Umieść znaczniki ataku. Jeśli wybrał graczy: Obudź Demona i pokaż mu wskazane cele. Usuń znaczniki.",
     "remindersEn": [ "Attack 1", "Attack 2", "Attack 3" ],
     "remindersPl": [ "Atak 1", "Atak 2", "Atak 3" ],
+    "firstNightActions": [ "onlyIf", "learnsCharacter", "marksPlayer" ],
+    "otherNightActions": [ "marksPlayer" ],
     "setup": false,
     "abilityEn": "You think you are a Demon, but you are not. The Demon knows who you are & who you choose at night.",
     "abilityPl": "Myślisz że jesteś Demonem ale nim nie jesteś. Demon wie kim jesteś i kogo wybierasz w nocy."
@@ -852,6 +890,8 @@
     "otherNightReminderPl": "Jeśli dzisiaj zginął Przybysz: Ojciec Chrzestny wskazuje gracza. Ten gracz ginie.",
     "remindersEn": [ "Died today", "Dead" ],
     "remindersPl": [ "Umarł za dnia", "Śmierć" ],
+    "firstNightActions": [ "learnsCharacter" ],
+    "otherNightActions": [ "onlyIf", "choosesPlayer", "kills" ],
     "setup": true,
     "abilityEn": "You start knowing which Outsiders are in play. If 1 died today, choose a player tonight: they die. [−1 or +1 Outsider]",
     "abilityPl": "Zaczynasz wiedząc, jacy Przybysze są w grze. Jeśli któryś z Przybyszy zginie w ciągu dnia, w nocy wybierasz \u00A0gracza – ten gracz ginie. [-1 lub +1 Przybysz]"
@@ -871,6 +911,8 @@
     "otherNightReminderPl": "Adwokat Diabła wskazuje żyjącego gracza (innego niż ostatnio). Ten gracz przeżyje jutrzejszą egzekucję.",
     "remindersEn": [ "Survives execution" ],
     "remindersPl": [ "Przeżywa egzekucję" ],
+    "firstNightActions": [ "choosesPlayer" ],
+    "otherNightActions": [ "choosesPlayer" ],
     "setup": false,
     "abilityEn": "Each night, choose a living player (different to last night): if executed tomorrow, they don't die.",
     "abilityPl": "Każdej nocy wybierz żywego gracza (innego niż poprzedniej nocy); Jeśli ten gracz zostanie poddany egzekucji - nie zginie."
@@ -890,6 +932,7 @@
     "otherNightReminderPl": "Jeśli Zabójca nie użył jeszcze zdolności: Może wskazać gracza. Ten gracz ginie.",
     "remindersEn": [ "Dead", "No ability" ],
     "remindersPl": [ "Śmierć", "Użyta" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame", "mayDecline", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Once per game, at night*, choose a player: they die, even if for some reason they could not.",
     "abilityPl": "Raz podczas gry w nocy* wybierz gracza. Ten gracz ginie, nawet jeśli są powody, dla których nie mógłby być zabity."
@@ -928,6 +971,7 @@
     "otherNightReminderPl": "Jeśli nikt nie zginął w ciągu dnia: Zombul wskazuje gracza. Ten gracz ginie.",
     "remindersEn": [ "Died today", "Dead" ],
     "remindersPl": [ "Zginął dzisiaj", "Martwy" ],
+    "otherNightActions": [ "onlyIf", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, if no-one died today, choose a player: they die. The 1st time you die, you live but register as dead.",
     "abilityPl": "Każdej nocy*, jeśli nikt nie zginą w ciągu dnia, wybierz gracza: tan gracz ginie. Pierwszy raz gdy masz zginąć, nie giniesz. Dla pozostałych graczy wydajesz się martwy."
@@ -947,6 +991,8 @@
     "otherNightReminderPl": "Pukka wskazuje gracza. Ten gracz zostaje otruty. Gracz otruty poprzednio ginie.",
     "remindersEn": [ "Poisoned", "Dead" ],
     "remindersPl": [ "Otruty", "Śmierć" ],
+    "firstNightActions": [ "choosesPlayer", "poisons" ],
+    "otherNightActions": [ "choosesPlayer", "kills", "poisons" ],
     "setup": false,
     "abilityEn": "Each night, choose a player: they are poisoned. The previously poisoned player dies then becomes healthy.",
     "abilityPl": "Każdej nocy wybierz gracza: ten gracz jest zatruty. Poprzednio zatruty gracz ginie, a następnie staje się zdrowy."
@@ -966,6 +1012,7 @@
     "otherNightReminderPl": "Jeden z graczy wybranych ostatnio przez Szabalota może zostać wskrzeszony. Szablozębny wskazuje dwóch graczy. Oni giną.",
     "remindersEn": [ "Dead", "Dead", "Alive" ],
     "remindersPl": [ "Martwy", "Martwy", "Żywy" ],
+    "otherNightActions": [ "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose 2 players: they die. A dead player you chose last night might be regurgitated.",
     "abilityPl": "Każdej nocy* wybierz 2 graczy: obydwaj giną. Martwy gracz wybrany poprzedniej nocy może zostać wskrzeszony."
@@ -985,6 +1032,7 @@
     "otherNightReminderPl": "Jeśli Po nikogo nie wybrał ostatniej nocy: Wskazuje trzech graczy. W przeciwnym razie: Może wskazać jednego gracza. Wybrani gracze giną.",
     "remindersEn": [ "Dead", "Dead", "Dead", "3 Attacks" ],
     "remindersPl": [ "Śmierć 1", "Śmierć 2", "Śmierć 3", "Atak x3" ],
+    "otherNightActions": [ "onlyIf", "mayDecline", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, you may choose a player: they die. If your last choice was no-one, choose 3 players tonight.",
     "abilityPl": "Każdej nocy* możesz wybrać gracza: ten gracz ginie. Jeśli ostatnim razem nie wybrałeś nikogo, tej nocy wybierasz 3 graczy."
@@ -1004,6 +1052,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Is the Apprentice" ],
     "remindersPl": [ "Jest Czeladnikiem" ],
+    "firstNightActions": [ "marksPlayer", "changesCharacter" ],
     "setup": false,
     "abilityEn": "On your 1st night, you gain a Townsfolk ability (if good), or a Minion ability (if evil).",
     "abilityPl": "Podczas swojej pierwszej nocy zyskujesz zdolność Mieszkańca (jeśli jesteś dobry) lub Sługusa (jeśli jesteś zły)."
@@ -1099,6 +1148,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "learnsNumber" ],
     "setup": false,
     "abilityEn": "You start knowing how many steps from the Demon to its nearest Minion.",
     "abilityPl": "Zaczynasz grę, wiedząc, ile „kroków” od Demona znajduje się najbliższy Sługus."
@@ -1118,6 +1168,8 @@
     "otherNightReminderPl": "Marzyciel wskazuje gracza. Pokaż 1 dobrą i 1 złą postać; jedna z nich jest prawdziwa.",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "choosesPlayer", "learnsCharacter" ],
+    "otherNightActions": [ "choosesPlayer", "learnsCharacter" ],
     "setup": false,
     "abilityEn": "Each night, choose a player (not yourself or Travellers): you learn 1 good and 1 evil character, 1 of which is correct.",
     "abilityPl": "Każdej nocy wybierz jednego gracza (nie siebie ani Wędrowca). Dowiadujesz się o 1 dobrej i 1 złej roli. Jedna z nich należy do tego gracza."
@@ -1137,6 +1189,8 @@
     "otherNightReminderPl": "Zaklinacz Węży wskazuje gracza. Jeśli to Demon: zamień ich postacie i przynależności. Poinformuj ich o zmianie. Nowy Zaklinacz jest otruty.",
     "remindersEn": [ "Poisoned" ],
     "remindersPl": [ "Otruty" ],
+    "firstNightActions": [ "choosesPlayer", "poisons", "changesCharacter", "changesAlignment" ],
+    "otherNightActions": [ "choosesPlayer", "poisons", "changesCharacter", "changesAlignment" ],
     "setup": false,
     "abilityEn": "Each night, choose an alive player: a chosen Demon swaps characters & alignments with you & is then poisoned.",
     "abilityPl": "Każdej nocy wybierz żyjącego gracza. Jeśli wybierzesz Demona zamieniasz się z nim postaciami oraz zmieniacie drużyny. Nowy zaklinacz węży jest zatruty."
@@ -1156,6 +1210,8 @@
     "otherNightReminderPl": "Pokaż na palcach liczbę graczy, których zdolności zadziałały nieprawidłowo przez inne postacie.",
     "remindersEn": [ "Abnormal", "Abnormal", "Abnormal", "Abnormal", "Abnormal" ],
     "remindersPl": [ "Nieprawidłowy", "Nieprawidłowy", "Nieprawidłowy", "Nieprawidłowy", "Nieprawidłowy" ],
+    "firstNightActions": [ "learnsNumber" ],
+    "otherNightActions": [ "learnsNumber" ],
     "setup": false,
     "abilityEn": "Each night, you learn how many players’ abilities worked abnormally (since dawn) due to another character's ability.",
     "abilityPl": "Każdej nocy dowiadujesz się ile zdolności graczy zadziałały nieprawidłowo (od poranka) z powodu umiejętności innych postaci."
@@ -1175,6 +1231,7 @@
     "otherNightReminderPl": "Skinieniem głowy potwierdź, czy Demon dzisiaj głosował. Umieść odpowiedni znacznik.",
     "remindersEn": [ "Demon voted", "Demon not voted" ],
     "remindersPl": [ "Demon głosował", "Demon nie głosował" ],
+    "otherNightActions": [ "learnsYesNo", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each night*, you learn if a Demon voted today.",
     "abilityPl": "Każdej nocy* dowiadujesz się, czy Demon dzisiaj głosował."
@@ -1194,6 +1251,7 @@
     "otherNightReminderPl": "Skinieniem głowy potwierdź, czy Sługus dzisiaj nominował. Umieść odpowiedni znacznik.",
     "remindersEn": [ "Minions not nominated", "Minion nominated" ],
     "remindersPl": [ "Sługus nie nominował", "Sługus nominował" ],
+    "otherNightActions": [ "learnsYesNo", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each night*, you learn if a Minion nominated today.",
     "abilityPl": "Każdej nocy* dowiadujesz się, czy Sługus dzisiaj kogoś nominował."
@@ -1213,6 +1271,7 @@
     "otherNightReminderPl": "Pokaż na palcach liczbę martwych złych graczy.",
     "remindersEn": [],
     "remindersPl": [],
+    "otherNightActions": [ "learnsNumber" ],
     "setup": false,
     "abilityEn": "Each night*, you learn how many dead players are evil.",
     "abilityPl": "Każdej nocy* dowiadujesz się, ilu martwych graczy jest złych."
@@ -1251,6 +1310,8 @@
     "otherNightReminderPl": "Jeśli Szwaczka nie użyła zdolności: Wskazuje dwóch graczy. Potwierdź skinieniem, czy mają tę samą przynależność.",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Użyta" ],
+    "firstNightActions": [ "oncePerGame", "mayDecline", "choosesPlayer", "learnsYesNo" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame", "mayDecline", "choosesPlayer", "learnsYesNo" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose 2 players (not yourself): you learn if they are the same alignment.",
     "abilityPl": "Raz podczas gry w nocy wybierz 2 graczy (nie siebie). Dowiadujesz się, czy są w jednej drużynie."
@@ -1270,6 +1331,8 @@
     "otherNightReminderPl": "Jeśli Filozof nie użył zdolności: Wybiera dobrą postać. Zyskujesz jej zdolność. Jeśli postać jest w grze, gracz ten staje się pijany.",
     "remindersEn": [ "Drunk" ],
     "remindersPl": [ "Pijany" ],
+    "firstNightActions": [ "oncePerGame", "mayDecline", "choosesCharacter", "makesDrunk", "marksPlayer", "changesCharacter" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame", "mayDecline", "choosesCharacter", "makesDrunk", "marksPlayer", "changesCharacter" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose a good character: gain that ability. If this character is in play, they are drunk.",
     "abilityPl": "Raz  podczas gry w nocy, wybierz dobrą postać. Otrzymujesz jej zdolność. Jeśli ta postać jest w grze staje się pijana."
@@ -1308,6 +1371,7 @@
     "otherNightReminderPl": "Jeśli dzisiaj był pierwszy dzień Żonglera: Pokaż na palcach liczbę trafionych typowań.",
     "remindersEn": [ "Correct", "Correct", "Correct", "Correct", "Correct" ],
     "remindersPl": [ "Poprawny", "Poprawny", "Poprawny", "Poprawny", "Poprawny" ],
+    "otherNightActions": [ "onlyIf", "learnsNumber" ],
     "setup": false,
     "abilityEn": "On your 1st day, publicly guess up to 5 players' characters. That night, you learn how many you got correct.",
     "abilityPl": "Swojego pierwszego dnia, publicznie spróbuj zgadnąć do 5 postaci innych graczy. Tej nocy dowiesz się ile z nich było trafnych."
@@ -1327,6 +1391,7 @@
     "otherNightReminderPl": "Jeśli Mędrzec został zabity przez Demona: Wskaż dwóch graczy, z których jeden jest tym Demonem.",
     "remindersEn": [],
     "remindersPl": [],
+    "otherNightActions": [ "onlyIf", "learnsPlayers" ],
     "setup": false,
     "abilityEn": "If the Demon kills you, you learn that it is 1 of 2 players.",
     "abilityPl": "Jeśli zostaniesz zabity przez Demona, dowiadujesz się że Demonem jest 1 z 2 graczy."
@@ -1365,6 +1430,7 @@
     "otherNightReminderPl": "Wybierz gracza, który staje się pijany.",
     "remindersEn": [ "Drunk" ],
     "remindersPl": [ "Pijany" ],
+    "otherNightActions": [ "makesDrunk" ],
     "setup": false,
     "abilityEn": "When you die, 1 player is drunk from now on.",
     "abilityPl": "Kiedy zginiesz, od tej pory jeden wybrany gracz staje się pijany."
@@ -1384,6 +1450,7 @@
     "otherNightReminderPl": "Jeśli Fryzjer dzisiaj zginął: Obudź Demona. Pokaż kartę 'Ta postać cię wybrała' i żeton Fryzjera. Demon może wskazać 2 graczy, aby zamienić ich postacie.",
     "remindersEn": [ "Haircuts tonight" ],
     "remindersPl": [ "Strzyżenie tej nocy" ],
+    "otherNightActions": [ "onlyIf", "mayDecline", "choosesPlayer", "changesCharacter", "changesAlignment" ],
     "setup": false,
     "abilityEn": "If you died today or tonight, the Demon may choose 2 players (not another Demon) to swap characters.",
     "abilityPl": "Jeśli zginiesz w dzień lub w nocy, Demon może wybrać 2 graczy (nie innego Demona), aby zamienić ich postacie."
@@ -1422,6 +1489,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Twin" ],
     "remindersPl": [ "Bliźniak" ],
+    "firstNightActions": [ "learnsCharacter", "learnsPlayers" ],
     "setup": false,
     "abilityEn": "You & an opposing player know each other. If the good player is executed, evil wins. Good can't win if you both live.",
     "abilityPl": "Ty i gracz z przeciwnej drużyny znacie swoje role. Jeśli dobry gracz jest poddany egzekucji, zła drużyna wygrywa. Dobrzy nie mogą wygrać jeśli obaj gracze żyją."
@@ -1441,6 +1509,8 @@
     "otherNightReminderPl": "Jeśli żyje 4 lub więcej graczy: Wiedźma wskazuje gracza. Jeśli ten gracz jutro kogoś nominuje, natychmiast zginie.",
     "remindersEn": [ "Cursed" ],
     "remindersPl": [ "Przeklęty" ],
+    "firstNightActions": [ "choosesPlayer", "kills" ],
+    "otherNightActions": [ "onlyIf", "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night, choose a player: if they nominate tomorrow, they die. If just 3 players live, you lose this ability.",
     "abilityPl": "Każdej nocy wybierz gracza, jeśli ten gracz wskaże kogoś do egzekucji, to zostaje on poddany natychmiastowej egzekucji. Jeśli pozostanie 3 żywych graczy, tracisz tę zdolność."
@@ -1460,6 +1530,8 @@
     "otherNightReminderPl": "Szaleniec wskazuje gracza i postać. Obudź gracza, pokaż mu postać i poinformuj, że jutro musi udawać tę postać (być 'mad').",
     "remindersEn": [ "Mad" ],
     "remindersPl": [ "Przekonany (Mad)" ],
+    "firstNightActions": [ "choosesPlayer", "choosesCharacter", "learnsCharacter" ],
+    "otherNightActions": [ "choosesPlayer", "choosesCharacter", "learnsCharacter" ],
     "setup": false,
     "abilityEn": "Each night, choose a player & a good character: they are “mad” they are this character tomorrow, or might be executed.",
     "abilityPl": "Każdej nocy wybierz gracza i dobrą postać; ten gracz jest 'obłąkaną' dobrą postacią, którą wybrałeś, przez cały dzień w przeciwnym razie może zostać poddany natychmiastowej egzekucji."
@@ -1479,6 +1551,7 @@
     "otherNightReminderPl": "Jędza wskazuje gracza i postać. Jeśli postaci nie ma w grze, gracz się w nią zmienia. Jeśli powstanie nowy Demon, ofiary tej nocy są wybierana przez Ciebie.",
     "remindersEn": [],
     "remindersPl": [],
+    "otherNightActions": [ "choosesPlayer", "choosesCharacter", "changesCharacter" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player & a character they become (if not-in-play). If a Demon is made, deaths tonight are arbitrary.",
     "abilityPl": "Każdej nocy* wybierz gracza i postać; ten gracz zmienia się w tę postać(jeśli nie ma jej obecnie w grze). Jeśli zostanie w ten sposób stworzony Demon, tej nocy śmierć jest arbitralna."
@@ -1498,6 +1571,7 @@
     "otherNightReminderPl": "Fang Gu wskazuje gracza. Jeśli to Przybysz i nie ma innych Fang Gu: zabij obecnego Fan Gu, a on Przybysz staje się nowym, złym Fang Gu.",
     "remindersEn": [ "Dead", "Once" ],
     "remindersPl": [ "Martwy", "Raz" ],
+    "otherNightActions": [ "choosesPlayer", "kills", "changesCharacter", "changesAlignment" ],
     "setup": true,
     "abilityEn": "Each night*, choose a player: they die. The 1st Outsider this kills becomes an evil Fang Gu & you die instead. [+1 Outsider]",
     "abilityPl": "Każdej nocy* wybierz gracza: ten gracz ginie. Pierwszy Przybysz zabity w ten sposób staje się złym Fang Gu, a ty giniesz zamiast niego. [+1 Przybysz]"
@@ -1517,6 +1591,7 @@
     "otherNightReminderPl": "Vigormortis wskazuje gracza. Jeśli zabijesz Sługusa, zachowuje on zdolność, ale jeden z jego sąsiadów-Mieszkańców zostaje otruty.",
     "remindersEn": [ "Dead", "Has Ability", "Has Ability", "Has Ability", "Poisoned", "Poisoned", "Poisoned" ],
     "remindersPl": [ "Martwy", "Ma zdolność", "Ma zdolność", "Ma zdolność", "Otruty", "Otruty", "Otruty" ],
+    "otherNightActions": [ "choosesPlayer", "kills", "poisons" ],
     "setup": true,
     "abilityEn": "Each night*, choose a player: they die. Minions you kill keep their ability & poison 1 Townsfolk neighbour. [−1 Outsider]",
     "abilityPl": "Każdej nocy* wybierz gracza: ten gracz ginie. Sługusy, których zabijesz, zachowują swoje zdolność i zatruwają jednego Mieszkańca, który z nimi sąsiaduje. [-1 Przybysz]"
@@ -1536,6 +1611,8 @@
     "otherNightReminderPl": "No Dashii wskazuje gracza. Ten gracz ginie.",
     "remindersEn": [ "Dead", "Poisoned", "Poisoned" ],
     "remindersPl": [ "Śmierć", "Otruty", "Otruty" ],
+    "startActions": [ "poisons" ],
+    "otherNightActions": [ "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player: they die. Your 2 Townsfolk neighbours are poisoned.",
     "abilityPl": "Każdej nocy* wybierz gracza: ten gracz ginie. Dwóch sąsiadujących z Tobą Mieszkańców jest zatrutych."
@@ -1555,6 +1632,7 @@
     "otherNightReminderPl": "Vortox wskazuje gracza. Ten gracz ginie. Wszystkie informacje od Mieszkańców są fałszywe.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Śmierć" ],
+    "otherNightActions": [ "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player: they die. Townsfolk abilities yield false info. Each day, if no-one is executed, evil wins.",
     "abilityPl": "Każdej nocy* wybierz gracza: ten gracz ginie. Zdolności Mieszkańców dają im kłamliwe informacje. Każdego dnia, jeśli nikt nie zostanie zabity poprzez egzekucję, źli wygrywają."
@@ -1593,6 +1671,7 @@
     "otherNightReminderPl": "Ladacznica wybiera gracza. Jeśli ten się zgodzi, poznaje ona jego postać, ale oboje mogą zginąć.",
     "remindersEn": [ "Dead", "Dead" ],
     "remindersPl": [ "Martwa", "Martwa" ],
+    "otherNightActions": [ "choosesPlayer", "learnsCharacter", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose a living player: if they agree, you learn their character, but you both might die.",
     "abilityPl": "Każdej nocy* wybierz żyjącego gracza: jeśli się zgodzi, poznasz jego postać, ale oboje możecie zginąć."
@@ -1631,6 +1710,7 @@
     "otherNightReminderPl": "Kolekcjoner Kości może przywrócić zdolność jednemu martwemu graczowi do jutrzejszego zmierzchu.",
     "remindersEn": [ "No ability", "Has ability" ],
     "remindersPl": [ "Brak zdolności", "Ma zdolność" ],
+    "otherNightActions": [ "oncePerGame", "mayDecline", "choosesPlayer", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose a dead player: they regain their ability until dusk.",
     "abilityPl": "Raz na grę, w nocy, wybierz martwego gracza: odzyskuje on swoją zdolność do zmierzchu."
@@ -1669,6 +1749,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Know", "Know", "Know" ],
     "remindersPl": [ "Wskazany", "Wskazany", "Wskazany" ],
+    "firstNightActions": [ "learnsPlayers" ],
     "setup": false,
     "abilityEn": "You start knowing 3 players, 1 and only 1 of which is evil.",
     "abilityPl": "Rozpoczynasz grę znając 3 gracz, z których 1 i tylko jeden jest zły."
@@ -1688,6 +1769,8 @@
     "otherNightReminderPl": "Jeśli znany ci zły gracz zginął, poznajesz kolejnego złego gracza.",
     "remindersEn": [ "Known" ],
     "remindersPl": [ "Klient" ],
+    "firstNightActions": [ "learnsPlayers" ],
+    "otherNightActions": [ "onlyIf", "learnsPlayers" ],
     "setup": true,
     "abilityEn": "You start knowing 1 evil player. If the player you know dies, you learn another evil player tonight. [1 Townsfolk is evil]",
     "abilityPl": "Rozpoczynasz grę, znając jednego złego gracza. Jeśli gracz, którego znasz zginie,poznajesz nową ofiarę. [+ 1 Mieszkaniec jest zły]"
@@ -1707,6 +1790,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Mad", "Has Ability" ],
     "remindersPl": [ "Obłąkany", "Ma tę zdolność" ],
+    "firstNightActions": [ "learnsCharacter" ],
     "setup": false,
     "abilityEn": "You start knowing 1 in-play Townsfolk. If you were mad that you were this character, you gain their ability when they die.",
     "abilityPl": "Zaczynasz znając 1 Mieszkańca będącego w grze. Jeśli będziesz obłąkany, że jesteś tą rolą otrzymasz jej zdolność po śmierci właściciela."
@@ -1745,6 +1829,8 @@
     "otherNightReminderPl": "Kaznodzieja wybiera gracza. Jeśli to Sługus, zostaje on poinformowany i traci zdolność.",
     "remindersEn": [ "No Ability", "No Ability", "No Ability" ],
     "remindersPl": [ "Brak zdolności", "Brak zdolności", "Brak zdolności" ],
+    "firstNightActions": [ "choosesPlayer" ],
+    "otherNightActions": [ "choosesPlayer" ],
     "setup": false,
     "abilityEn": "Each night, choose a player: a Minion, if chosen, learns this. All chosen Minions have no ability.",
     "abilityPl": "Każdej nocy wybierz gracza: jeśli wybierzesz Sługusa, dowiaduje się on o tym. Wszyscy wybrani w ten sposób Sługusy tracą swoje zdolności."
@@ -1764,6 +1850,8 @@
     "otherNightReminderPl": "Jeśli martwych jest więcej niż żywych, Król poznaje postać jednego z żyjących graczy.",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "learnsPlayers" ],
+    "otherNightActions": [ "onlyIf", "learnsCharacter" ],
     "setup": false,
     "abilityEn": "Each night, if the dead equal or outnumber the living, you learn 1 alive character. The Demon knows you are the King.",
     "abilityPl": "Każdej nocy, jeśli martwych jest tyle samo lub więcej niż żywych , poznajesz 1 żywą postać. Demon wie, że jesteś Królem."
@@ -1783,6 +1871,8 @@
     "otherNightReminderPl": "Wskaż gracza typu postaci, którego jeszcze nie poznałeś.",
     "remindersEn": [ "Know" ],
     "remindersPl": [ "Wie" ],
+    "firstNightActions": [ "learnsPlayers", "marksPlayer" ],
+    "otherNightActions": [ "learnsPlayers", "marksPlayer" ],
     "setup": true,
     "abilityEn": "Each night, you learn a player of a different character type than last night. [+0 or +1 Outsider]",
     "abilityPl": "Każdej nocy poznajesz gracza innego typu postaci niż gracz wskazany poprzedniej nocy. [+0 lub +1 Przybysz]"
@@ -1802,6 +1892,8 @@
     "otherNightReminderPl": "Jeśli Lider Kultu zmienił przynależność, poinformuj go o tym.",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "onlyIf", "changesAlignment" ],
+    "otherNightActions": [ "onlyIf", "changesAlignment" ],
     "setup": false,
     "abilityEn": "Each night, you become the alignment of an alive neighbour. If all good players choose to join your cult, your team wins.",
     "abilityPl": "Każdej nocy stajesz się częścią drużyny jednego z żyjących sąsiadów. Jeśli wszyscy dobrzy gracze dołączą do Twojego kultu, Twoja drużyna wygrywa."
@@ -1821,6 +1913,7 @@
     "otherNightReminderPl": "Likantrop wskazuje gracza: jeśli jest dobry, ginie i jest to jedyna śmierć tej nocy.",
     "remindersEn": [ "Faux Paw", "Dead" ],
     "remindersPl": [ "Fałszywy Trop", "Śmierć" ],
+    "otherNightActions": [ "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose an alive player. If good, they die & the Demon doesn’t kill tonight. One good player registers as evil.",
     "abilityPl": "Każdej nocy* wybierz żywego gracza. Wybrany gracz, jeśli jest dobry ginie, a Demon nie zabija tej nocy. Jeden dobry gracz rejestruje się jako zły."
@@ -1859,6 +1952,8 @@
     "otherNightReminderPl": "Stróż Nocny może wskazać gracza (po wyborze uśpij go z powrotem). Obudź wskazanego gracza i pokaż mu, kto jest Stróżem.",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Brak zdolności" ],
+    "firstNightActions": [ "oncePerGame", "mayDecline", "choosesPlayer", "learnsPlayers" ],
+    "otherNightActions": [ "oncePerGame", "mayDecline", "choosesPlayer", "learnsPlayers" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose a player: they learn who you are.",
     "abilityPl": "Raz w trakcie gry, w nocy, wybierz gracza: dowiaduje się on, kim jesteś."
@@ -1878,6 +1973,8 @@
     "otherNightReminderPl": "Inżynier może zmienić Demona lub Sługusów będących w grze na inne postacie.",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Brak zdolności" ],
+    "firstNightActions": [ "oncePerGame", "mayDecline", "choosesCharacter", "changesCharacter" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame", "mayDecline", "choosesCharacter", "changesCharacter" ],
     "setup": false,
     "abilityEn": "Once per game, at night, choose which Minions or which Demon is in play.",
     "abilityPl": "Raz na grę, w nocy, wybierz jacy Sługusy lub który Demon bierze udział w grze."
@@ -1916,6 +2013,8 @@
     "otherNightReminderPl": "Myśliwy szuka Panienki. Jeśli ją znajdzie, staje się ona nową postacią.",
     "remindersEn": [ "No ability" ],
     "remindersPl": [ "Brak zdolności" ],
+    "firstNightActions": [ "oncePerGame", "mayDecline", "choosesPlayer", "changesCharacter" ],
+    "otherNightActions": [ "oncePerGame", "mayDecline", "choosesPlayer", "changesCharacter" ],
     "setup": true,
     "abilityEn": "Once per game, at night, choose a living player: the Damsel, if chosen, becomes a not-in-play Townsfolk. [+the Damsel]",
     "abilityPl": "Raz na grę, w nocy, wybierz żyjącego gracza: jeśli to Panienka, zmienia się ona w postać Mieszkańca niebędącego obecnie w grze. [+Panienka]"
@@ -1937,6 +2036,7 @@
     "remindersPl": [],
     "remindersGlobalEn": [ "Is the Alchemist" ],
     "remindersGlobalPl": [ "Jest Alchemikiem" ],
+    "firstNightActions": [ "learnsCharacter" ],
     "setup": false,
     "abilityEn": "You have a Minion ability. When using this, the Storyteller may prompt you to choose differently.",
     "abilityPl": "Masz zdolność Sługusa. Gdy jej używasz, Mistrz Gry może zobowiązać Cię do zmiany wyboru."
@@ -1956,6 +2056,7 @@
     "otherNightReminderPl": "Jeśli Farmer zginął tej nocy, inny dobry gracz staje się Farmerem.",
     "remindersEn": [],
     "remindersPl": [],
+    "otherNightActions": [ "onlyIf", "changesCharacter" ],
     "setup": false,
     "abilityEn": "If you die at night, an alive good player becomes a Farmer.",
     "abilityPl": "Jeśli zginiesz w nocy, inny żyjący dobry gracz staje się Farmerem."
@@ -1994,6 +2095,7 @@
     "otherNightReminderPl": "Jeśli Król został zabity przez Demona, dowiedz się, kto jest Demonem.",
     "remindersEn": [],
     "remindersPl": [],
+    "otherNightActions": [ "onlyIf", "learnsPlayers" ],
     "setup": true,
     "abilityEn": "If the Demon kills the King, you learn which player is the Demon. [+ the King]",
     "abilityPl": "Jeśli Demon zabije Króla, dowiadujesz się, kto jest Demonem. [+Król]"
@@ -2013,6 +2115,7 @@
     "otherNightReminderPl": "Jeśli Hodowca Maku zginął, źli gracze poznają się tej nocy.",
     "remindersEn": [ "Evil wakes" ],
     "remindersPl": [ "Zło się budzi" ],
+    "otherNightActions": [ "onlyIf" ],
     "setup": false,
     "abilityEn": "Minions & Demons do not know each other. If you die, they learn who each other are that night.",
     "abilityPl": "Sługusy i Demon nie znają swoich tożsamości. Jeśli zginiesz, tej nocy dowiedzą się, kto jest kim."
@@ -2070,6 +2173,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [],
     "remindersPl": [],
+    "firstNightActions": [ "learnsCharacter" ],
     "setup": false,
     "abilityEn": "Each Minion gets 3 bluffs.",
     "abilityPl": "Każdy Sługus dostaje 3 blefy."
@@ -2089,6 +2193,7 @@
     "otherNightReminderPl": "Jeśli żyjący sąsiad będący dobrym graczem jest pijany lub otruty, Akrobata ginie.",
     "remindersEn": [ "Dead", "Chosen" ],
     "remindersPl": [ "Martwy", "Wybrany" ],
+    "otherNightActions": [ "onlyIf", "kills", "makesDrunk" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player: if they are or become drunk or poisoned tonight, you die.",
     "abilityPl": "Każdej nocy* wybierz gracza: jeśli jest lub stanie się tej nocy pijany lub otruty, giniesz."
@@ -2146,6 +2251,7 @@
     "otherNightReminderPl": "Jeśli wybrana przez Myśliwego, obudź Panienkę i pokaż jej nową postać Mieszkańca.",
     "remindersEn": [ "Guess used" ],
     "remindersPl": [ "Sługus zgadywał" ],
+    "otherNightActions": [ "onlyIf", "changesCharacter" ],
     "setup": false,
     "abilityEn": "All Minions know a Damsel is in play. If a Minion publicly guesses you (once), your team loses.",
     "abilityPl": "Wszystkie Sługusy wiedzą, że Panienka jest w grze. Jeśli Sługus publicznie zgadnie, że jesteś Panienką, twoja drużyna przegrywa (Sługusy mogą zagadywać raz)."
@@ -2205,6 +2311,7 @@
     "remindersPl": [ "Otruty", "Wie" ],
     "remindersGlobalEn": [ "Knows" ],
     "remindersGlobalPl": [ "Wie" ],
+    "firstNightActions": [ "choosesPlayer", "poisons" ],
     "setup": false,
     "abilityEn": "On your 1st night, look at the Grimoire and choose a player: they are poisoned. 1 good player knows a Widow is in play.",
     "abilityPl": "W 1. nocy przejrzyj Grimoire i wybierz gracza: zostaje on otruty. Jeden dobry gracz dowiaduje się, że Wdowa jest w grze."
@@ -2224,6 +2331,8 @@
     "otherNightReminderPl": "Straszydło wskazuje gracza. Jeśli to inny gracz niż poprzednio, umieść żeton Strachu obok niego i ogłoś zmianę.",
     "remindersEn": [ "Fear" ],
     "remindersPl": [ "Strach" ],
+    "firstNightActions": [ "choosesPlayer", "marksPlayer" ],
+    "otherNightActions": [ "choosesPlayer", "marksPlayer" ],
     "setup": false,
     "abilityEn": "Each night, choose a player. If you nominate & execute them, their team loses. All players know if you choose a new player.",
     "abilityPl": "Każdej nocy wybierz gracza. Jeśli go nominujesz i stracisz, jego drużyna przegrywa. Wszyscy gracze dowiadują się, jeśli wybierzesz nowego gracza."
@@ -2281,6 +2390,7 @@
     "otherNightReminderPl": "Obudź pierwszego dobrego gracza, który wypowiedział sekretne słowo i uczyń go złym.",
     "remindersEn": [ "Turns evil", "No ability" ],
     "remindersPl": [ "Staje się zły", "Brak zdolności" ],
+    "otherNightActions": [ "changesCharacter", "changesAlignment" ],
     "setup": false,
     "abilityEn": "You start knowing a secret word. The 1st good player to say this word becomes evil that night.",
     "abilityPl": "Na początku gry poznajesz sekretne słowo. Pierwszy dobry gracz, który je wypowie, staje się zły tej nocy."
@@ -2302,6 +2412,7 @@
     "remindersPl": [],
     "remindersGlobalEn": [ "Is the Marionette" ],
     "remindersGlobalPl": [ "Jest Marionetką" ],
+    "firstNightActions": [ "marksPlayer" ],
     "setup": true,
     "abilityEn": "You think you are a good character but you are not. The Demon knows who you are. [You neighbour the Demon]",
     "abilityPl": "Myślisz, że jesteś dobrą postacią, ale tak nie jest. Demon wie, kim jesteś. [Sąsiadujesz z Demonem]"
@@ -2342,6 +2453,7 @@
     "remindersPl": [],
     "remindersGlobalEn": [ "Is the Demon", "Dead" ],
     "remindersGlobalPl": [ "Jest Demonem", "Martwy" ],
+    "otherNightActions": [ "kills" ],
     "setup": true,
     "abilityEn": "Each night, Minions choose who babysits Lil' Monsta & \"is the Demon\". Each night*, a player might die. [+1 Minion]",
     "abilityPl": "Każdej nocy Sługusy wybierają, kto opiekuje się Lil' Monstą i „jest Demonem”. Każdej nocy* jeden gracz może zginąć. [+1 Sługus]"
@@ -2361,6 +2473,8 @@
     "otherNightReminderPl": "Pijawka wskazuje gracza. Ten gracz ginie.",
     "remindersEn": [ "Dead", "Poisoned" ],
     "remindersPl": [ "Martwy", "Otruty" ],
+    "firstNightActions": [ "choosesPlayer", "poisons", "marksPlayer" ],
+    "otherNightActions": [ "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose a player: they die. You start by choosing a player: they are poisoned. You die if & only if they are dead.",
     "abilityPl": "Każdej nocy* wybierz gracza: ginie. Na początku wybierz gracza: jest otruty. Giniesz wtedy i tylko wtedy, gdy on nie żyje."
@@ -2380,6 +2494,7 @@
     "otherNightReminderPl": "Al-Hadikhia wybiera 3 graczy. Ogłoś pierwszego gracza, obudź go, aby skinął głową na „tak”, aby żyć, lub kiwnął głową na „nie”, aby umrzeć, odpowiednio zabij lub wskrześ gracza, a następnie uśpij i ogłoś kolejnego gracza. Jeśli wszyscy trzej żyją, wszyscy trzej giną.",
     "remindersEn": [ "1", "2", "3" ],
     "remindersPl": [ "1", "2", "3" ],
+    "otherNightActions": [ "choosesPlayer", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, you may choose 3 players (all players learn who): each silently chooses to live or die, but if all live, all die.",
     "abilityPl": "Każdej nocy* możesz wybrać 3 graczy (wszyscy dowiadują się kogo): każdy z nich po cichu decyduje, czy żyć, czy umrzeć, ale jeśli wszyscy żyją, wszyscy giną."
@@ -2399,6 +2514,7 @@
     "otherNightReminderPl": "Wybierz gracza, który ginie.",
     "remindersEn": [ "Dead", "About to die" ],
     "remindersPl": [ "Martwy", "Ma zginąć" ],
+    "otherNightActions": [ "kills" ],
     "setup": true,
     "abilityEn": "Each night*, a player might die. Executions fail if only evil voted. You register as a Minion too. [Most players are Legion]",
     "abilityPl": "Każdej nocy* gracz może zginąć. Egzekucje nie udają się, jeśli głosowali tylko źli. Rejestrujesz się również jako Sługus. [Większość graczy to Legion]"
@@ -2418,6 +2534,8 @@
     "otherNightReminderPl": "Zmień znacznik dnia na następny.",
     "remindersEn": [ "Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Good player executed" ],
     "remindersPl": [ "Dzień 1", "Dzień 2", "Dzień 3", "Dzień 4", "Dzień 5", "Dobry gracz stracony" ],
+    "firstNightActions": [ "marksPlayer" ],
+    "otherNightActions": [ "marksPlayer" ],
     "setup": false,
     "abilityEn": "If more than 1 good player is executed, evil wins. All players know you are in play. After day 5, evil wins.",
     "abilityPl": "Jeśli stracony zostanie więcej niż 1 dobry gracz, zło wygrywa. Wszyscy gracze wiedzą, że jesteś w grze. Po 5. dniu zło wygrywa."
@@ -2570,6 +2688,8 @@
     "otherNightReminderPl": "Każdej nocy jeden gracz zmieni rolę na inną. Codziennie wybierz gracza, który będzie chroniony przed Twoją zdolnością.",
     "remindersEn": [ "Not me" ],
     "remindersPl": [ "Nie ja" ],
+    "firstNightActions": [ "choosesPlayer", "protects", "changesCharacter" ],
+    "otherNightActions": [ "choosesPlayer", "protects", "changesCharacter" ],
     "setup": false,
     "abilityEn": "Each day, choose a player: a different player changes character tonight.",
     "abilityPl": "Każdej nocy jeden gracz zmieni rolę na inną. Codziennie wybierz gracza, który będzie chroniony przed Twoją zdolnością."
@@ -2646,6 +2766,7 @@
     "otherNightReminderPl": "Swojego pierwszego dnia, jeśli poddany egzekucji zostanie nominowany przez Ciebie gracz, Demon nie zabija w nocy.",
     "remindersEn": [ "Doesn't kill" ],
     "remindersPl": [ "Nie zabija" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame", "protects" ],
     "setup": false,
     "abilityEn": "On your 1st day, if you nominated & executed a player, the Demon doesn’t kill tonight.",
     "abilityPl": "Swojego pierwszego dnia, jeśli poddany egzekucji zostanie nominowany przez Ciebie gracz, Demon nie zabija w nocy."
@@ -2665,6 +2786,7 @@
     "otherNightReminderPl": "Każdej nocy* wybierz gracza: ginie. [Złe postacie stoją w szeregu. Jesteś w środku. +1 Sługus. -? do +? Przybyszów]",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
+    "otherNightActions": [ "kills" ],
     "setup": true,
     "abilityEn": "Each night*, choose a player: they die. [Evil characters are in a line. You are in the middle. +1 Minion. -? to +? Outsiders]",
     "abilityPl": "Każdej nocy* wybierz gracza: ginie. [Złe postacie stoją w szeregu. Jesteś w środku. +1 Sługus. -? do +? Przybyszów]"
@@ -2684,6 +2806,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Know" ],
     "remindersPl": [ "Wie" ],
+    "firstNightActions": [ "learnsPlayers" ],
     "setup": false,
     "abilityEn": "You start knowing 1 good player.",
     "abilityPl": "Rozpoczynając grę, poznajesz 1 dobrego gracza."
@@ -2703,6 +2826,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Know", "Know" ],
     "remindersPl": [ "Wie", "Wie" ],
+    "firstNightActions": [ "learnsPlayers" ],
     "setup": false,
     "abilityEn": "You start knowing 2 players that are not the Demon.",
     "abilityPl": "Rozpoczynając grę, poznajesz 2 graczy, którzy nie są Demonem."
@@ -2741,6 +2865,7 @@
     "otherNightReminderPl": "Jeśli Banshee została tej nocy zabita przez Demona, ogłoś, że Banshee zginęła.",
     "remindersEn": [ "Has Ability" ],
     "remindersPl": [ "Ma zdolność" ],
+    "otherNightActions": [ "onlyIf" ],
     "setup": false,
     "abilityEn": "If the Demon kills you, all players learn this. From now on, you may nominate twice per day and vote twice per nomination.",
     "abilityPl": "Jeśli zabije cię Demon, wszyscy gracze się o tym dowiadują. Od tej chwili możesz nominować dwa razy dziennie i głosować dwa razy przy każdej nominacji."
@@ -2760,6 +2885,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Friend" ],
     "remindersPl": [ "Przyjaciel" ],
+    "firstNightActions": [ "choosesPlayer" ],
     "setup": false,
     "abilityEn": "On your 1st night, choose a player (not yourself): you become their alignment (you don't know which) even if drunk or poisoned.",
     "abilityPl": "Pierwszej nocy wybierz gracza (nie siebie): przyjmujesz jego charakter (nie wiesz jaki), nawet jeśli jesteś pijany lub otruty."
@@ -2779,6 +2905,7 @@
     "otherNightReminderPl": "Jeśli Doktor Plaga zginął, Narrator zyskał zdolność Sługusa. Jeśli jeszcze tego nie zrobiłeś, zrób to teraz.",
     "remindersEn": [ "Storyteller Ability" ],
     "remindersPl": [ "Zdolność Narratora" ],
+    "otherNightActions": [ "onlyIf" ],
     "setup": false,
     "abilityEn": "When you die, the Storyteller gains a Minion ability.",
     "abilityPl": "Gdy zginiesz, Mistrz Gry zyskuje zdolność Sługusa."
@@ -2798,6 +2925,7 @@
     "otherNightReminderPl": "Jeśli Kapelusznik zginął, obudź Sługusy i Demony. Każdy może wybrać nową postać. Jeśli to zrobi, pokaż kartę 'Jesteś' i żeton jego nowej postaci.",
     "remindersEn": [ "Tea Party Tonight" ],
     "remindersPl": [ "Herbatka tej nocy" ],
+    "otherNightActions": [ "onlyIf", "mayDecline", "choosesCharacter", "changesCharacter" ],
     "setup": false,
     "abilityEn": "If you died today or tonight, the Minion & Demon players may choose new Minion & Demon characters to be.",
     "abilityPl": "Jeśli zginąłeś dziś lub tej nocy, Sługusy i Demon mogą wybrać nowe postacie Sługusów i Demona."
@@ -2817,6 +2945,8 @@
     "otherNightReminderPl": "Harpia wybiera 2 graczy. Uśpij Harpię. Obudź pierwszy cel. Pokaż kartę 'Ta postać cię wybrała', żeton Harpii, a potem wskaż drugi cel.",
     "remindersEn": [ "Mad", "2nd" ],
     "remindersPl": [ "Obłąkany", "Drugi" ],
+    "firstNightActions": [ "choosesPlayer" ],
+    "otherNightActions": [ "choosesPlayer" ],
     "setup": false,
     "abilityEn": "Each night, choose 2 players: tomorrow, the 1st player is mad that the 2nd is evil, or one or both might die.",
     "abilityPl": "Każdej nocy wybierz 2 graczy: jutro pierwszy z nich jest obłąkany, że drugi jest zły, albo jeden lub obaj mogą zginąć."
@@ -2836,6 +2966,8 @@
     "otherNightReminderPl": "Zmień znacznik Xaan na odpowiednią noc. Jeśli to noc X, oznacz Xaan znacznikiem 'X'.",
     "remindersEn": [ "Night 1", "Night 2", "Night 3", "X" ],
     "remindersPl": [ "Noc 1", "Noc 2", "Noc 3", "X" ],
+    "firstNightActions": [ "onlyIf", "marksPlayer" ],
+    "otherNightActions": [ "marksPlayer" ],
     "setup": true,
     "abilityEn": "On night X, all Townsfolk are poisoned until dusk. [X Outsiders]",
     "abilityPl": "Podczas [X] nocy wszyscy Mieszkańcy są zatruci aż do zmierzchu. [X Przybyszów]"
@@ -2874,6 +3006,8 @@
     "otherNightReminderPl": "Zmień znacznik Przywoływacza na odpowiednią noc. Jeśli to noc 3, Przywoływacz wybiera gracza i postać Demona. Uśpij Przywoływacza. Obudź cel. Pokaż kartę 'Jesteś' i żeton Demona, a potem kciuk w dół.",
     "remindersEn": [ "Night 1", "Night 2", "Night 3" ],
     "remindersPl": [ "Noc 1", "Noc 2", "Noc 3" ],
+    "firstNightActions": [ "learnsCharacter" ],
+    "otherNightActions": [ "choosesPlayer", "choosesCharacter", "marksPlayer", "changesCharacter", "changesAlignment" ],
     "setup": true,
     "abilityEn": "You get 3 bluffs. On the 3rd night, choose a player: they become an evil Demon of your choice. [No Demon]",
     "abilityPl": "Rozpoczynasz grę z 3 blefami. Trzeciej nocy wybierz gracza: staje się złym Demonem, którego wybierzesz. [Brak Demona]"
@@ -2912,6 +3046,8 @@
     "otherNightReminderPl": "Kataryniarz kiwa głową na tak, aby być pijanym, albo kręci głową na nie, aby być trzeźwym.",
     "remindersEn": [ "About To Die", "Drunk" ],
     "remindersPl": [ "Zaraz zginie", "Pijany" ],
+    "firstNightActions": [ "makesDrunk" ],
+    "otherNightActions": [ "makesDrunk" ],
     "setup": false,
     "abilityEn": "All players keep their eyes closed when voting and the vote tally is secret. Each night, choose if you are drunk until dusk.",
     "abilityPl": "Wszyscy gracze mają zamknięte oczy podczas głosowania, a wynik nie jest ogłaszany. Każdej nocy wybierz, czy jesteś pijany aż do zmierzchu."
@@ -2931,6 +3067,7 @@
     "otherNightReminderPl": "Za każdym razem, gdy Babajazgot wypowiedział dziś swoją frazę, jeden gracz może zginąć.",
     "remindersEn": [ "Dead", "Dead", "Dead" ],
     "remindersPl": [ "Śmierć", "Śmierć", "Śmierć" ],
+    "otherNightActions": [ "kills" ],
     "setup": false,
     "abilityEn": "You start knowing a secret phrase. For each time you said it publicly today, a player might die.",
     "abilityPl": "Zaczynasz grę, znając sekretną frazę. Codziennie za każdym razem, gdy wypowiesz ją publicznie, gracz może zginąć."
@@ -2950,6 +3087,7 @@
     "otherNightReminderPl": "Ojo wybiera postać. Ta postać ginie, jeśli jest w grze; gdy jej nie ma, Ty wybierasz kto umrze.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Śmierć" ],
+    "otherNightActions": [ "choosesCharacter", "kills" ],
     "setup": false,
     "abilityEn": "Each night*, choose a character: they die. If they are not in play, the Storyteller chooses who dies.",
     "abilityPl": "Każdej nocy* wybierz postać: ta postać ginie. Jeśli nie ma jej w grze, Mistrz Gry wybiera, kto umrze."
@@ -2969,6 +3107,8 @@
     "otherNightReminderPl": "Kazali wybiera gracza.",
     "remindersEn": [ "Dead" ],
     "remindersPl": [ "Martwy" ],
+    "firstNightActions": [ "changesCharacter", "changesAlignment" ],
+    "otherNightActions": [ "choosesPlayer" ],
     "setup": true,
     "abilityEn": "Each night*, choose a player: they die. [You choose which players are which Minions. -? to +? Outsiders]",
     "abilityPl": "Każdej nocy* wybierz gracza: ginie. [Wybierasz, którzy gracze są którymi Sługusami. -? do +? Przybyszów]"
@@ -2988,6 +3128,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Safe" ],
     "remindersPl": [ "Bezpieczny" ],
+    "firstNightActions": [ "marksPlayer" ],
     "setup": false,
     "abilityEn": "Name a good character. If in play, they can only die by execution, but evil players learn which player it is.",
     "abilityPl": "Nazwij dobrą postać. Jeśli jest w grze, może zginąć tylko przez egzekucję, ale źli gracze dowiadują się, który to gracz."
@@ -3140,6 +3281,7 @@
     "otherNightReminderPl": "Jeśli tej nocy zginął gracz, pokaż kartę 'Jesteś', żeton jego postaci i daj znak kciukiem.",
     "remindersEn": [],
     "remindersPl": [],
+    "otherNightActions": [ "onlyIf", "changesCharacter" ],
     "setup": true,
     "abilityEn": "Players don't know their character or alignment. They learn them when they die.",
     "abilityPl": "Gracze nie znają swojej postaci ani charakteru. Poznają je, gdy zginą."

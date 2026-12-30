@@ -38,7 +38,7 @@ public static class DataFiles
     }
 
     /// <summary>
-    /// Fields left out when they hold nothing, as the data files always did: global reminders (rare), role and script flags,
+    /// Fields left out when they hold nothing, as the data files always did: global reminders (rare), actions, role and script flags,
     /// and uploaded pictures (those become files, see <see cref="RepositoryExport"/>).
     /// </summary>
     private static void OmitOptionalFields(JsonTypeInfo type)
@@ -48,6 +48,7 @@ public static class DataFiles
             property.ShouldSerialize = (property.Name, IsRole: type.Type == typeof(Role), IsScript: type.Type == typeof(Script)) switch
             {
                 ("remindersGlobalEn" or "remindersGlobalPl", true, _) => (_, value) => value is IReadOnlyCollection<string> { Count: > 0 },
+                ("startActions" or "firstNightActions" or "otherNightActions", true, _) => (_, value) => value is IReadOnlyCollection<string> { Count: > 0 },
                 ("isOfficial", _, _) => (_, value) => value is true,
                 ("customIcon", _, true) => (_, value) => value is string { Length: > 0 },
                 ("image", _, true) => (_, _) => false,

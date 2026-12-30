@@ -128,6 +128,7 @@
     "otherNightReminderPl": "Jeśli jest noc, w której atak Demona mógłby zakończyć grę, a Demon jest oznaczony „Ostatnia noc: Brak ataku”, wtedy Demon tej nocy nie działa. (Nie budź go.)",
     "remindersEn": [ "Final Night: No Attack" ],
     "remindersPl": [ "Ostatnia noc: Brak ataku" ],
+    "otherNightActions": [ "onlyIf", "oncePerGame" ],
     "setup": false,
     "abilityEn": "The Demon may choose not to attack & must do this at least once per game. Evil players get normal starting info.",
     "abilityPl": "Demon może zdecydować się nie atakować i musi zrobić to przynajmniej raz w grze. Źli gracze otrzymują standardowe informacje początkowe."
@@ -166,6 +167,7 @@
     "otherNightReminderPl": "Budź po kolei każdego gracza oznaczonego „Odwiedzający” lub „Fałszywa informacja”. Pokaż im żeton Księżnej, a następnie palcami (1, 2, 3) liczbę złych graczy oznaczonych „Odwiedzający”. Jeśli budzisz gracza oznaczonego „Fałszywa informacja”, pokaż dowolną liczbę palców inną niż liczba złych odwiedzających.",
     "remindersEn": [ "Visitor", "Visitor", "False Info" ],
     "remindersPl": [ "Odwiedzający", "Odwiedzający", "Fałszywa informacja" ],
+    "otherNightActions": [ "learnsNumber" ],
     "setup": false,
     "abilityEn": "Each day, 3 players may choose to visit you. At night*, each visitor learns how many visitors are evil, but 1 gets false info.",
     "abilityPl": "Każdego dnia 3 graczy może zdecydować się cię odwiedzić. W nocy każdy z odwiedzających dowiaduje się, ilu z nich jest złych, ale jeden otrzymuje fałszywą informację."

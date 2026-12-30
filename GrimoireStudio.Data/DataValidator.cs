@@ -90,6 +90,12 @@ public static partial class DataValidator
             errors.Add($"Role '{role.Id}': night order cannot be negative.");
         }
 
+        foreach (var action in (role.StartActions ?? []).Concat(role.FirstNightActions ?? []).Concat(role.OtherNightActions ?? [])
+            .Where(a => !RoleActions.IsKnown(a)).Distinct())
+        {
+            errors.Add($"Role '{role.Id}': unknown action '{action}'.");
+        }
+
         if (role.RemindersEn.Count != role.RemindersPl.Count)
         {
             errors.Add($"Role '{role.Id}': {role.RemindersEn.Count} EN reminders vs {role.RemindersPl.Count} PL.");

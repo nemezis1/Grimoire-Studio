@@ -30,9 +30,9 @@ public static class GameDataQueries
     {
         var byId = overrides.ToDictionary(r => r.Id, StringComparer.OrdinalIgnoreCase);
         var all = data.AllRoles
-            .Select(r => byId.Remove(r.Id, out var replacement) ? replacement with { IsOfficial = replacement.IsOfficial ?? r.IsOfficial } : r)
+            .Select(r => byId.Remove(r.Id, out var replacement) ? Filled(replacement, r) : r)
             .ToList() // before reading byId.Values: Remove must have run for every item
-            .Concat(byId.Values.Select(r => r with { IsOfficial = r.IsOfficial ?? false }))
+            .Concat(byId.Values.Select(r => Filled(r, null)))
             .ToList();
 
         return data with
@@ -41,6 +41,15 @@ public static class GameDataQueries
             Fabled = all.Where(r => r.Team == TeamIds.Fabled).ToList(),
         };
     }
+
+    /// <summary>The changed role with the fields its change was saved without taken from the role it replaces.</summary>
+    private static Role Filled(Role changed, Role? original) => changed with
+    {
+        IsOfficial = changed.IsOfficial ?? original?.IsOfficial ?? (original is null ? false : null),
+        StartActions = changed.StartActions ?? original?.StartActions,
+        FirstNightActions = changed.FirstNightActions ?? original?.FirstNightActions,
+        OtherNightActions = changed.OtherNightActions ?? original?.OtherNightActions,
+    };
 
     /// <summary>
     /// Data with <paramref name="overrides"/> applied: a team with an existing id replaces it, a new id is added.

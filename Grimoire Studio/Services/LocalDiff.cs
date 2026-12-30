@@ -40,6 +40,10 @@ public static class LocalDiff
         Add("Znaczniki globalne (PL)", original is null ? null : List(original.RemindersGlobalPl), List(role.RemindersGlobalPl));
         Add("Znaczniki globalne (EN)", original is null ? null : List(original.RemindersGlobalEn), List(role.RemindersGlobalEn));
 
+        Add("Akcje na początku gry", original is null ? null : RoleActions.Describe(original.StartActions), RoleActions.Describe(role.StartActions ?? original?.StartActions));
+        Add("Akcje pierwszej nocy", original is null ? null : RoleActions.Describe(original.FirstNightActions), RoleActions.Describe(role.FirstNightActions ?? original?.FirstNightActions));
+        Add("Akcje pozostałych nocy", original is null ? null : RoleActions.Describe(original.OtherNightActions), RoleActions.Describe(role.OtherNightActions ?? original?.OtherNightActions));
+
         if (local.IconUrl is { } icon)
         {
             changes.Add(new FieldChange("Ikona", original is null ? null : beforeIcon, icon, IsImage: true));
@@ -141,6 +145,10 @@ public static class LocalDiff
         return changes;
     }
 
+    /// <summary>Whether the actions were changed; a change saved without them (null) keeps the original ones.</summary>
+    private static bool Differ(IReadOnlyList<string>? actions, IReadOnlyList<string>? original) =>
+        actions is not null && !actions.SequenceEqual(original ?? []);
+
     private static string YesNo(bool value) => value ? "tak" : "nie";
 
     private static string Night(int order) => order > 0 ? $"#{order}" : "nie budzi się";
@@ -174,6 +182,9 @@ public static class LocalDiff
             || !role.RemindersEn.SequenceEqual(original.RemindersEn)
             || !role.RemindersGlobalPl.SequenceEqual(original.RemindersGlobalPl)
             || !role.RemindersGlobalEn.SequenceEqual(original.RemindersGlobalEn), "znaczniki");
+        Check(Differ(role.StartActions, original.StartActions)
+            || Differ(role.FirstNightActions, original.FirstNightActions)
+            || Differ(role.OtherNightActions, original.OtherNightActions), "akcje");
         Check(local.IconUrl is not null, "ikona");
         return changes;
     }

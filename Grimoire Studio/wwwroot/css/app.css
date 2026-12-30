@@ -501,6 +501,22 @@ a.team-badge:hover { filter: brightness(1.15); text-decoration: underline; }
 }
 
 .tag--global { border-style: dashed; }
+
+/* Actions of a role in its editor: buttons turned on and off */
+.action-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.action-chips__label { margin: 0.75rem 0 0.4rem; }
+.action-chip {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.action-chip:hover { border-color: var(--accent); }
+.action-chip--on { border-color: var(--accent); color: var(--text); background: color-mix(in srgb, var(--accent) 25%, transparent); }
 .tag--link { color: var(--text); text-decoration: none; }
 .tag--link:hover { border-color: var(--accent); }
 

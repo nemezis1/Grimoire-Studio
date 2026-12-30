@@ -1,0 +1,20 @@
+@* The actions of a role (RoleActions) as buttons turned on and off *@
+<div class="action-chips" role="group" aria-label="@Label">
+    @foreach (var (id, label) in RoleActions.All)
+    {
+        var on = Actions.Contains(id);
+        <button type="button" class="action-chip @(on ? "action-chip--on" : null)" aria-pressed="@(on ? "true" : "false")"
+                @onclick="() => ActionsChanged.InvokeAsync(RoleActions.Toggle(Actions, id))">@label</button>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<string> Actions { get; set; } = [];
+
+    [Parameter]
+    public EventCallback<IReadOnlyList<string>> ActionsChanged { get; set; }
+
+    [Parameter, EditorRequired]
+    public string Label { get; set; } = string.Empty;
+}

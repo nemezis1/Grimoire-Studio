@@ -44,6 +44,19 @@ public sealed record Role
     public IReadOnlyList<string> RemindersGlobalEn { get; init; } = [];
     public IReadOnlyList<string> RemindersGlobalPl { get; init; } = [];
 
+    /// <summary>
+    /// What the storyteller sets up for the role before the first night, with nobody woken (ids from <see cref="RoleActions"/>).
+    /// Null only in changes saved before actions existed: a changed role then keeps those of the role it replaces
+    /// (see <see cref="GameDataQueries.WithRoles"/>).
+    /// </summary>
+    public IReadOnlyList<string>? StartActions { get; init; }
+
+    /// <summary>What the role does on the first night; also possible for a role that does not wake.</summary>
+    public IReadOnlyList<string>? FirstNightActions { get; init; }
+
+    /// <summary>What the role does on the other nights; also possible for a role that does not wake.</summary>
+    public IReadOnlyList<string>? OtherNightActions { get; init; }
+
     /// <summary>The role modifies game setup (e.g. Baron changes the outsider count).</summary>
     public bool Setup { get; init; }
 

@@ -113,6 +113,15 @@ else
                 }
             </section>
 
+            <section class="panel">
+                <h2>Na początku gry</h2>
+                <p class="muted small">
+                    Co prowadzący ustawia przed pierwszą nocą, bez budzenia nikogo (np. No Dashii truje dwóch sąsiadów). Akcje pokazuje
+                    aplikacja Blood jako podpowiedzi dla prowadzącego.
+                </p>
+                <ActionChips @bind-Actions="_startActions" Label="Akcje na początku gry" />
+            </section>
+
             @foreach (var night in new[] { true, false })
             {
                 var first = night;
@@ -151,6 +160,15 @@ else
                             </label>
                         }
                     </div>
+                    <p class="action-chips__label">Co robi tej nocy</p>
+                    @if (first)
+                    {
+                        <ActionChips @bind-Actions="_firstActions" Label="Akcje pierwszej nocy" />
+                    }
+                    else
+                    {
+                        <ActionChips @bind-Actions="_otherActions" Label="Akcje pozostałych nocy" />
+                    }
                 </section>
             }
 
@@ -257,6 +275,9 @@ else
     private string _otherReminderPl = string.Empty;
     private string _firstReminderEn = string.Empty;
     private string _otherReminderEn = string.Empty;
+    private IReadOnlyList<string> _startActions = [];
+    private IReadOnlyList<string> _firstActions = [];
+    private IReadOnlyList<string> _otherActions = [];
     private List<ReminderText> _reminders = [];
     private List<ReminderText> _globalReminders = [];
     private string? _iconUrl;
@@ -317,6 +338,9 @@ else
         _otherReminderPl = role.OtherNightReminderPl;
         _firstReminderEn = role.FirstNightReminderEn;
         _otherReminderEn = role.OtherNightReminderEn;
+        _startActions = role.StartActions ?? [];
+        _firstActions = role.FirstNightActions ?? [];
+        _otherActions = role.OtherNightActions ?? [];
         _reminders = ReminderText.From(role.RemindersPl, role.RemindersEn);
         _globalReminders = ReminderText.From(role.RemindersGlobalPl, role.RemindersGlobalEn);
         _iconUrl = (await (await Changes.GetCurrentAsync()).Roles.FindAsync(role.Id))?.IconUrl;
@@ -529,6 +553,9 @@ else
             OtherNightReminderPl = _otherReminderPl.Trim(),
             FirstNightReminderEn = _firstReminderEn.Trim(),
             OtherNightReminderEn = _otherReminderEn.Trim(),
+            StartActions = _startActions,
+            FirstNightActions = _firstActions,
+            OtherNightActions = _otherActions,
             RemindersPl = ReminderText.Polish(_reminders),
             RemindersEn = ReminderText.English(_reminders),
             RemindersGlobalPl = ReminderText.Polish(_globalReminders),
