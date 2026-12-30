@@ -90,6 +90,7 @@
     "otherNightReminderPl": "",
     "remindersEn": [ "Register Falsely?", "Aligned", "Aligned" ],
     "remindersPl": [ "Fałszywie rozpoznany?", "Sprzymierzony", "Sprzymierzony" ],
+    "startActions": [ "marksPlayer" ],
     "setup": false,
     "abilityEn": "2 neighboring players are known to be the same alignment. Once per game, one of them registers falsely.",
     "abilityPl": "Dwóch sąsiadujących graczy ma ten sam charakter. Raz na grę jeden z nich może zostać wykryty jako ktoś inny."
