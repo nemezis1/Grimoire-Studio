@@ -1533,7 +1533,7 @@
     "firstNightReminderPl": "",
     "otherNight": 300,
     "otherNightReminderEn": "The No Dashii points to a player. That player dies.",
-    "otherNightReminderPl": "No Dashii wskazuje gracza. Ten gracz ginie. Dwóch najbliższych Mieszkańców po lewej i prawej jest otrutych.",
+    "otherNightReminderPl": "No Dashii wskazuje gracza. Ten gracz ginie.",
     "remindersEn": [ "Dead", "Poisoned", "Poisoned" ],
     "remindersPl": [ "Śmierć", "Otruty", "Otruty" ],
     "setup": false,
